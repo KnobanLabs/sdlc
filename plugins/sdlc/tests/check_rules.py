@@ -445,18 +445,39 @@ def frontmatter(path):
 HOOK_TEXT = re.compile(r"echo '[A-Za-z0-9 ,.:()]+'")
 
 
+# Where a plugin can run code (plugins reference, skills and plugin components
+# docs). Plugin agents' hooks and mcpServers frontmatter is ignored.
+CODE_KEYS = {"hooks", "mcpServers", "lspServers", "workflows", "channels", "experimental", "commands", "dependencies"}
+CODE_PATHS = (".mcp.json", ".lsp.json", "bin", "scripts", "workflows", "monitors", "commands")
+SKILL_SHELL = re.compile(r"(?:^|\s)!`|^\s*```!", re.M)
+
+
 def compaction_hook():
     path = os.path.join(ROOT, "hooks", "hooks.json")
     manifest = json.load(open(os.path.join(ROOT, ".claude-plugin/plugin.json")))
-    # Every component Claude Code can run from a plugin (plugins reference, Standard layout).
-    problems = [f"plugin.json: declares {k}, which the threat model doesn't allow"
-                for k in ("hooks", "mcpServers", "lspServers", "workflows", "channels", "experimental") if k in manifest]
-    problems += [f"{p}: the threat model allows no {p} in the plugin"
-                 for p in (".mcp.json", ".lsp.json", "bin", "scripts", "workflows", "monitors") if os.path.exists(os.path.join(ROOT, p))]
-    if not os.path.isdir(os.path.join(ROOT, "hooks")) or sorted(os.listdir(os.path.join(ROOT, "hooks"))) != ["hooks.json"]:
+    problems = [f"plugin.json: declares {k}, which the threat model doesn't allow" for k in sorted(CODE_KEYS & set(manifest))]
+    problems += [f"{p}: the threat model allows no {p} in the plugin" for p in CODE_PATHS if os.path.exists(os.path.join(ROOT, p))]
+    # A marketplace entry can add components to the plugin unless strict is false.
+    catalog = os.path.join(ROOT, "..", "..", ".claude-plugin", "marketplace.json")
+    if os.path.exists(catalog):
+        for entry in json.load(open(catalog))["plugins"]:
+            extra = set(entry) - {"name", "source", "description", "tags"}
+            if extra:
+                problems.append(f"marketplace.json: the {entry.get('name')} entry may hold only metadata, not {sorted(extra)}")
+    for skill in files("skills/**/*.md"):
+        text = open(skill).read()
+        if SKILL_SHELL.search(text):
+            problems.append(f"{os.path.relpath(skill, ROOT)}: runs shell with the ! syntax")
+        if skill.endswith("SKILL.md") and {"hooks", "shell"} & set(frontmatter(skill) or {}):
+            problems.append(f"{os.path.relpath(skill, ROOT)}: skills declare no hooks or shell")
+    hooks_dir = os.path.join(ROOT, "hooks")
+    if not os.path.isdir(hooks_dir) or sorted(set(os.listdir(hooks_dir)) - {".DS_Store"}) != ["hooks.json"]:
         problems.append("hooks/: holds only hooks.json")
     try:
-        events = json.load(open(path))["hooks"]
+        config = json.load(open(path))
+        if set(config) - {"description", "hooks"}:
+            problems.append(f"hooks/hooks.json: holds only description and hooks, not {sorted(set(config) - {'description', 'hooks'})}")
+        events = config["hooks"]
         (entry,) = events.pop("SessionStart")
         (hook,) = entry["hooks"]
     except Exception as e:
@@ -584,7 +605,7 @@ def main():
             failures.append(f"MISSING: {decision}  [{pattern}]")
     for decision, pattern, rx in FORBIDDEN:
         for p in files(pattern):
-            if p.endswith((".md", ".json", ".py")) or pattern.startswith("hooks"):
+            if p.endswith((".md", ".json", ".py")):
                 if re.search(rx, norm(open(p, errors="ignore").read()), re.I):
                     failures.append(f"RETURNED: {decision}  [{os.path.relpath(p, ROOT)}]")
     for f in failures:
