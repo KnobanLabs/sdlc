@@ -40,10 +40,12 @@ revoke and replace it first, then remove it from the history.
 
 ## Threat Model
 
-The plugin is instructions only: Markdown skills and agent definitions that
-Claude Code loads into a user's sessions. It ships no hooks, MCP servers or
-executables, and stores nothing of its own beyond the files its agents write in
-`~/.sdlc/`. Its agents run inside the user's Claude Code, with that session's
+The plugin is instructions: Markdown skills and agent definitions that Claude
+Code loads into a user's sessions. Its one hook runs after a compaction and
+only `echo`es a fixed reminder to reload the protocol, reading no input, files,
+environment or network; the rule checks fail on any other hook. It ships no MCP
+servers or executables, and stores nothing of its own beyond the files its
+agents write in `~/.sdlc/`. Its agents run inside the user's Claude Code, with that session's
 permission settings, and act through the user's own `git` and `gh`
 credentials. They read untrusted text as part of their work — repository
 files, issues, pull requests, comments and web pages.

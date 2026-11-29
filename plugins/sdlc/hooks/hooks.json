@@ -1,0 +1,16 @@
+{
+  "description": "After a compaction, tells an agent in an SDLC role to reload its instructions.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'This conversation was just compacted. If you were acting in an SDLC role, the summary does not replace its instructions. Before anything else, load sdlc:protocol and the skill for your role (such as sdlc:ceo) with the Skill tool, even if the summary describes them, then follow After a compaction at the top of the protocol. If you were not in an SDLC role, ignore this.'"
+          }
+        ]
+      }
+    ]
+  }
+}

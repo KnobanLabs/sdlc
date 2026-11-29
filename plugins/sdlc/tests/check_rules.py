@@ -412,7 +412,6 @@ FORBIDDEN = [
     ("Work day removed", "**/*", r"work day"),
     ("Dependency-avoidance bias removed", "**/*", r"no-new-dependency"),
     ("Agent authorship labels removed", "**/*", r"agent:<role>|agent:pm|agent:qa"),
-    ("No plugin hooks or status line", "hooks/**", r"."),
     ("Direct-question phrasing removed", "**/*", r"who asks or decides|conductor asks the human|Reply \"approve\" or \"deny\""),
     ("Sub-conducting renamed to workstream leads", "**/*", r"sub-conduct"),
     ("General Counsel renamed to Chief Legal Officer", "**/*", r"General Counsel|general-counsel|sdlc:counsel"),
@@ -441,6 +440,38 @@ def frontmatter(path):
     return yaml.safe_load(m.group(1)) if m else None
 
 
+# SECURITY.md's threat model allows one hook: after a compaction, echo a fixed
+# reminder. Anything else needs an issue that decides it, and a change here.
+HOOK_TEXT = re.compile(r"echo '[A-Za-z0-9 ,.:()]+'")
+
+
+def compaction_hook():
+    path = os.path.join(ROOT, "hooks", "hooks.json")
+    manifest = json.load(open(os.path.join(ROOT, ".claude-plugin/plugin.json")))
+    # Every component Claude Code can run from a plugin (plugins reference, Standard layout).
+    problems = [f"plugin.json: declares {k}, which the threat model doesn't allow"
+                for k in ("hooks", "mcpServers", "lspServers", "workflows", "channels", "experimental") if k in manifest]
+    problems += [f"{p}: the threat model allows no {p} in the plugin"
+                 for p in (".mcp.json", ".lsp.json", "bin", "scripts", "workflows", "monitors") if os.path.exists(os.path.join(ROOT, p))]
+    if not os.path.isdir(os.path.join(ROOT, "hooks")) or sorted(os.listdir(os.path.join(ROOT, "hooks"))) != ["hooks.json"]:
+        problems.append("hooks/: holds only hooks.json")
+    try:
+        events = json.load(open(path))["hooks"]
+        (entry,) = events.pop("SessionStart")
+        (hook,) = entry["hooks"]
+    except Exception as e:
+        return problems + [f"hooks/hooks.json: must hold one SessionStart hook ({e!r})"]
+    if events or entry.get("matcher") != "compact" or set(entry) != {"matcher", "hooks"}:
+        problems.append("hooks/hooks.json: the only hook is SessionStart, matcher compact")
+    if set(hook) != {"type", "command"} or hook["type"] != "command" or not HOOK_TEXT.fullmatch(hook["command"]):
+        problems.append("hooks/hooks.json: the hook may only echo a fixed string, in single quotes, with no shell syntax")
+    elif "load sdlc:protocol" not in hook["command"] or "After a compaction" not in hook["command"]:
+        problems.append("hooks/hooks.json: the reminder must say to load sdlc:protocol and follow After a compaction")
+    elif "**After a compaction**" not in open(os.path.join(ROOT, P)).read():
+        problems.append("hooks/hooks.json: points at an After a compaction rule the protocol no longer has")
+    return problems
+
+
 def structural():
     problems = []
     skills = {d for d in os.listdir(os.path.join(ROOT, "skills"))}
@@ -463,6 +494,7 @@ def structural():
             problems.append("settings.example.json and settings.schema.json must list the same keys")
     except Exception as e:
         problems.append(f"settings checks could not run ({e!r})")
+    problems += compaction_hook()
     for path in files("skills/*/SKILL.md"):
         if os.path.basename(os.path.dirname(path)) not in ("protocol", "expert-review") and "Load `sdlc:protocol` with the Skill tool" not in norm(open(path).read()):
             problems.append(f"{path}: must load sdlc:protocol with the Skill tool")
