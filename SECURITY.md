@@ -45,11 +45,15 @@ Code loads into a user's sessions. Its one hook runs after a compaction and
 only `echo`es a fixed reminder to reload the protocol, reading no input, files,
 environment or network. It ships no MCP servers or executables, and stores
 nothing of its own beyond the files its agents write in `~/.sdlc/`. The rule
-checks fail on any other way Claude Code documents for a plugin to run code:
-another hook or hooks file, hook modules, MCP or LSP servers, executables,
-workflows, monitors, commands, plugin dependencies, skill `hooks` or `shell`
-frontmatter, `!` shell commands in a skill, or components added by the
-marketplace entry. Its agents run inside the user's Claude Code, with that session's
+checks keep it that way. They fail on:
+
+- any other hook, or any other key in the hooks file;
+- a manifest key other than its metadata, or a plugin-root file or folder the
+  plugin doesn't have today, which covers servers, executables, settings and
+  every other component Claude Code can load;
+- a skill's `hooks` or `shell` frontmatter, or a `!` shell command in a skill;
+- a marketplace entry that holds more than metadata or points anywhere but
+  `./plugins/sdlc`. Its agents run inside the user's Claude Code, with that session's
 permission settings, and act through the user's own `git` and `gh`
 credentials. They read untrusted text as part of their work — repository
 files, issues, pull requests, comments and web pages.

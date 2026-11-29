@@ -445,31 +445,35 @@ def frontmatter(path):
 HOOK_TEXT = re.compile(r"echo '[A-Za-z0-9 ,.:()]+'")
 
 
-# Where a plugin can run code (plugins reference, skills and plugin components
-# docs). Plugin agents' hooks and mcpServers frontmatter is ignored.
-CODE_KEYS = {"hooks", "mcpServers", "lspServers", "workflows", "channels", "experimental", "commands", "dependencies"}
-CODE_PATHS = (".mcp.json", ".lsp.json", "bin", "scripts", "workflows", "monitors", "commands")
+# Allowlists, so a component Claude Code adds later fails until an issue decides
+# it: the manifest holds only metadata and the plugin root only these entries.
+# Inside them, skills can still run shell (skills docs); plugin agents' hooks
+# and mcpServers frontmatter is ignored (plugin components docs).
+MANIFEST_KEYS = {"name", "version", "description", "author", "homepage", "repository", "license"}
+ROOT_ENTRIES = {".claude-plugin", "LICENSE", "README.md", "agents", "evals", "hooks", "settings.example.json", "settings.schema.json", "skills", "tests"}
 SKILL_SHELL = re.compile(r"(?:^|\s)!`|^\s*```!", re.M)
 
 
 def compaction_hook():
     path = os.path.join(ROOT, "hooks", "hooks.json")
     manifest = json.load(open(os.path.join(ROOT, ".claude-plugin/plugin.json")))
-    problems = [f"plugin.json: declares {k}, which the threat model doesn't allow" for k in sorted(CODE_KEYS & set(manifest))]
-    problems += [f"{p}: the threat model allows no {p} in the plugin" for p in CODE_PATHS if os.path.exists(os.path.join(ROOT, p))]
+    problems = [f"plugin.json: holds only metadata, not {k}" for k in sorted(set(manifest) - MANIFEST_KEYS)]
+    problems += [f"{p}: the plugin root holds only {sorted(ROOT_ENTRIES)}" for p in sorted(set(os.listdir(ROOT)) - ROOT_ENTRIES - {".DS_Store"})]
     # A marketplace entry can add components to the plugin unless strict is false.
     catalog = os.path.join(ROOT, "..", "..", ".claude-plugin", "marketplace.json")
-    if os.path.exists(catalog):
-        for entry in json.load(open(catalog))["plugins"]:
-            extra = set(entry) - {"name", "source", "description", "tags"}
-            if extra:
-                problems.append(f"marketplace.json: the {entry.get('name')} entry may hold only metadata, not {sorted(extra)}")
-    for skill in files("skills/**/*.md"):
-        text = open(skill).read()
-        if SKILL_SHELL.search(text):
-            problems.append(f"{os.path.relpath(skill, ROOT)}: runs shell with the ! syntax")
-        if skill.endswith("SKILL.md") and {"hooks", "shell"} & set(frontmatter(skill) or {}):
-            problems.append(f"{os.path.relpath(skill, ROOT)}: skills declare no hooks or shell")
+    entries = json.load(open(catalog))["plugins"] if os.path.exists(catalog) else []
+    if [(e.get("source"), sorted(set(e) - {"name", "source", "description", "tags"})) for e in entries] != [("./plugins/sdlc", [])]:
+        problems.append("marketplace.json: holds one entry, sourced from ./plugins/sdlc, with only name, source, description and tags")
+    for skill in glob.glob(os.path.join(ROOT, "skills", "**", "*.md"), recursive=True):
+        name = os.path.relpath(skill, ROOT)
+        if SKILL_SHELL.search(open(skill).read()):
+            problems.append(f"{name}: runs shell with the ! syntax")
+        try:
+            declared = set(frontmatter(skill) or {}) if skill.endswith("SKILL.md") else set()
+        except Exception:
+            continue  # structural() reports frontmatter that doesn't parse
+        if {"hooks", "shell"} & declared:
+            problems.append(f"{name}: skills declare no hooks or shell")
     hooks_dir = os.path.join(ROOT, "hooks")
     if not os.path.isdir(hooks_dir) or sorted(set(os.listdir(hooks_dir)) - {".DS_Store"}) != ["hooks.json"]:
         problems.append("hooks/: holds only hooks.json")
@@ -588,7 +592,10 @@ def budgets():
             problems.append(f"BUDGET: {os.path.relpath(path, ROOT)} is ~{size} tokens, past the compaction cap {SKILL_CAP}")
     listing = 0
     for path in files("skills/*/SKILL.md") + files("agents/*.md"):
-        fm = frontmatter(path) or {}
+        try:
+            fm = frontmatter(path) or {}
+        except Exception:
+            continue  # structural() reports frontmatter that doesn't parse
         if fm.get("disable-model-invocation"):
             continue
         listing += est(str(fm.get("description", ""))) + 9
