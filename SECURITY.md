@@ -53,9 +53,10 @@ checks keep it that way. They fail on:
   every other component Claude Code can load;
 - a skill's `hooks` or `shell` frontmatter, or a `!` shell command in a skill;
 - a marketplace entry that holds more than metadata or points anywhere but
-  `./plugins/sdlc`. Its agents run inside the user's Claude Code, with that session's
-permission settings, and act through the user's own `git` and `gh`
-credentials. They read untrusted text as part of their work — repository
+  `./plugins/sdlc`.
+
+Its agents run inside the user's Claude Code, with that session's permission
+settings, and act through the user's own `git` and `gh` credentials. They read untrusted text as part of their work — repository
 files, issues, pull requests, comments and web pages.
 
 Its approval rules (what waits for the user, what an agent may write and
