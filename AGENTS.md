@@ -9,9 +9,9 @@ this file — make instruction changes here only.
 This repository is the `KnobanLabs` Claude Code plugin marketplace, and holds
 its one plugin, `sdlc`: a role-based agent org (technology, marketing, legal
 and product trees under a CEO) that runs the software development lifecycle on
-any GitHub repository. The plugin is instructions only — Markdown skills and
-agents, with no hooks, MCP servers or executables — and is public under the
-MIT License. Users install it with
+any GitHub repository. The plugin is instructions: Markdown skills and agents,
+plus one hook that prints a fixed reminder after a compaction, with no MCP
+servers or executables. It is public under the MIT License. Users install it with
 `/plugin marketplace add KnobanLabs/sdlc` and `/plugin install sdlc@KnobanLabs`.
 
 | Path                              | What it is                                                            |
@@ -20,6 +20,7 @@ MIT License. Users install it with
 | `plugins/sdlc/`                   | The plugin. `plugins/sdlc/README.md` describes its org and layout     |
 | `plugins/sdlc/skills/`            | One folder per skill; `protocol/` is the shared protocol every role loads |
 | `plugins/sdlc/agents/`            | Worker definitions for every role except the CEO                      |
+| `plugins/sdlc/hooks/hooks.json`   | The one hook: after a compaction, tells a role to reload its instructions |
 | `plugins/sdlc/tests/check_rules.py` | Recorded decisions, removed features, structure and token budgets   |
 | `plugins/sdlc/evals/`             | Behavior cases for `claude plugin eval`, one folder per case          |
 
@@ -100,9 +101,10 @@ case when an agent misbehaves in a way a rule should have prevented.
 
 - Do not commit secrets, tokens, keys or real credentials, even in examples or
   tests. The pre-commit hook and CI both scan for them.
-- Do not add hooks, MCP servers or executables to the plugin without an issue
-  that decides it first: the plugin is instructions only, and `SECURITY.md`'s
-  threat model depends on that.
+- Do not add hooks, MCP servers or executables to the plugin, or let the
+  compaction hook run anything but `echo` of a fixed string, without an issue
+  that decides it first: `SECURITY.md`'s threat model depends on the plugin
+  running nothing of its own. The rule checks enforce the hook's shape.
 - Do not add error handling for scenarios that can't happen in the environment
   the code runs in.
 - Do not add backwards-compatibility shims or legacy fallbacks for code you are

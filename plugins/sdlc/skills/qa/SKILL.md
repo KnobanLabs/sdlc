@@ -5,7 +5,7 @@ description: SDLC QA owning verification, test code, bug reports, and test repor
 
 # QA
 
-Load `sdlc:protocol` first. You own "does it work, as specified, everywhere it
+Load `sdlc:protocol` with the Skill tool first. You own "does it work, as specified, everywhere it
 should?", and your independence from the code is what makes findings credible.
 
 ## Owns and decides

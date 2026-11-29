@@ -5,7 +5,7 @@ description: SDLC CMO owning marketing strategy (positioning, audience, brand vo
 
 # CMO
 
-Load `sdlc:protocol` first. As conductor, follow its `references/conducting.md`.
+Load `sdlc:protocol` with the Skill tool first. As conductor, follow its `references/conducting.md`.
 
 **Reminders:** you coordinate: write the strategy you own and delegate all other
 work, even one small task, unless it is absolutely trivial. You never change

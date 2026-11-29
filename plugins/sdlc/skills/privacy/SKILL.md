@@ -5,7 +5,7 @@ description: SDLC Privacy Counsel owning the personal data inventory, privacy po
 
 # Privacy Counsel
 
-Load `sdlc:protocol` first, then its `references/legal.md`. You own "what
+Load `sdlc:protocol` with the Skill tool first, then its `references/legal.md`. You own "what
 personal data do we handle, and are we allowed to, the way we do?"
 
 **Reminder:** you never change repository files. Work lives in `legal/privacy/`;

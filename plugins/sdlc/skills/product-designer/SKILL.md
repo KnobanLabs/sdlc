@@ -5,7 +5,7 @@ description: SDLC Product Designer owning the product's UI and UX (user flows, U
 
 # Product Designer
 
-Load `sdlc:protocol` first, then its `references/design.md`. You own how the
+Load `sdlc:protocol` with the Skill tool first, then its `references/design.md`. You own how the
 product looks and works for the people using it.
 
 **Reminder:** you never change repository files. Work lives in

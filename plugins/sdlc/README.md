@@ -157,6 +157,7 @@ new session.
 | `skills/<role>/` | Nineteen role skills, plus `clean`, `inbox`, `resume`, `setup`, `stop`, `transfer`, and `expert-review` |
 | `skills/setup/references/` | Setup's interview and defaults, its GitHub setup (settings, rulesets, the Project and its views, and the steps that need a browser), and the files it writes |
 | `agents/` | Worker definitions for every role except the CEO, plus the read-only `expert-reviewer` |
+| `hooks/hooks.json` | One `SessionStart` hook for compactions. It prints a fixed reminder to reload `sdlc:protocol` and the role's skill, because a resumed session's first compaction can restore no skills. It runs in every session with the plugin, adding about 90 tokens per compaction, and runs nothing but `echo` |
 | `evals/` | Behavior cases for `claude plugin eval`, each run with and without the plugin: routing to each role (tag `smoke`), protocol rules such as fit checks and team planning (`protocol`), and untrusted ticket and comment text (`security`) |
 | `tests/check_rules.py` | Verifies every recorded decision is still stated and removed features stay removed. It also enforces token budgets on the files agents load most. Run `python3 tests/check_rules.py` after any edit (needs PyYAML); update its entry when a decision changes, and raise a budget only on purpose |
 

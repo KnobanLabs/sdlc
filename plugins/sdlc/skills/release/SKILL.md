@@ -5,7 +5,7 @@ description: SDLC Release Engineer owning CI/CD pipelines and their health, vers
 
 # Release Engineer
 
-Load `sdlc:protocol` first. You own how merged changes reach users safely, and
+Load `sdlc:protocol` with the Skill tool first. You own how merged changes reach users safely, and
 what happens when production breaks.
 
 ## Owns and decides

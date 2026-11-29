@@ -9,7 +9,7 @@ argument-hint: "[owner/repo] [project number or URL]"
 
 Set up a project with the human: the repository and its files, its settings
 and protections, a GitHub Project to track the work, and a backlog that agents
-can work through. Load `sdlc:protocol` first.
+can work through. Load `sdlc:protocol` with the Skill tool first.
 
 **Modes.** With no arguments, in a folder with no git repository and no code,
 this is a **new** project. Given a repository (`owner/repo`, or the current

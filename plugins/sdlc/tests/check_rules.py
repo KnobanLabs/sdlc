@@ -31,6 +31,12 @@ RULES = [
     ("Conductor and worker modes", P, r"\*\*conductor\*\*.*\*\*worker\*\*"),
     ("Nesting: workers spawn their own reviewers", P, r"Workers spawn `sdlc:expert-review`'s reviewers themselves"),
     ("Only conductors spawn SDLC roles", P, r"Only conductors spawn SDLC roles"),
+    ("The protocol loads with the Skill tool, which a compaction can restore", P, r"loaded with the Skill tool: a compaction restores\s+recent skills loaded that way, up to a limit, but few of the files you Read"),
+    ("After a compaction, reload rules and job state before acting", P, r"\*\*After a compaction\*\*.*act\s+on nothing from the summary's memory of a rule\. First load this protocol and your role's skill with the Skill tool again.*Read again each reference your work follows \(a conductor: at least `conducting\.md` and `templates\.md`, and `workstreams\.md`.*Only\s+then brief, dispatch, review, or sign off"),
+    ("The protocol's description says to reload it after a compaction", P, r"description: [^#]*before acting, and again after a compaction"),
+    ("After a compaction, conductors re-read job state", P, r"as a conductor, Read your job's `job\.md`, `ledger\.md`, and\s+`inbox\.md`"),
+    ("A compaction summary carries the brief and the reload instruction", P, r"carries your brief\s+\(in the main session, the human's request and instructions\) word for word; and\s+says to reload this protocol and your role's skill"),
+    ("A compaction summary names role, mode, conductor, and job", P, r"summary you write for a compaction\s+names your role, mode, conductor, and job id"),
     ("Tree-lead workers may run as workstream leads", P, r"may run as a \*\*workstream lead\*\*"),
     ("Top conductor dispatches every lead; leads' workers never lead", R + "workstreams.md", r"leads never dispatch leads and their workers never lead"),
     ("Proportional staffing: size to the job, not the org chart", R + "conducting.md", r"size the team to the job, not the org chart"),
@@ -406,7 +412,6 @@ FORBIDDEN = [
     ("Work day removed", "**/*", r"work day"),
     ("Dependency-avoidance bias removed", "**/*", r"no-new-dependency"),
     ("Agent authorship labels removed", "**/*", r"agent:<role>|agent:pm|agent:qa"),
-    ("No plugin hooks or status line", "hooks/**", r"."),
     ("Direct-question phrasing removed", "**/*", r"who asks or decides|conductor asks the human|Reply \"approve\" or \"deny\""),
     ("Sub-conducting renamed to workstream leads", "**/*", r"sub-conduct"),
     ("General Counsel renamed to Chief Legal Officer", "**/*", r"General Counsel|general-counsel|sdlc:counsel"),
@@ -435,6 +440,63 @@ def frontmatter(path):
     return yaml.safe_load(m.group(1)) if m else None
 
 
+# SECURITY.md's threat model allows one hook: after a compaction, echo a fixed
+# reminder. Anything else needs an issue that decides it, and a change here.
+HOOK_TEXT = re.compile(r"echo '[A-Za-z0-9 ,.:()]+'")
+
+
+# Allowlists, so a component Claude Code adds later fails until an issue decides
+# it: the manifest holds only metadata and the plugin root only these entries.
+# Inside them, skills can still run shell (skills docs); plugin agents' hooks
+# and mcpServers frontmatter is ignored (plugin components docs).
+MANIFEST_KEYS = {"name", "version", "description", "author", "homepage", "repository", "license"}
+ROOT_ENTRIES = {".claude-plugin", "LICENSE", "README.md", "agents", "evals", "hooks", "settings.example.json", "settings.schema.json", "skills", "tests"}
+SKILL_SHELL = re.compile(r"(?:^|\s)!`|^\s*```!", re.M)
+
+
+def compaction_hook():
+    path = os.path.join(ROOT, "hooks", "hooks.json")
+    manifest = json.load(open(os.path.join(ROOT, ".claude-plugin/plugin.json")))
+    problems = [f"plugin.json: holds only metadata, not {k}" for k in sorted(set(manifest) - MANIFEST_KEYS)]
+    problems += [f"{p}: the plugin root holds only {sorted(ROOT_ENTRIES)}" for p in sorted(set(os.listdir(ROOT)) - ROOT_ENTRIES - {".DS_Store"})]
+    # A marketplace entry can add components to the plugin unless strict is false.
+    catalog = os.path.join(ROOT, "..", "..", ".claude-plugin", "marketplace.json")
+    entries = json.load(open(catalog))["plugins"] if os.path.exists(catalog) else []
+    if [(e.get("source"), sorted(set(e) - {"name", "source", "description", "tags"})) for e in entries] != [("./plugins/sdlc", [])]:
+        problems.append("marketplace.json: holds one entry, sourced from ./plugins/sdlc, with only name, source, description and tags")
+    for skill in glob.glob(os.path.join(ROOT, "skills", "**", "*.md"), recursive=True):
+        name = os.path.relpath(skill, ROOT)
+        if SKILL_SHELL.search(open(skill).read()):
+            problems.append(f"{name}: runs shell with the ! syntax")
+        try:
+            declared = set(frontmatter(skill) or {}) if skill.endswith("SKILL.md") else set()
+        except Exception:
+            continue  # structural() reports frontmatter that doesn't parse
+        if {"hooks", "shell"} & declared:
+            problems.append(f"{name}: skills declare no hooks or shell")
+    hooks_dir = os.path.join(ROOT, "hooks")
+    if not os.path.isdir(hooks_dir) or sorted(set(os.listdir(hooks_dir)) - {".DS_Store"}) != ["hooks.json"]:
+        problems.append("hooks/: holds only hooks.json")
+    try:
+        config = json.load(open(path))
+        if set(config) - {"description", "hooks"}:
+            problems.append(f"hooks/hooks.json: holds only description and hooks, not {sorted(set(config) - {'description', 'hooks'})}")
+        events = config["hooks"]
+        (entry,) = events.pop("SessionStart")
+        (hook,) = entry["hooks"]
+    except Exception as e:
+        return problems + [f"hooks/hooks.json: must hold one SessionStart hook ({e!r})"]
+    if events or entry.get("matcher") != "compact" or set(entry) != {"matcher", "hooks"}:
+        problems.append("hooks/hooks.json: the only hook is SessionStart, matcher compact")
+    if set(hook) != {"type", "command"} or hook["type"] != "command" or not HOOK_TEXT.fullmatch(hook["command"]):
+        problems.append("hooks/hooks.json: the hook may only echo a fixed string, in single quotes, with no shell syntax")
+    elif "load sdlc:protocol" not in hook["command"] or "After a compaction" not in hook["command"]:
+        problems.append("hooks/hooks.json: the reminder must say to load sdlc:protocol and follow After a compaction")
+    elif "**After a compaction**" not in open(os.path.join(ROOT, P)).read():
+        problems.append("hooks/hooks.json: points at an After a compaction rule the protocol no longer has")
+    return problems
+
+
 def structural():
     problems = []
     skills = {d for d in os.listdir(os.path.join(ROOT, "skills"))}
@@ -457,6 +519,10 @@ def structural():
             problems.append("settings.example.json and settings.schema.json must list the same keys")
     except Exception as e:
         problems.append(f"settings checks could not run ({e!r})")
+    problems += compaction_hook()
+    for path in files("skills/*/SKILL.md"):
+        if os.path.basename(os.path.dirname(path)) not in ("protocol", "expert-review") and "Load `sdlc:protocol` with the Skill tool" not in norm(open(path).read()):
+            problems.append(f"{path}: must load sdlc:protocol with the Skill tool")
     for path in files("agents/*.md"):
         try:
             fm = frontmatter(path)
@@ -476,6 +542,9 @@ def structural():
         for s in fm.get("skills", []):
             if s.split(":")[-1] not in skills:
                 problems.append(f"{path}: loads missing skill {s}")
+        loads = " and ".join(f"`{s}`" for s in fm.get("skills", []))
+        if name != "expert-reviewer" and f"If {loads} aren't both in your context in full (at the start, or after a compaction), load them with the Skill tool" not in norm(open(path).read()):
+            problems.append(f"{path}: must reload its own skills with the Skill tool at the start and after a compaction")
     table = set(re.findall(r"^\|[^|]+\| `[a-z-]+` \| `([a-z-]+)` \|", open(os.path.join(ROOT, P)).read(), re.M))
     agents = {os.path.basename(f)[:-3] for f in files("agents/*.md")} - {"expert-reviewer"}
     for name in sorted(table - agents):
@@ -495,8 +564,12 @@ def structural():
 
 # Context budgets (tokens, estimated at 3.7 characters each). Raise only on purpose.
 BUDGETS = {"always_on_descriptions": 3800}
+# After a compaction Claude Code re-attaches only the first 5,000 tokens of each
+# invoked skill. Its docs don't say how it counts them, and sizes here are
+# estimates, so this leaves some room but can't guarantee a skill fits.
+SKILL_CAP = 4700
 FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% headroom
-    P: 4300,
+    P: 4500,  # raised from 4300 for the after-compaction rule; stays under SKILL_CAP
     R + "github.md": 2000,
     R + "workspace.md": 1780,
     R + "templates.md": 1300,
@@ -513,9 +586,16 @@ def budgets():
         size = est(open(os.path.join(ROOT, rel)).read())
         if size > limit:
             problems.append(f"BUDGET: {rel} is ~{size} tokens (limit {limit})")
+    for path in files("skills/*/SKILL.md"):
+        size = est(open(path).read())
+        if size > SKILL_CAP:
+            problems.append(f"BUDGET: {os.path.relpath(path, ROOT)} is ~{size} tokens, past the compaction cap {SKILL_CAP}")
     listing = 0
     for path in files("skills/*/SKILL.md") + files("agents/*.md"):
-        fm = frontmatter(path) or {}
+        try:
+            fm = frontmatter(path) or {}
+        except Exception:
+            continue  # structural() reports frontmatter that doesn't parse
         if fm.get("disable-model-invocation"):
             continue
         listing += est(str(fm.get("description", ""))) + 9
@@ -532,7 +612,7 @@ def main():
             failures.append(f"MISSING: {decision}  [{pattern}]")
     for decision, pattern, rx in FORBIDDEN:
         for p in files(pattern):
-            if p.endswith((".md", ".json", ".py")) or pattern.startswith("hooks"):
+            if p.endswith((".md", ".json", ".py")):
                 if re.search(rx, norm(open(p, errors="ignore").read()), re.I):
                     failures.append(f"RETURNED: {decision}  [{os.path.relpath(p, ROOT)}]")
     for f in failures:

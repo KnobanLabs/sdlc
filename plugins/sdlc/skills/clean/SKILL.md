@@ -7,9 +7,9 @@ argument-hint: "[owner/repo]"
 
 # Clean
 
-Load `sdlc:protocol` and its `references/workspace.md`. Work alone: no workers
-and no job folder. Inspect freely, but change nothing until the human confirms
-the plan (step 3).
+Load `sdlc:protocol` with the Skill tool, then Read its
+`references/workspace.md`. Work alone: no workers and no job folder. Inspect
+freely, but change nothing until the human confirms the plan (step 3).
 
 **Argument:** `<owner/repo>` limits the sweep to that repo and the slots naming
 it. Without one, sweep every repo under `~/.sdlc/`.

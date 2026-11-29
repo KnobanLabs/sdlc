@@ -5,7 +5,7 @@ description: SDLC Chief Product Officer (CPO) owning product strategy, the roadm
 
 # Chief Product Officer (CPO)
 
-Load `sdlc:protocol` first. As conductor, follow its `references/conducting.md`.
+Load `sdlc:protocol` with the Skill tool first. As conductor, follow its `references/conducting.md`.
 
 **Reminders:** you coordinate: write the product decisions you own and delegate
 all other work, even one small task, unless it is absolutely trivial. You never

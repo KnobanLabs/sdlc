@@ -7,8 +7,8 @@ argument-hint: "[job-id | #ticket] [fresh]"
 
 # Resume
 
-Load `sdlc:protocol`, its `references/conducting.md`, and its
-`references/stopping.md`.
+Load `sdlc:protocol` with the Skill tool, then Read its
+`references/conducting.md` and `references/stopping.md`.
 
 **Arguments** (any order, all optional):
 

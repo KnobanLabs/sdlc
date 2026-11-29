@@ -7,7 +7,7 @@ argument-hint: "[job-id] [threshold: low | medium | high | critical]"
 
 # Inbox
 
-Load `sdlc:protocol` and check the inbox per its `references/conducting.md`
+Load `sdlc:protocol` with the Skill tool and check the inbox per its `references/conducting.md`
 (this session's jobs, or the job named).
 
 - A threshold in the arguments applies to these jobs' unanswered questions.
