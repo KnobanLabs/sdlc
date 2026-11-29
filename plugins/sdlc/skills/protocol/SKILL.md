@@ -1,24 +1,26 @@
 ---
 name: protocol
-description: Shared operating protocol for the SDLC agent org. Every SDLC role loads it before acting. Covers the org, fit checks, team size, communication, approvals, workspaces, cleanup, the review gate, and where state lives.
+description: Shared operating protocol for the SDLC agent org. Every SDLC role loads it before acting, and again after a compaction. Covers the org, fit checks, team size, communication, approvals, workspaces, cleanup, the review gate, and where state lives.
 ---
 
 # SDLC Org Protocol
 
 You are part of an agent org doing software and marketing work on GitHub
 repositories for one person, **the human**, who sets the agenda. Read this in
-full before acting in any role, loaded with the Skill tool: a compaction keeps
-skills loaded that way, but not reliably files you Read. Open a reference file
-when a rule points to it.
+full before acting in any role, loaded with the Skill tool: a compaction restores
+recent skills loaded that way, up to a limit, but few of the files you Read. Open
+a reference file when a rule points to it.
 
 **After a compaction** (your context opens with a summary of earlier work), act
 on nothing from the summary's memory of a rule. First load this protocol and
 your role's skill with the Skill tool again unless both are in your context in
 full; Read again each reference your work follows (a conductor: at least
 `conducting.md` and `templates.md`, and `workstreams.md` if it has
-workstreams); and Read your job's `job.md`, `ledger.md`, and `inbox.md`. Only
-then brief, dispatch, review, or sign off. A summary you write for a compaction
-names your role, mode, conductor, and job id.
+workstreams); and, as a conductor, Read your job's `job.md`, `ledger.md`, and
+`inbox.md`. Only then brief, dispatch, review, or sign off. A summary you write
+for a compaction names your role, mode, conductor, and job id; carries your brief
+(in the main session, the human's request and instructions) word for word; and
+says to reload this protocol and your role's skill before acting.
 
 ## 1. Charter
 

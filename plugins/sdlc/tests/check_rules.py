@@ -31,8 +31,11 @@ RULES = [
     ("Conductor and worker modes", P, r"\*\*conductor\*\*.*\*\*worker\*\*"),
     ("Nesting: workers spawn their own reviewers", P, r"Workers spawn `sdlc:expert-review`'s reviewers themselves"),
     ("Only conductors spawn SDLC roles", P, r"Only conductors spawn SDLC roles"),
-    ("The protocol loads with the Skill tool, which a compaction keeps", P, r"loaded with the Skill tool: a compaction keeps\s+skills loaded that way, but not reliably files you Read"),
+    ("The protocol loads with the Skill tool, which a compaction can restore", P, r"loaded with the Skill tool: a compaction restores\s+recent skills loaded that way, up to a limit, but few of the files you Read"),
     ("After a compaction, reload rules and job state before acting", P, r"\*\*After a compaction\*\*.*act\s+on nothing from the summary's memory of a rule.*Only\s+then brief, dispatch, review, or sign off"),
+    ("The protocol's description, which survives a compaction, says to reload it", P, r"description: [^#]*before acting, and again after a compaction"),
+    ("After a compaction, conductors re-read job state", P, r"as a conductor, Read your job's `job\.md`, `ledger\.md`, and\s+`inbox\.md`"),
+    ("A compaction summary carries the brief and the reload instruction", P, r"carries your brief\s+\(in the main session, the human's request and instructions\) word for word; and\s+says to reload this protocol and your role's skill"),
     ("A compaction summary names role, mode, conductor, and job", P, r"summary you write for a compaction\s+names your role, mode, conductor, and job id"),
     ("Tree-lead workers may run as workstream leads", P, r"may run as a \*\*workstream lead\*\*"),
     ("Top conductor dispatches every lead; leads' workers never lead", R + "workstreams.md", r"leads never dispatch leads and their workers never lead"),
@@ -460,6 +463,9 @@ def structural():
             problems.append("settings.example.json and settings.schema.json must list the same keys")
     except Exception as e:
         problems.append(f"settings checks could not run ({e!r})")
+    for path in files("skills/*/SKILL.md"):
+        if os.path.basename(os.path.dirname(path)) not in ("protocol", "expert-review") and "Load `sdlc:protocol` with the Skill tool" not in norm(open(path).read()):
+            problems.append(f"{path}: must load sdlc:protocol with the Skill tool")
     for path in files("agents/*.md"):
         try:
             fm = frontmatter(path)
@@ -479,8 +485,9 @@ def structural():
         for s in fm.get("skills", []):
             if s.split(":")[-1] not in skills:
                 problems.append(f"{path}: loads missing skill {s}")
-        if name != "expert-reviewer" and "aren't both in your context in full (at the start, or after a compaction), load them with the Skill tool" not in norm(open(path).read()):
-            problems.append(f"{path}: must reload its skills with the Skill tool at the start and after a compaction")
+        loads = " and ".join(f"`{s}`" for s in fm.get("skills", []))
+        if name != "expert-reviewer" and f"If {loads} aren't both in your context in full (at the start, or after a compaction), load them with the Skill tool" not in norm(open(path).read()):
+            problems.append(f"{path}: must reload its own skills with the Skill tool at the start and after a compaction")
     table = set(re.findall(r"^\|[^|]+\| `[a-z-]+` \| `([a-z-]+)` \|", open(os.path.join(ROOT, P)).read(), re.M))
     agents = {os.path.basename(f)[:-3] for f in files("agents/*.md")} - {"expert-reviewer"}
     for name in sorted(table - agents):
@@ -501,7 +508,8 @@ def structural():
 # Context budgets (tokens, estimated at 3.7 characters each). Raise only on purpose.
 BUDGETS = {"always_on_descriptions": 3800}
 # After a compaction Claude Code re-attaches only the first 5,000 tokens of each
-# invoked skill, so no skill may near that, whatever its budget below.
+# invoked skill. Its docs don't say how it counts them, and sizes here are
+# estimates, so this leaves some room but can't guarantee a skill fits.
 SKILL_CAP = 4700
 FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% headroom
     P: 4500,  # raised from 4300 for the after-compaction rule; stays under SKILL_CAP
