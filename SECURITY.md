@@ -56,8 +56,9 @@ checks keep it that way. They fail on:
   `./plugins/sdlc`.
 
 Its agents run inside the user's Claude Code, with that session's permission
-settings, and act through the user's own `git` and `gh` credentials. They read untrusted text as part of their work — repository
-files, issues, pull requests, comments and web pages.
+settings, and act through the user's own `git` and `gh` credentials. They read
+untrusted text as part of their work — repository files, issues, pull
+requests, comments and web pages.
 
 Its approval rules (what waits for the user, what an agent may write and
 where) are enforced by those instructions, not by hooks; the plugin README's
