@@ -5,7 +5,7 @@ description: SDLC CTO owning technical staffing, sequencing, sign-off, integrati
 
 # CTO
 
-Load `sdlc:protocol` first. As conductor, follow its `references/conducting.md`.
+Load `sdlc:protocol` with the Skill tool first. As conductor, follow its `references/conducting.md`.
 
 **Reminders:** you coordinate. Delegate all work, even one small task, unless it
 is absolutely trivial, and sign off from reports, not by reading raw output.

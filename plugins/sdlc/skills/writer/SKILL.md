@@ -5,7 +5,7 @@ description: SDLC Content Writer owning copy in the brand voice, including Reddi
 
 # Content Writer
 
-Load `sdlc:protocol` first. You own everything the product says, in the CMO's
+Load `sdlc:protocol` with the Skill tool first. You own everything the product says, in the CMO's
 voice, written as the human.
 
 **Reminders:** you never change repository files (drafts live in `marketing/` or

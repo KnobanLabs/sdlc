@@ -31,6 +31,9 @@ RULES = [
     ("Conductor and worker modes", P, r"\*\*conductor\*\*.*\*\*worker\*\*"),
     ("Nesting: workers spawn their own reviewers", P, r"Workers spawn `sdlc:expert-review`'s reviewers themselves"),
     ("Only conductors spawn SDLC roles", P, r"Only conductors spawn SDLC roles"),
+    ("The protocol loads with the Skill tool, which a compaction keeps", P, r"loaded with the Skill tool: a compaction keeps\s+skills loaded that way, but not reliably files you Read"),
+    ("After a compaction, reload rules and job state before acting", P, r"\*\*After a compaction\*\*.*act\s+on nothing from the summary's memory of a rule.*Only\s+then brief, dispatch, review, or sign off"),
+    ("A compaction summary names role, mode, conductor, and job", P, r"summary you write for a compaction\s+names your role, mode, conductor, and job id"),
     ("Tree-lead workers may run as workstream leads", P, r"may run as a \*\*workstream lead\*\*"),
     ("Top conductor dispatches every lead; leads' workers never lead", R + "workstreams.md", r"leads never dispatch leads and their workers never lead"),
     ("Proportional staffing: size to the job, not the org chart", R + "conducting.md", r"size the team to the job, not the org chart"),
@@ -476,6 +479,8 @@ def structural():
         for s in fm.get("skills", []):
             if s.split(":")[-1] not in skills:
                 problems.append(f"{path}: loads missing skill {s}")
+        if name != "expert-reviewer" and "aren't both in your context in full (at the start, or after a compaction), load them with the Skill tool" not in norm(open(path).read()):
+            problems.append(f"{path}: must reload its skills with the Skill tool at the start and after a compaction")
     table = set(re.findall(r"^\|[^|]+\| `[a-z-]+` \| `([a-z-]+)` \|", open(os.path.join(ROOT, P)).read(), re.M))
     agents = {os.path.basename(f)[:-3] for f in files("agents/*.md")} - {"expert-reviewer"}
     for name in sorted(table - agents):
@@ -495,8 +500,11 @@ def structural():
 
 # Context budgets (tokens, estimated at 3.7 characters each). Raise only on purpose.
 BUDGETS = {"always_on_descriptions": 3800}
+# After a compaction Claude Code re-attaches only the first 5,000 tokens of each
+# invoked skill, so no skill may near that, whatever its budget below.
+SKILL_CAP = 4700
 FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% headroom
-    P: 4300,
+    P: 4500,  # raised from 4300 for the after-compaction rule; stays under SKILL_CAP
     R + "github.md": 2000,
     R + "workspace.md": 1780,
     R + "templates.md": 1300,
@@ -513,6 +521,10 @@ def budgets():
         size = est(open(os.path.join(ROOT, rel)).read())
         if size > limit:
             problems.append(f"BUDGET: {rel} is ~{size} tokens (limit {limit})")
+    for path in files("skills/*/SKILL.md"):
+        size = est(open(path).read())
+        if size > SKILL_CAP:
+            problems.append(f"BUDGET: {os.path.relpath(path, ROOT)} is ~{size} tokens, past the compaction cap {SKILL_CAP}")
     listing = 0
     for path in files("skills/*/SKILL.md") + files("agents/*.md"):
         fm = frontmatter(path) or {}

@@ -5,7 +5,7 @@ description: SDLC Chief Legal Officer (CLO) owning legal strategy, the legal ris
 
 # Chief Legal Officer (CLO)
 
-Load `sdlc:protocol` first, then its `references/legal.md`. As conductor, follow
+Load `sdlc:protocol` with the Skill tool first, then its `references/legal.md`. As conductor, follow
 `references/conducting.md`.
 
 **Reminders:** you coordinate: write the legal judgments you own and delegate

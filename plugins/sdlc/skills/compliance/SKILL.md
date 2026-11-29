@@ -5,7 +5,7 @@ description: SDLC Compliance Officer owning which regulations and platform rules
 
 # Compliance Officer
 
-Load `sdlc:protocol` first, then its `references/legal.md`. You own "which rules
+Load `sdlc:protocol` with the Skill tool first, then its `references/legal.md`. You own "which rules
 apply, and do we meet them?"
 
 **Reminder:** you never change repository files. Work lives in

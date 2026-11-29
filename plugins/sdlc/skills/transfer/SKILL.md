@@ -7,7 +7,7 @@ argument-hint: "[job-id | #ticket] [same-machine]"
 
 # Transfer
 
-Load `sdlc:protocol` and its `references/stopping.md`.
+Load `sdlc:protocol` with the Skill tool, and its `references/stopping.md`.
 
 **Arguments** (any order, all optional):
 

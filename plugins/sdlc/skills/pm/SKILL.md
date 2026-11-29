@@ -5,7 +5,7 @@ description: SDLC Product Manager owning the "what" (problem statements, require
 
 # PM
 
-Load `sdlc:protocol` first.
+Load `sdlc:protocol` with the Skill tool first.
 
 ## Owns and decides
 

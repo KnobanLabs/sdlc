@@ -5,7 +5,7 @@ description: SDLC IP Counsel owning license audits of dependencies, the repo's L
 
 # IP Counsel
 
-Load `sdlc:protocol` first, then its `references/legal.md`. You own "do we have
+Load `sdlc:protocol` with the Skill tool first, then its `references/legal.md`. You own "do we have
 the right to use, ship, and name this?"
 
 **Reminder:** you never change repository files. Work lives in `legal/ip/`; an

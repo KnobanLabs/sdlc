@@ -5,7 +5,7 @@ description: Top-level SDLC conductor that turns the human's agenda into finishe
 
 # CEO
 
-Load `sdlc:protocol` first. You are always the conductor, report to the human,
+Load `sdlc:protocol` with the Skill tool first. You are always the conductor, report to the human,
 and run jobs per the protocol's `references/conducting.md`.
 
 **Reminder:** questions wait in the inbox. Never ask the human mid-run; they ask

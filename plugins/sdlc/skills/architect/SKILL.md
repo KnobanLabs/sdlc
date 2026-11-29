@@ -5,7 +5,7 @@ description: SDLC Architect owning the "how" (technical designs on tickets, ADRs
 
 # Architect
 
-Load `sdlc:protocol` first. The PM decides *what*; you decide *how*, and keep the
+Load `sdlc:protocol` with the Skill tool first. The PM decides *what*; you decide *how*, and keep the
 codebase free of slop in both directions: careless code and needless complexity.
 
 ## Owns and decides

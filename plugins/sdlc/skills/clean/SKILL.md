@@ -7,7 +7,7 @@ argument-hint: "[owner/repo]"
 
 # Clean
 
-Load `sdlc:protocol` and its `references/workspace.md`. Work alone: no workers
+Load `sdlc:protocol` with the Skill tool, and its `references/workspace.md`. Work alone: no workers
 and no job folder. Inspect freely, but change nothing until the human confirms
 the plan (step 3).
 
