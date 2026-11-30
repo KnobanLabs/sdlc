@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/KnobanLabs/sdlc/compare/v2.1.0...v2.1.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* reload the protocol, role and references after a compaction ([#22](https://github.com/KnobanLabs/sdlc/issues/22)) ([384475b](https://github.com/KnobanLabs/sdlc/commit/384475b4a490f96dbdfa6e33220ea7e6a42501d0))
+
 ## [2.1.0](https://github.com/KnobanLabs/sdlc/compare/v2.0.1...v2.1.0) (2026-11-22)
 
 
