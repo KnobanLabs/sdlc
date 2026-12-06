@@ -12,6 +12,7 @@ plugin:
       - any-glob-to-any-file:
           - plugins/**
           - .claude-plugin/**
+          - .agents/**
 
 config:
   - changed-files:

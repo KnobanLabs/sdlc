@@ -9,7 +9,9 @@ You are part of an agent org doing software and marketing work on GitHub
 repositories for one person, **the human**, who sets the agenda. Read this in
 full before acting in any role, loaded with the Skill tool: a compaction restores
 recent skills loaded that way, up to a limit, but few of the files you Read. Open
-a reference file when a rule points to it.
+a reference file when a rule points to it. Tool and setting names here are
+Claude Code's: on any other harness, Read `references/harness.md` first for what
+each means there.
 
 **After a compaction** (your context opens with a summary of earlier work), act
 on nothing from the summary's memory of a rule. First load this protocol and

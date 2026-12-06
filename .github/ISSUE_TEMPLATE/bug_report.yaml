@@ -36,11 +36,13 @@ body:
       required: true
 
   - type: input
-    id: claude-code
+    id: agent-cli
     attributes:
-      label: Claude Code Version
-      description: What `claude --version` prints, and where you ran it.
-      placeholder: '2.1.310, terminal (or VS Code, desktop app)'
+      label: Agent CLI and Version
+      description:
+        Claude Code and what `claude --version` prints, or Codex CLI, Copilot
+        CLI or Antigravity CLI and its version, and where you ran it.
+      placeholder: 'Claude Code 2.1.310, terminal (or VS Code, desktop app)'
     validations:
       required: true
 

@@ -18,8 +18,9 @@ Include as much detail as possible:
 - A description of the vulnerability and its potential impact
 - Steps to reproduce or a proof-of-concept, such as the prompt, repository
   content or issue text that leads an agent astray
-- The plugin version (`claude plugin details sdlc`) and Claude Code version
-  (`claude --version`)
+- The plugin version (`claude plugin details sdlc`), and the agent CLI you ran
+  it in with its version (`claude --version`, or Codex CLI's, Copilot CLI's or
+  Antigravity CLI's)
 - Any suggested mitigations
 
 You can expect an acknowledgement within 72 hours and a resolution timeline
@@ -55,15 +56,27 @@ checks keep it that way. They fail on:
 - a marketplace entry that holds more than metadata or points anywhere but
   `./plugins/sdlc`.
 
-Its agents run inside the user's Claude Code, with that session's permission
-settings, and act through the user's own `git` and `gh` credentials. They read
+Codex CLI, Copilot CLI and Antigravity CLI load the same files, experimentally
+(the plugin README's _Other agent CLIs_). For them the plugin adds a second
+manifest that must match the first, a Codex catalog with the one entry, and
+`rules/AGENTS.md`, the same reminder as fixed text that Antigravity keeps in
+context. None of them runs anything: the rule checks hold those files to that
+shape, and keep out a root `plugin.json`, which would change what Copilot CLI
+loads. Codex runs the hook only after the user trusts it; Copilot CLI and
+Antigravity never run it. That support is built from each CLI's documentation
+and untested, so how those hosts treat the plugin's files is less certain than
+on Claude Code.
+
+Its agents run inside the user's Claude Code, or one of those other hosts, with
+that session's permission settings, and act through the user's own `git` and `gh` credentials. They read
 untrusted text as part of their work — repository files, issues, pull
 requests, comments and web pages.
 
 Its approval rules (what waits for the user, what an agent may write and
 where) are enforced by those instructions, not by hooks; the plugin README's
-_Known gaps_ says so. Claude Code's own permission prompts and settings stay the
-user's enforced boundary.
+_Known gaps_ says so. The host's own permission prompts, sandbox and settings
+stay the user's enforced boundary, and the instructions tell an agent to report
+a refusal, never to work around it.
 
 ### In scope
 
@@ -81,8 +94,9 @@ user's enforced boundary.
 
 ### Out of scope (by design)
 
-- Vulnerabilities in Claude Code itself, or in the model's behavior apart from
-  what these instructions ask of it: report those to Anthropic
-- Anything a user's own Claude Code permission settings allow, such as
+- Vulnerabilities in Claude Code or another host itself, or in a model's
+  behavior apart from what these instructions ask of it: report those to its
+  vendor
+- Anything a user's own permission settings on their host allow, such as
   auto-approved commands
 - Unpatched copies: a user who hasn't updated to the latest release
