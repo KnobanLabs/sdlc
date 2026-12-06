@@ -229,10 +229,13 @@ Then these sections:
 - **Merging:** with the merge queue, **Merge when ready** or
   `gh pr merge <number>` queues a green PR. The queue squashes it onto the
   latest `develop` with the PRs ahead of it, and runs `Validate Branch` again.
-  A failure drops the PR from the queue; fix the branch and queue it again,
-  since rerunning the failed run doesn't. The branch needn't be up to date. The
-  required checks are `validation-outcome` and `pr-lint-title`, and a new job
-  joins them through `validation-outcome`'s `needs`, never the ruleset.
+  Unless the queue requires every entry to pass, only the last run in a group
+  must pass, so a PR whose own run failed still merges when one behind it
+  passes. Otherwise a failure drops the PR from the queue; fix the branch and
+  queue it again, since rerunning the failed run doesn't. The branch needn't be
+  up to date. The required checks are `validation-outcome` and `pr-lint-title`,
+  and a new job joins them through `validation-outcome`'s `needs`, never the
+  ruleset.
   Without the queue: `gh pr merge <number> --squash --auto`, which merges once
   the same checks pass. Without a ruleset, nothing is required, so auto-merge
   would merge at once: say instead to wait for green checks, then
