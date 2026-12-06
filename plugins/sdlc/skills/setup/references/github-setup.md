@@ -163,6 +163,7 @@ the repository's admin role, so the human can still act in an emergency.
         "allowed_merge_methods": ["squash"],
         "dismiss_stale_reviews_on_push": false,
         "require_code_owner_review": true,
+        "require_extra_approval_for_unattributed_changes": true,
         "require_last_push_approval": false,
         "required_approving_review_count": 0,
         "required_review_thread_resolution": true
@@ -182,9 +183,9 @@ the repository's admin role, so the human can still act in an emergency.
     {
       "type": "merge_queue",
       "parameters": {
-        "check_response_timeout_minutes": 60,
-        "grouping_strategy": "ALLGREEN",
-        "max_entries_to_build": 5,
+        "check_response_timeout_minutes": 360,
+        "grouping_strategy": "HEADGREEN",
+        "max_entries_to_build": 3,
         "max_entries_to_merge": 5,
         "merge_method": "SQUASH",
         "min_entries_to_merge": 1,
