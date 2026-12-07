@@ -30,7 +30,9 @@ and `gh issue view 1234`, and if it's both a valid PR and a valid issue, take it
 as the target and say so.
 
 First confirm you can spawn subagents. If not, say so and offer a single inline
-review; never silently degrade the loop into one pass.
+review; never silently degrade the loop into one pass. Outside Claude Code, read
+`harness.md` in the `sdlc:protocol` skill's `references/` first, for your
+harness's spawn and message tools.
 
 ## Ticket
 

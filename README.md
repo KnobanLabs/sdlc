@@ -11,7 +11,9 @@ product (CPO, PM, Data Analyst, Product Designer). Every repo change passes a
 multi-round expert review, and questions wait in an inbox instead of
 interrupting you.
 
-This repository is also the `KnobanLabs` Claude Code plugin marketplace.
+This repository is also the `KnobanLabs` Claude Code plugin marketplace. The
+plugin also installs in Codex CLI, GitHub Copilot CLI and Antigravity CLI, as
+an experiment: see [Other agent CLIs](#other-agent-clis-experimental).
 
 ## Install
 
@@ -107,6 +109,45 @@ Keep in mind:
   `claude plugin uninstall sdlc@KnobanLabs` and
   `claude plugin marketplace remove KnobanLabs`.
 
+## Other agent CLIs (experimental)
+
+The plugin is written for Claude Code, the only host it is tested on. The same
+files also install in three other agent CLIs, where its agents read a
+translation table
+([`harness.md`](plugins/sdlc/skills/protocol/references/harness.md)) for what
+each Claude Code tool and setting means there. That support was built from each
+CLI's documentation and **has not been run**. Expect rough edges, and please
+[report](https://github.com/KnobanLabs/sdlc/issues/new/choose) what you find.
+
+| CLI | Install |
+|---|---|
+| [Codex CLI](https://learn.chatgpt.com/docs/plugins) | `codex plugin marketplace add KnobanLabs/sdlc`, then `codex plugin add sdlc@KnobanLabs` |
+| [GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference) | `copilot plugin marketplace add KnobanLabs/sdlc`, then `copilot plugin install sdlc@KnobanLabs` |
+| [Antigravity CLI](https://antigravity.google/docs/plugins) | Clone this repository, then `agy plugin install /path/to/sdlc/plugins/sdlc`. It has no update command: pull and install again |
+
+Each host needs some setup of its own, and each has gaps Claude Code doesn't:
+see [Other agent CLIs](plugins/sdlc/README.md#other-agent-clis) in the plugin's
+README before you start.
+
+### DeepSeek models
+
+DeepSeek is a model vendor, so the plugin reaches its models through a host
+that can run them. DeepSeek publishes setup guides for
+[Claude Code](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/),
+[Codex](https://api-docs.deepseek.com/quick_start/agent_integrations/codex/) and
+[Copilot CLI](https://github.com/deepseek-ai/awesome-deepseek-agent/blob/main/docs/copilot_cli.md);
+follow the one for your host, then install the plugin as that host does. This
+is untested too, and:
+
+- Anthropic
+  [doesn't support](https://code.claude.com/docs/en/llm-gateway) routing Claude
+  Code to non-Claude models. Users have reported subagent spawns failing on
+  DeepSeek's endpoint, and the org depends on subagents.
+- A model you ask a role to use (`opus`, `sonnet`) resolves to whatever your
+  setup maps that name to, which DeepSeek's guide points at its own models.
+- DeepSeek's own agent, DeepSeek Harness, isn't supported: its plugins are code
+  packages, and this plugin ships none.
+
 ## Requirements
 
 - Claude Code with subagent nesting on (the default):
@@ -124,7 +165,8 @@ the layout, and known gaps. [CHANGELOG.md](CHANGELOG.md) lists each release.
 
 | Path | Contents |
 |---|---|
-| `.claude-plugin/marketplace.json` | The `KnobanLabs` marketplace catalog |
+| `.claude-plugin/marketplace.json` | The `KnobanLabs` marketplace catalog, which Copilot CLI reads too |
+| `.agents/plugins/marketplace.json` | The same catalog, where Codex CLI looks for it |
 | `plugins/sdlc/` | The `sdlc` plugin |
 | `.github/` | CI, issue forms, the PR template, labels |
 | `AGENTS.md` | Instructions for coding agents working on this repository |

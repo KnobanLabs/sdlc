@@ -153,11 +153,13 @@ new session.
 
 | Path | Contents |
 |---|---|
-| `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, screenshots, repo profile, legal, design, templates) |
+| `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, screenshots, repo profile, legal, design, templates, and `harness.md`, which tells agents outside Claude Code what each Claude Code tool and setting means on their host) |
 | `skills/<role>/` | Nineteen role skills, plus `clean`, `inbox`, `resume`, `setup`, `stop`, `transfer`, and `expert-review` |
 | `skills/setup/references/` | Setup's interview and defaults, its GitHub setup (settings, rulesets, the Project and its views, and the steps that need a browser), and the files it writes |
 | `agents/` | Worker definitions for every role except the CEO, plus the read-only `expert-reviewer` |
 | `hooks/hooks.json` | One `SessionStart` hook for compactions. It prints a fixed reminder to reload `sdlc:protocol` and the role's skill, because a resumed session's first compaction can restore no skills. It runs in every session with the plugin, adding about 90 tokens per compaction, and runs nothing but `echo` |
+| `.antigravity-plugin/plugin.json` | The manifest Antigravity CLI reads, the same as `.claude-plugin/plugin.json`. Codex CLI and Copilot CLI read Claude Code's |
+| `rules/AGENTS.md` | The compaction reminder as an Antigravity always-on rule, since Antigravity has no hook that fires after a compaction. About 90 tokens each turn, on Antigravity only; it is text and runs nothing |
 | `evals/` | Behavior cases for `claude plugin eval`, each run with and without the plugin: routing to each role (tag `smoke`), protocol rules such as fit checks and team planning (`protocol`), and untrusted ticket and comment text (`security`) |
 | `tests/check_rules.py` | Verifies every recorded decision is still stated and removed features stay removed. It also enforces token budgets on the files agents load most. Run `python3 tests/check_rules.py` after any edit (needs PyYAML); update its entry when a decision changes, and raise a budget only on purpose |
 
@@ -173,3 +175,82 @@ Local state lives in `~/.sdlc/`: settings, and per-repo profiles and jobs.
   instruction too (they have no edit or spawn tools, but can read GitHub and
   the web to verify behavior).
 - Agent teams are optional and experimental; everything works without them.
+- Codex CLI, Copilot CLI and Antigravity CLI are untested, and each has gaps of
+  its own: see [Other agent CLIs](#other-agent-clis).
+
+## Other agent CLIs
+
+Codex CLI, GitHub Copilot CLI and Antigravity CLI load the same files. This
+support is **experimental and has not been run**: it was built from each CLI's
+documentation, and each host's notes below are what that documentation says.
+Outside Claude Code, agents read `skills/protocol/references/harness.md` for
+their host's equivalent of each Claude Code tool and setting. The quick start
+above applies, apart from the Claude Code settings in steps 3 and 5.
+
+On every host the org writes job state under `~/.sdlc/` and reaches GitHub with
+`git` and `gh`. Where a host's sandbox or permission mode blocks either, allow
+that path and those commands in the host's own settings, or approve them when
+asked. Agents are told to report a refusal to you, never to work around it.
+
+### Codex CLI
+
+- **Install:** `codex plugin marketplace add KnobanLabs/sdlc`, then
+  `codex plugin add sdlc@KnobanLabs`, and start a new session.
+- **Trust the hook:** open `/hooks` and trust the plugin's one hook, the same
+  `echo` Claude Code runs after a compaction. Codex doesn't run it until you
+  do, and runs it in the main session only.
+- **Raise the agent limit:** Codex allows 3 spawned agents at once by default,
+  counted across the whole tree, which is one worker and its two reviewers. To
+  run workers side by side, set `max_concurrent_threads_per_session` under
+  `[agents]` in `~/.codex/config.toml` (12 runs four). On an older model whose
+  subagents can't spawn their own, also set `max_depth = 3` there. Conductors
+  tell you when a limit is too low for the plan.
+- **Sandbox:** add `~/.sdlc` to `sandbox_workspace_write.writable_roots`, and
+  allow the sandbox network access for `git` and `gh`. Codex keeps a
+  repository's `.git` read-only in its sandbox whatever you allow, so each
+  worktree, commit and other git write asks for your approval.
+- **Skills** are invoked with `$`, not `/` (`$sdlc:setup`); `/skills` lists
+  what Codex calls each.
+- **Gaps:** a Codex plugin can't ship agents, so each role is a general
+  subagent given its role in its brief. Subagents get no worktree of their own,
+  so workers that write files make one under
+  `~/.sdlc/<owner>/<repo>/worktrees/`. Questions arrive as plain text. Codex can
+  add a `Co-authored-by: Codex` trailer with no local setting to turn it off;
+  agents strip it before pushing.
+
+### GitHub Copilot CLI
+
+- **Install:** `copilot plugin marketplace add KnobanLabs/sdlc`, then
+  `copilot plugin install sdlc@KnobanLabs`.
+- **Attribution:** set `includeCoAuthoredBy` to `false` in
+  `~/.copilot/settings.json`.
+- **Agent limit:** how many agents run at once depends on your Copilot plan,
+  from 2 to 32. At 4, a conductor runs one worker and its reviewers at a time.
+  `subagents.maxConcurrency` in `~/.copilot/settings.json` raises it only on
+  usage-based billing.
+- **Skills:** Copilot may list them by bare name (`/setup`, `/stop`) instead of
+  `/sdlc:<skill>`; `/skills` shows what it calls each. `/resume` is Copilot's
+  own command, so the plugin's resume skill may not be reachable there.
+- **Gaps:** the compaction hook never fires, since Copilot has no event after
+  a compaction; the protocol's own rule covers it. Subagents get no worktree of
+  their own, as on Codex. Nothing lets an agent stop another, so
+  `/sdlc:stop now` asks you to stop what is still running from `/tasks`. A
+  skill of your own with the same name as one of the plugin's takes its place.
+  Copilot documents plugin agents as `*.agent.md` files, which the plugin's
+  aren't; if it doesn't load them, each role is a general subagent given its
+  role in its brief.
+
+### Antigravity CLI
+
+- **Install:** clone this repository, then run
+  `agy plugin install /path/to/sdlc/plugins/sdlc`. To update, pull and install
+  again.
+- **Permissions:** sandboxed commands have no network by default, and writes
+  to hidden folders such as `~/.sdlc/` ask first. Allow them in its
+  [permission settings](https://antigravity.google/docs/permissions).
+- **Gaps:** Antigravity loads the plugin's `agents/` folder, but those files'
+  frontmatter is written for Claude Code and isn't documented to work there, so
+  each role is a general subagent given its role in its brief. If the install
+  rejects the agent files, please report it. Stopping an agent with
+  `/sdlc:stop now` deletes its worktree, so agents are asked to commit first.
+  No setting for commit attribution is documented; agents strip it.

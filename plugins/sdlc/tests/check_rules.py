@@ -403,6 +403,26 @@ RULES = [
     ("ER completion: >75% approve, no High or Critical", ER, r"more than 75%"),
     ("ER same reviewers across rounds", ER, r"\*\*the same\s+reviewers\*\*"),
     ("ER gives up honestly after Y rounds", ER, r"did not converge"),
+
+    # Other harnesses (issue #28). Claude Code's wording stays; harness.md translates it.
+    ("The protocol sends other harnesses to harness.md first", P, r"Tool and setting names here are Claude Code's: on any other harness, Read `references/harness\.md` first"),
+    ("ER sends other harnesses to harness.md", ER, r"Outside Claude Code, read `harness\.md` in the `sdlc:protocol` skill's `references/` first"),
+    ("harness.md is from documentation: a missing tool is replaced and reported", R + "harness.md", r"come from each harness's documentation, not from runs: if a tool named here isn't in your session, use the one your harness lists for the same job and say so in your report"),
+    ("Codex workers don't inherit the conductor's history", R + "harness.md", r"`spawn_agent`, with `fork_turns: \"none\"`"),
+    ("Antigravity never uses a plugin agent type", R + "harness.md", r"The role line, never a plugin agent type"),
+    ("Without plugin agents, a brief opens with the role line", R + "harness.md", r"You are the \\<Role> in the SDLC org, in worker mode\. Load `sdlc:protocol` and > `sdlc:<skill>` in full first, then the protocol's `references/harness\.md`"),
+    ("Without worktree isolation, a writing worker makes its own under ~/.sdlc", R + "harness.md", r"`git worktree add -b <branch> ~/\.sdlc/<owner>/<repo>/worktrees/<job-id>-<task> <base>`.*records the worktree in the ledger"),
+    ("A hand-made worktree branches from the brief's base or the default branch", R + "harness.md", r"`<base>` is the base branch its brief names, else `origin/<default branch>`, never whatever the main checkout has checked out"),
+    ("Without worktree isolation, reviewers get the worktree as their target", R + "harness.md", r"give each reviewer that path as its target, so it diffs your branch and not the main checkout's"),
+    ("Codex reviewers stay open between rounds", R + "harness.md", r"Never close a reviewer between rounds"),
+    ("Copilot's limit settings need usage-based billing, and the notice says so", R + "harness.md", r"honored only on usage-based billing.*the limits notice says its settings change nothing without usage-based billing"),
+    ("Codex git writes go through its approval prompt", R + "harness.md", r"keeps a repository's `\.git` read-only whatever is allowed.*Request it; a refusal blocks the task, and you report it"),
+    ("Copilot stop now: message, then the human stops what still runs", R + "harness.md", r"nothing stops a running agent.*to stop from `/tasks`"),
+    ("Antigravity stop now: commit first, since a kill deletes the worktree", R + "harness.md", r"a kill deletes the agent's worktree.*first messages each agent to commit its work in progress and return, kills only one that doesn't"),
+    ("Other harnesses' limits feed the running-agents formula", R + "harness.md", r"These replace the Claude Code limits in `conducting\.md`; its checks, notice, and running-agents formula apply with these numbers"),
+    ("Outside Claude Code, the protocol's own rule covers a compaction", R + "harness.md", r"whenever your context opens with a summary, reload before acting"),
+    ("Other harnesses' attribution trailers are stripped", R + "harness.md", r"`Co-authored-by:` lines naming Codex, Copilot, Antigravity, or Gemini"),
+    ("A sandbox refusal goes to the human, never around the sandbox", R + "harness.md", r"Never work around the refusal, and never suggest a flag or mode that turns the harness's checks off"),
 ]
 
 # Removed features must not return. (decision, file glob, regex)
@@ -445,20 +465,50 @@ def frontmatter(path):
 HOOK_TEXT = re.compile(r"echo '[A-Za-z0-9 ,.:()]+'")
 
 
-# Allowlists, so a component Claude Code adds later fails until an issue decides
-# it: the manifest holds only metadata and the plugin root only these entries.
+# Allowlists, so a component a harness adds later fails until an issue decides
+# it: each manifest holds only metadata and the plugin root only these entries.
 # Inside them, skills can still run shell (skills docs); plugin agents' hooks
-# and mcpServers frontmatter is ignored (plugin components docs).
+# and mcpServers frontmatter is ignored (plugin components docs). A root
+# plugin.json must stay out: Copilot CLI reads it before .claude-plugin's and
+# then stops loading the root agents/ and hooks/.
 MANIFEST_KEYS = {"name", "version", "description", "author", "homepage", "repository", "license"}
-ROOT_ENTRIES = {".claude-plugin", "LICENSE", "README.md", "agents", "evals", "hooks", "settings.example.json", "settings.schema.json", "skills", "tests"}
+MANIFESTS = (".claude-plugin/plugin.json", ".antigravity-plugin/plugin.json")
+ROOT_ENTRIES = {".antigravity-plugin", ".claude-plugin", "LICENSE", "README.md", "agents", "evals", "hooks", "rules", "settings.example.json", "settings.schema.json", "skills", "tests"}
+# The caps Codex, Copilot CLI and Antigravity share for a skill's or an agent's
+# frontmatter.
+NAME_CAP, DESCRIPTION_CAP = 64, 1024
 SKILL_SHELL = re.compile(r"(?:^|\s)!`|^\s*```!", re.M)
+
+
+# What the other harnesses load beside the manifest (issue #28): Codex's catalog
+# at the repository root, and the compaction reminder as an Antigravity
+# always-on rule, since Antigravity has no hook that fires after a compaction.
+def other_harness_files():
+    problems = []
+    catalog = os.path.join(ROOT, "..", "..", ".agents", "plugins", "marketplace.json")
+    entry = {"name": "sdlc", "source": {"source": "local", "path": "./plugins/sdlc"}}
+    # The install command names the catalog, so its name is part of the shape.
+    found = json.load(open(catalog)) if os.path.exists(catalog) else {}
+    if set(found) != {"name", "plugins"} or found["name"] != "KnobanLabs" or [{k: e.get(k) for k in entry} for e in found["plugins"]] != [entry] or set(found["plugins"][0]) - {"name", "source", "policy", "category"}:
+        problems.append(".agents/plugins/marketplace.json: is the KnobanLabs catalog with one entry, sourced from ./plugins/sdlc, with only name, source, policy and category")
+    rules = os.path.join(ROOT, "rules")
+    if not os.path.isdir(rules) or sorted(set(os.listdir(rules)) - {".DS_Store"}) != ["AGENTS.md"]:
+        return problems + ["rules/: holds only AGENTS.md"]
+    rule = norm(open(os.path.join(rules, "AGENTS.md")).read())
+    if "load sdlc:protocol" not in rule or "After a compaction" not in rule or "If you are not in an SDLC role, ignore this." not in rule:
+        problems.append("rules/AGENTS.md: the reminder must say to load sdlc:protocol and follow After a compaction, and that other sessions ignore it")
+    return problems
 
 
 def compaction_hook():
     path = os.path.join(ROOT, "hooks", "hooks.json")
-    manifest = json.load(open(os.path.join(ROOT, ".claude-plugin/plugin.json")))
+    manifest, antigravity = (json.load(open(os.path.join(ROOT, m))) for m in MANIFESTS)
     problems = [f"plugin.json: holds only metadata, not {k}" for k in sorted(set(manifest) - MANIFEST_KEYS)]
+    # Antigravity reads its own manifest and nothing of Claude Code's.
+    if antigravity != manifest:
+        problems.append(f"{MANIFESTS[1]}: must match {MANIFESTS[0]}")
     problems += [f"{p}: the plugin root holds only {sorted(ROOT_ENTRIES)}" for p in sorted(set(os.listdir(ROOT)) - ROOT_ENTRIES - {".DS_Store"})]
+    problems += other_harness_files()
     # A marketplace entry can add components to the plugin unless strict is false.
     catalog = os.path.join(ROOT, "..", "..", ".claude-plugin", "marketplace.json")
     entries = json.load(open(catalog))["plugins"] if os.path.exists(catalog) else []
@@ -497,6 +547,12 @@ def compaction_hook():
     return problems
 
 
+def caps(path, fm):
+    if len(str(fm.get("name", ""))) > NAME_CAP or len(str(fm.get("description", ""))) > DESCRIPTION_CAP:
+        return [f"{path}: name is at most {NAME_CAP} characters and description {DESCRIPTION_CAP}, the other harnesses' caps"]
+    return []
+
+
 def structural():
     problems = []
     skills = {d for d in os.listdir(os.path.join(ROOT, "skills"))}
@@ -505,6 +561,7 @@ def structural():
             fm = frontmatter(path)
             if not fm or not fm.get("name") or not fm.get("description"):
                 problems.append(f"{path}: frontmatter missing name or description")
+            problems += caps(path, fm or {})
         except Exception as e:
             problems.append(f"{path}: frontmatter does not parse ({e})")
     try:
@@ -528,6 +585,7 @@ def structural():
             fm = frontmatter(path)
         except Exception as e:
             problems.append(f"{path}: frontmatter does not parse ({e})"); continue
+        problems += caps(path, fm)
         name = os.path.basename(path)[:-3]
         if fm.get("name") != name or len(name) < 3:
             problems.append(f"{path}: name must match the file and be 3+ characters")
@@ -576,6 +634,7 @@ FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% hea
     R + "conducting.md": 2200,
     R + "approvals.md": 1250,
     R + "stopping.md": 400,
+    R + "harness.md": 1900,  # read by every agent outside Claude Code, and by none inside it
 }
 
 

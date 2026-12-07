@@ -14,13 +14,21 @@ plus one hook that prints a fixed reminder after a compaction, with no MCP
 servers or executables. It is public under the MIT License. Users install it with
 `/plugin marketplace add KnobanLabs/sdlc` and `/plugin install sdlc@KnobanLabs`.
 
+It is written for Claude Code and tested only there. Codex CLI, Copilot CLI and
+Antigravity CLI load the same files, experimentally: outside Claude Code, agents
+read `skills/protocol/references/harness.md` for what each Claude Code tool and
+setting means on their host.
+
 | Path                              | What it is                                                            |
 | --------------------------------- | --------------------------------------------------------------------- |
-| `.claude-plugin/marketplace.json` | The marketplace catalog: one entry, `sdlc`, sourced from `./plugins/sdlc` |
+| `.claude-plugin/marketplace.json` | The marketplace catalog: one entry, `sdlc`, sourced from `./plugins/sdlc`. Copilot CLI reads it too |
+| `.agents/plugins/marketplace.json` | The same catalog, where Codex CLI looks for it |
 | `plugins/sdlc/`                   | The plugin. `plugins/sdlc/README.md` describes its org and layout     |
 | `plugins/sdlc/skills/`            | One folder per skill; `protocol/` is the shared protocol every role loads |
 | `plugins/sdlc/agents/`            | Worker definitions for every role except the CEO                      |
 | `plugins/sdlc/hooks/hooks.json`   | The one hook: after a compaction, tells a role to reload its instructions |
+| `plugins/sdlc/.antigravity-plugin/plugin.json` | Antigravity CLI's manifest, a copy of `.claude-plugin/plugin.json` |
+| `plugins/sdlc/rules/AGENTS.md`    | The compaction reminder as an Antigravity always-on rule              |
 | `plugins/sdlc/tests/check_rules.py` | Recorded decisions, removed features, structure and token budgets   |
 | `plugins/sdlc/evals/`             | Behavior cases for `claude plugin eval`, one folder per case          |
 
@@ -45,13 +53,23 @@ case when an agent misbehaves in a way a rule should have prevented.
 
 ## Plugin Rules
 
-- **Never edit `version`** in `plugins/sdlc/.claude-plugin/plugin.json` by
-  hand. release-please moves it, with `version.txt`, `CHANGELOG.md` and the
-  `$schema` URL in `plugins/sdlc/settings.example.json`, in its release PR.
+- **Never edit `version`** in `plugins/sdlc/.claude-plugin/plugin.json` or
+  `plugins/sdlc/.antigravity-plugin/plugin.json` by hand. release-please moves
+  both, with `version.txt`, `CHANGELOG.md` and the `$schema` URL in
+  `plugins/sdlc/settings.example.json`, in its release PR.
   Users receive an update only when `version` changes. Never set `version` in
   `marketplace.json`.
-- **Keep the names in step.** The entry `name` in `marketplace.json` and the
-  `name` in `plugin.json` are both `sdlc`. Renaming either breaks every install.
+- **Keep the names in step.** The entry `name` in both marketplace catalogs and
+  the `name` in both manifests are `sdlc`. Renaming any breaks every install.
+  The two manifests are identical; change them together.
+- **No `plugin.json` at the plugin root.** Copilot CLI reads one before
+  `.claude-plugin/plugin.json`, and then stops loading the root `agents/` and
+  `hooks/`.
+- **Claude Code's wording stays.** Skills and agents name Claude Code's tools
+  and settings. What another host calls each goes in
+  `skills/protocol/references/harness.md`, not into the skills; a host-specific
+  rule the instructions need goes there too. Nothing there has been run, so say
+  where a new entry comes from in the pull request.
 - **`check_rules.py` is the record of decisions.** When a change alters a
   recorded decision, update its entry in `RULES` in the same pull request.
   Raise a token budget only on purpose, and say why in the pull request.

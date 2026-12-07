@@ -57,6 +57,12 @@ agree that your contribution is licensed under the same license.
   _Releasing_).
 - The plugin's README, `plugins/sdlc/README.md`, describes its org, layout and
   known gaps; keep it in step with what you change.
+- Skills and agents are written for Claude Code. Codex CLI, Copilot CLI and
+  Antigravity CLI load them too, experimentally, and their agents read
+  `plugins/sdlc/skills/protocol/references/harness.md` for what each Claude
+  Code tool and setting means there. A change for one of those hosts goes in
+  that file. CI can't check it, so if you have the host, say in the pull
+  request what you ran.
 
 ### Secret scan before each commit
 
@@ -179,9 +185,10 @@ self-hosted runner would run fork pull requests' code.
 
 release-please keeps a release PR open on `develop`, titled
 `chore: release vX.Y.Z`, with the changelog since the last release. It moves
-the version in `version.txt` and in `plugins/sdlc/.claude-plugin/plugin.json`
-together. Merging it, through the merge queue like any other PR, tags `vX.Y.Z`
-and publishes the GitHub release. The `v*` tags are protected: nobody moves or
+the version in `version.txt`, in `plugins/sdlc/.claude-plugin/plugin.json` and
+in `plugins/sdlc/.antigravity-plugin/plugin.json` together. Merging it, through
+the merge queue like any other PR, tags `vX.Y.Z` and publishes the GitHub
+release. The `v*` tags are protected: nobody moves or
 deletes one.
 
 Merging the release PR is also what reaches users: Claude Code updates an
