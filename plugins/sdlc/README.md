@@ -209,8 +209,8 @@ asked. Agents are told to report a refusal to you, never to work around it.
   allow the sandbox network access for `git` and `gh`. Codex keeps a
   repository's `.git` read-only in its sandbox whatever you allow, so each
   worktree, commit and other git write asks for your approval.
-- **Skills** are invoked as `$sdlc:<skill>` (`$sdlc:setup`), not
-  `/sdlc:<skill>`.
+- **Skills** are invoked with `$`, not `/` (`$sdlc:setup`); `/skills` lists
+  what Codex calls each.
 - **Gaps:** a Codex plugin can't ship agents, so each role is a general
   subagent given its role in its brief. Subagents get no worktree of their own,
   so workers that write files make one under
