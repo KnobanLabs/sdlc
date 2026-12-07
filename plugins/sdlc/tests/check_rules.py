@@ -411,7 +411,12 @@ RULES = [
     ("Codex workers don't inherit the conductor's history", R + "harness.md", r"`spawn_agent`, with `fork_turns: \"none\"`"),
     ("Antigravity never uses a plugin agent type", R + "harness.md", r"The role line, never a plugin agent type"),
     ("Without plugin agents, a brief opens with the role line", R + "harness.md", r"You are the \\<Role> in the SDLC org, in worker mode\. Load `sdlc:protocol` and > `sdlc:<skill>` in full first, then the protocol's `references/harness\.md`"),
-    ("Without worktree isolation, a writing worker makes its own under ~/.sdlc", R + "harness.md", r"first runs `git worktree add ~/\.sdlc/<owner>/<repo>/worktrees/<job-id>-<task>`.*records it in the ledger"),
+    ("Without worktree isolation, a writing worker makes its own under ~/.sdlc", R + "harness.md", r"`git worktree add -b <branch> ~/\.sdlc/<owner>/<repo>/worktrees/<job-id>-<task> <base>`.*records the worktree in the ledger"),
+    ("A hand-made worktree branches from the brief's base or the default branch", R + "harness.md", r"`<base>` is the base branch its brief names, else `origin/<default branch>`, never whatever the main checkout has checked out"),
+    ("Without worktree isolation, reviewers get the worktree as their target", R + "harness.md", r"give each reviewer that path as its target, so it diffs your branch and not the main checkout's"),
+    ("Codex reviewers stay open between rounds", R + "harness.md", r"Never close a reviewer between rounds"),
+    ("Copilot's limit settings need usage-based billing, and the notice says so", R + "harness.md", r"honored only on usage-based billing.*the limits notice says its settings change nothing without usage-based billing"),
+    ("Codex git writes go through its approval prompt", R + "harness.md", r"keeps a repository's `\.git` read-only whatever is allowed.*Request it; a refusal blocks the task, and you report it"),
     ("Copilot stop now: message, then the human stops what still runs", R + "harness.md", r"nothing stops a running agent.*to stop from `/tasks`"),
     ("Antigravity stop now: commit first, since a kill deletes the worktree", R + "harness.md", r"a kill deletes the agent's worktree.*first messages each agent to commit its work in progress and return, kills only one that doesn't"),
     ("Other harnesses' limits feed the running-agents formula", R + "harness.md", r"These replace the Claude Code limits in `conducting\.md`; its checks, notice, and running-agents formula apply with these numbers"),
@@ -481,11 +486,11 @@ SKILL_SHELL = re.compile(r"(?:^|\s)!`|^\s*```!", re.M)
 def other_harness_files():
     problems = []
     catalog = os.path.join(ROOT, "..", "..", ".agents", "plugins", "marketplace.json")
-    if os.path.exists(catalog):
-        entry = {"name": "sdlc", "source": {"source": "local", "path": "./plugins/sdlc"}}
-        found = json.load(open(catalog))
-        if set(found) != {"name", "plugins"} or [{k: e.get(k) for k in entry} for e in found["plugins"]] != [entry] or set(found["plugins"][0]) - {"name", "source", "policy", "category"}:
-            problems.append(".agents/plugins/marketplace.json: holds one entry, sourced from ./plugins/sdlc, with only name, source, policy and category")
+    entry = {"name": "sdlc", "source": {"source": "local", "path": "./plugins/sdlc"}}
+    # The install command names the catalog, so its name is part of the shape.
+    found = json.load(open(catalog)) if os.path.exists(catalog) else {}
+    if set(found) != {"name", "plugins"} or found["name"] != "KnobanLabs" or [{k: e.get(k) for k in entry} for e in found["plugins"]] != [entry] or set(found["plugins"][0]) - {"name", "source", "policy", "category"}:
+        problems.append(".agents/plugins/marketplace.json: is the KnobanLabs catalog with one entry, sourced from ./plugins/sdlc, with only name, source, policy and category")
     rules = os.path.join(ROOT, "rules")
     if not os.path.isdir(rules) or sorted(set(os.listdir(rules)) - {".DS_Store"}) != ["AGENTS.md"]:
         return problems + ["rules/: holds only AGENTS.md"]
@@ -629,7 +634,7 @@ FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% hea
     R + "conducting.md": 2200,
     R + "approvals.md": 1250,
     R + "stopping.md": 400,
-    R + "harness.md": 1600,  # read by every agent outside Claude Code, and by none inside it
+    R + "harness.md": 1900,  # read by every agent outside Claude Code, and by none inside it
 }
 
 

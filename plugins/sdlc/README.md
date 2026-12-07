@@ -206,7 +206,11 @@ asked. Agents are told to report a refusal to you, never to work around it.
   subagents can't spawn their own, also set `max_depth = 3` there. Conductors
   tell you when a limit is too low for the plan.
 - **Sandbox:** add `~/.sdlc` to `sandbox_workspace_write.writable_roots`, and
-  allow the sandbox network access for `git` and `gh`.
+  allow the sandbox network access for `git` and `gh`. Codex keeps a
+  repository's `.git` read-only in its sandbox whatever you allow, so each
+  worktree, commit and other git write asks for your approval.
+- **Skills** are invoked as `$sdlc:<skill>` (`$sdlc:setup`), not
+  `/sdlc:<skill>`.
 - **Gaps:** a Codex plugin can't ship agents, so each role is a general
   subagent given its role in its brief. Subagents get no worktree of their own,
   so workers that write files make one under
@@ -222,11 +226,19 @@ asked. Agents are told to report a refusal to you, never to work around it.
   `~/.copilot/settings.json`.
 - **Agent limit:** how many agents run at once depends on your Copilot plan,
   from 2 to 32. At 4, a conductor runs one worker and its reviewers at a time.
+  `subagents.maxConcurrency` in `~/.copilot/settings.json` raises it only on
+  usage-based billing.
+- **Skills:** Copilot may list them by bare name (`/setup`, `/stop`) instead of
+  `/sdlc:<skill>`; `/skills` shows what it calls each. `/resume` is Copilot's
+  own command, so the plugin's resume skill may not be reachable there.
 - **Gaps:** the compaction hook never fires, since Copilot has no event after
   a compaction; the protocol's own rule covers it. Subagents get no worktree of
   their own, as on Codex. Nothing lets an agent stop another, so
   `/sdlc:stop now` asks you to stop what is still running from `/tasks`. A
   skill of your own with the same name as one of the plugin's takes its place.
+  Copilot documents plugin agents as `*.agent.md` files, which the plugin's
+  aren't; if it doesn't load them, each role is a general subagent given its
+  role in its brief.
 
 ### Antigravity CLI
 

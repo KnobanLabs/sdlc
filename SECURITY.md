@@ -62,14 +62,16 @@ manifest that must match the first, a Codex catalog with the one entry, and
 `rules/AGENTS.md`, the same reminder as fixed text that Antigravity keeps in
 context. None of them runs anything: the rule checks hold those files to that
 shape, and keep out a root `plugin.json`, which would change what Copilot CLI
-loads. Codex runs the hook only after the user trusts it; Copilot CLI and
-Antigravity never run it. That support is built from each CLI's documentation
-and untested, so how those hosts treat the plugin's files is less certain than
-on Claude Code.
+loads. Codex runs the hook only after the user trusts it. Copilot CLI has no
+compaction event for it to match, and discards a hook's plain-text output if it
+runs one anyway; Antigravity doesn't read the file. That support is built from
+each CLI's documentation and untested, so how those hosts treat the plugin's
+files is less certain than on Claude Code.
 
 Its agents run inside the user's Claude Code, or one of those other hosts, with
-that session's permission settings, and act through the user's own `git` and `gh` credentials. They read
-untrusted text as part of their work — repository files, issues, pull
+that session's permission settings, and act through the user's own `git` and
+`gh` credentials. They read untrusted text as part of their work — repository
+files, issues, pull
 requests, comments and web pages.
 
 Its approval rules (what waits for the user, what an agent may write and

@@ -46,12 +46,20 @@ reviewer prompt and told it is read-only: no edits, no spawns, no GitHub writes.
 ## 3. Your own worktree
 
 Codex and Copilot give a subagent no worktree, and it starts in its conductor's
-working directory. A worker that writes files first runs `git worktree add
-~/.sdlc/<owner>/<repo>/worktrees/<job-id>-<task>` on the branch its brief names
-(`-b` to create it), and records it in the ledger. Run every command there
-(`git -C`, or the tool's working-directory argument) and change nothing under
-the main checkout. `workspace.md` applies as to any worktree: the conductor
-removes it at hand-over. On Antigravity, ledger the path the harness gives you.
+working directory. A worker that writes files first fetches, then runs
+`git worktree add -b <branch> ~/.sdlc/<owner>/<repo>/worktrees/<job-id>-<task>
+<base>`, where `<base>` is the base branch its brief names, else
+`origin/<default branch>`, never whatever the main checkout has checked out (for
+a branch that exists: no `-b` or base, the branch last). It records the worktree
+in the ledger. Run every command there (`git -C`, or the tool's
+working-directory argument) and change nothing under the main checkout.
+
+Every agent you spawn starts in the main checkout as well. Give each the
+worktree's path as where to work, and give each reviewer that path as its
+target, so it diffs your branch and not the main checkout's.
+
+`workspace.md` applies as to any worktree: the conductor removes it at
+hand-over. On Antigravity, ledger the path the harness gives you.
 
 ## 4. Stopping
 
@@ -62,8 +70,10 @@ removes it at hand-over. On Antigravity, ledger the path the harness gives you.
   committed. `/sdlc:stop now` first messages each agent to commit its work in
   progress and return, kills only one that doesn't, and reports what a kill
   discarded.
-- **Codex:** once you have an agent's result, close it (`close_agent`, where
-  your session has it): a finished agent can still count against the limit.
+- **Codex:** a finished agent can still count against the limit. Close one
+  (`close_agent`, where your session has it) once you won't message it again: a
+  worker that handed over, a reviewer whose review converged or gave up. Never
+  close a reviewer between rounds.
 
 ## 5. Limits
 
@@ -73,11 +83,13 @@ running-agents formula apply with these numbers.
 | | Spawn depth | Concurrent agents, across the whole tree | Set in |
 |---|---|---|---|
 | Codex | No limit on current models; on older ones `max_depth`, default 1 | `max_concurrent_threads_per_session`, default 3 | `[agents]` in `~/.codex/config.toml` |
-| Copilot | `subagents.maxDepth`, default 4 | `subagents.maxConcurrency`; unset, your plan's default, from 2 (assume 4 if you can't tell) | `~/.copilot/settings.json` |
+| Copilot | 6 | Your plan's, from 2 (assume 4 if you can't tell) | `subagents.maxDepth` and `subagents.maxConcurrency` in `~/.copilot/settings.json`, honored only on usage-based billing |
 | Antigravity | 10 | None documented: plan as for 20 | Not a setting |
 
-When a spawn is refused, queue the task and continue within the limit. An agent
-that can't spawn at all uses the protocol's fallbacks (sections 2 and 8).
+On Copilot, the limits notice says its settings change nothing without
+usage-based billing. When a spawn is refused, queue the task and continue within
+the limit. An agent that can't spawn at all uses the protocol's fallbacks
+(sections 2 and 8).
 
 ## 6. After a compaction
 
@@ -97,3 +109,6 @@ doesn't survive the summary.
   `gh`. When the harness's sandbox or permission mode refuses either, tell the
   human the path or command to allow. Never work around the refusal, and never
   suggest a flag or mode that turns the harness's checks off.
+- Codex's sandbox keeps a repository's `.git` read-only whatever is allowed, so
+  a worktree, a commit, and every other git write there goes through Codex's
+  own approval prompt. Request it; a refusal blocks the task, and you report it.
