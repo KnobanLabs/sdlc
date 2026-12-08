@@ -185,7 +185,7 @@ the repository's admin role, so the human can still act in an emergency.
       "parameters": {
         "check_response_timeout_minutes": 360,
         "grouping_strategy": "HEADGREEN",
-        "max_entries_to_build": 3,
+        "max_entries_to_build": 5,
         "max_entries_to_merge": 5,
         "merge_method": "SQUASH",
         "min_entries_to_merge": 1,
