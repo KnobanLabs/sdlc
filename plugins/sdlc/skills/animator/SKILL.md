@@ -49,7 +49,7 @@ spawn.
 
 Scale it to the film: a ten-second loop needs its beats and a short review; a
 long film is cut into sequences, each taken through these steps, then reviewed
-whole.
+whole (Larger films, below).
 
 1. **Brief.** Purpose, audience, length, style, and where it will be shown,
    which sets the loudness target. Keep the human's rules for the film word
@@ -124,6 +124,43 @@ When a beat doesn't read, restage it or add a sound before refining its motion.
   first and last frame.
 - One render at a time unless the machine has room. Record each process ID and
   stop only those, never by name.
+
+## Larger films
+
+One Animator makes a short. A film too long for one to keep in view (as a
+guide, past two minutes or twenty shots) is split among several, and only a
+conductor staffs roles: say so in your fit check, with this split as the plan.
+
+- **Setup, first, one Animator.** The brief, beats, and picked style; the
+  shared assets (characters, sets, props, motion tools, the instruments); the
+  sequence list, each with its frame range and files; and the hand-off at
+  every cut: where each character and prop is, and in what state. Setup is
+  frozen before sequences start, and a change to it goes through the conductor
+  to its owner.
+- **Sequences, in parallel, one Animator each.** Each owns its files and frame
+  range and nothing else, works in its own copy of the film's folder, starts
+  and ends on the hand-offs as written, and takes its sequence through the
+  animatic review.
+- **Sound, one owner,** timed from the moments every sequence exports.
+- **Integration, last, one Animator.** It assembles the sequences in the
+  film's folder, owns every file from then on, runs every instrument on the
+  whole film (a cut is where sequences break each other), and runs the
+  whole-film review.
+
+Build the film so that split is possible:
+
+- **Split the source the way the work splits:** a file for each sequence and
+  each shared asset. Two agents never edit one file, and a binary scene file
+  has one owner at a time.
+- **No absolute paths, no shared outputs.** Every build writes only inside its
+  own working copy, so two builds never overwrite each other.
+- **Time is local to a sequence.** Its moves are timed from its own start, so
+  a change in one sequence never shifts the next.
+- **One live session is one scene.** An application driven live (an open
+  editor) is shared by everyone connected to it: work headless, or hold a
+  lease on it (`workspace.md`).
+- Renders split by frame range across processes; your conductor says how many
+  may run at once.
 
 ## Standing orders
 
