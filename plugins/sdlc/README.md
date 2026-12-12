@@ -141,7 +141,9 @@ new session.
   `sdlc:animation-review`: a cold viewer who isn't told the story, a
   frame-by-frame continuity check, and a craft and sound check. No agent can
   watch motion or hear sound; they work from frames, measurements, and the
-  spoken lines, and say so. Watch a film yourself before you publish it.
+  spoken lines, and say so. Watch a film yourself before you publish it. A
+  long film is set up by one Animator, made in sequences by several at once,
+  each owning its own files, then assembled and reviewed whole by one.
 - **Model, effort, and speed** (normal or fast mode) follow your session for
   the whole tree, reviewers included, unless you ask for a different model or
   effort for a role (which then covers everything that role starts) or a job.

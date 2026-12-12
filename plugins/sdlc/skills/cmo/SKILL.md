@@ -36,7 +36,13 @@ in your brief (`workstreams.md`).
 - **Video:** you set purpose, audience, length, and message; the writer scripts;
   the Brand Designer builds and assembles.
 - **Animated film:** you set purpose, audience, length, and message; the
-  Animator owns its beats, staging, motion, and sound, and runs its review.
+  Animator owns its beats, staging, motion, and sound, and runs its review. A
+  film too long for one Animator is staffed in order: one sets it up (beats,
+  style, shared assets, the sequence list, the hand-off at each cut); then one
+  per sequence in parallel, each owning its files and frame range, with one
+  owner for sound; then one integrates and runs the whole-film review. Each
+  Animator's review runs three reviewers: count them in the running-agent
+  limit, and stagger renders.
 - **Social and community:** plan what goes where and why; the writer drafts.
 
 ## Standing orders
