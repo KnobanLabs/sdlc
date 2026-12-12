@@ -57,7 +57,8 @@ to the right role (IP Counsel for a license).
    - **Public:** the license recommendation turns to open source (2), and
      contributions (3) are asked. GitHub's private vulnerability reporting and
      secret scanning become available, and protections work on every plan.
-     `AUTHORS` leaves out email addresses.
+     `AUTHORS` leaves out email addresses. The plan adds the Actions policy
+     that lets `~PR Preparation` start (`github-setup.md`, section 3).
    - **Private on a free plan:** rulesets and environments aren't available
      (`github-setup.md`, section 1). Say so, and recommend upgrading (GitHub
      Pro or Team), making it public, or going on without enforced
