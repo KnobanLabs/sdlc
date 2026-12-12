@@ -120,6 +120,14 @@ new session.
 - **Approvals:** in your repos, agents act within their roles; dangerous,
   destructive, or irreversible operations, new dependencies and tools, and any
   write elsewhere, wait for you.
+- **Public repositories:** GitHub blocks `pull_request_target` in them unless
+  an Actions policy allows it ([its default policy](https://gh.io/securely-using-pull_request_target#default-policy-for-pull_request_target)),
+  so `/sdlc:setup` plans a repository policy that allows it for
+  `~PR Preparation` alone, scoped by its `workflow_path`. A policy without that
+  scope would restrict every workflow in the repository. A public repository
+  set up before this has pull requests stuck on `pr-lint-title`: run
+  `/sdlc:setup` on it again, then edit the title or body of each stuck pull
+  request so the check runs.
 - **Tickets:** whichever role picks up a ticket assigns it to you and keeps its
   status current (Todo, In Progress, In Review, Done), whether or not the work
   touches code. Work needing several roles is split into sub-issues, one per role.

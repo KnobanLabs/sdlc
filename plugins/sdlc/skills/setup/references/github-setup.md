@@ -23,6 +23,7 @@ fallback and tell the human what's missing and why.
 | Secret scanning and push protection | Public repositories; private ones with GitHub Secret Protection | Skip. The hook and CI's Trivy scan still run |
 | Private vulnerability reporting | Public repositories | Reporting through the maintainer's profile or an email address |
 | Issue types and issue fields | Organizations | Type labels (`bug`, `enhancement`, `task`), and Project fields for Priority and Effort |
+| Actions event policies | GitHub's docs give no plan limit; only public repositories need one here (section 3) | The human creates it in the browser (section 9) |
 
 ## 2. Repository
 
@@ -111,6 +112,55 @@ gh api --silent -X PUT "repos/$repo/actions/permissions/workflow" \
 `allow_forking` governs only private repositories in an organization, where
 its policy may decide instead; anyone can fork a public one, whatever the
 contribution answer.
+
+**The `pull_request_target` policy** (public repositories only). Since
+2026-12-02, GitHub blocks `pull_request_target` in a public repository that
+has no Actions event policy allowing it ([Default policy for
+`pull_request_target`](https://gh.io/securely-using-pull_request_target#default-policy-for-pull_request_target)).
+`~PR Preparation` then ends in `startup_failure` before any job starts,
+`pr-lint-title` never reports, and no pull request can merge. A repository
+Actions policy that allows the event for that one workflow fixes it. A
+private or internal repository gets no policy: the default doesn't apply
+there. One made public later needs it then.
+
+First read the policies that apply, inherited ones included:
+`gh api "repos/$repo/actions/policies" --paginate --jq '.policies[]._links.self.href'`,
+then `gh api <href> --jq '{name, enforcement, conditions, rules}'` for each. A
+policy that is `active`, has a `restrict_action_events` rule listing
+`pull_request_target`, and whose `workflow_path` covers
+`.github/workflows/pr_preparation.yaml` (no `workflow_path`, `~ALL`, or a
+pattern matching it, and not excluded) already allows the event: leave it as it
+is, and create nothing. An active event policy that covers the file without
+that event blocks it as well: say so, and leave changing it to the human. When
+a policy can't be read, say so, and ask before creating one.
+
+Otherwise create it, then read it back by its id:
+
+```bash
+gh api -X POST "repos/$repo/actions/policies" --jq .id --input - <<'EOF'
+{
+  "name": "Allow pull_request_target for PR preparation",
+  "enforcement": "active",
+  "conditions": { "workflow_path": { "include": [".github/workflows/pr_preparation.yaml"], "exclude": [] } },
+  "rules": [{ "type": "restrict_action_events", "parameters": { "allowed_events": ["pull_request_target"] } }]
+}
+EOF
+gh api "repos/$repo/actions/policies/<id>" --jq '{enforcement, conditions, rules}'
+```
+
+Read it back and check that all three match what was sent. **Never drop the
+`workflow_path` condition:** `restrict_action_events` is an allowlist for the
+workflows a policy targets, and a policy without the condition targets every
+workflow in the repository, so `Validate Branch` and the merge queue could no
+longer start. When GitHub refuses the policy, it becomes a step for the human
+(section 9).
+
+**A repository set up before the policy** has pull requests stuck on
+`pr-lint-title`, and the failed run's annotation says GitHub restricts
+`pull_request_target`. Run `/sdlc:setup` on it again, which finds the policy
+missing and plans it, or create it as above or in the browser (section 9).
+Then make one edit event on each stuck pull request, such as editing its title
+or body: `~PR Preparation` runs on `edited`, and `pr-lint-title` reports.
 
 ## 4. Security
 
@@ -380,10 +430,16 @@ Give each its link; in the browser, the human signs in and approves.
    Its secrets, `RENOVATE_APP_CLIENT_ID` and `RENOVATE_APP_PRIVATE_KEY`, go in
    the `renovate` environment (`--env renovate`). A repository on the
    environment fallback (section 1) uses repository secrets.
-4. **Anything GitHub refused** that a settings page or plan change fixes, such
+4. **The `pull_request_target` policy** (public repositories), when GitHub
+   refused it through the API (section 3): in the repository's **Settings**,
+   under **Actions**, **Policies**, create a policy named "Allow
+   pull_request_target for PR preparation", set it **Active**, target the
+   workflow `.github/workflows/pr_preparation.yaml` alone, and allow only the
+   `pull_request_target` event. Then read it back as section 3 does.
+5. **Anything GitHub refused** that a settings page or plan change fixes, such
    as GitHub Secret Protection for a private repository. Billing is always the
    human's decision.
-5. **An organization or account to create** (`SKILL.md`, section 1).
+6. **An organization or account to create** (`SKILL.md`, section 1).
 
 ## 10. Audit (adopt)
 
@@ -392,6 +448,10 @@ Read, change nothing, and record each item as in line, missing, or different:
 - **Repository:** every key section 3 sets, and the security settings:
   `gh api "repos/$repo" --jq '{visibility, default_branch, license: .license.spdx_id, allow_squash_merge, allow_merge_commit, allow_rebase_merge, squash_merge_commit_title, squash_merge_commit_message, allow_auto_merge, allow_update_branch, delete_branch_on_merge, has_issues, has_projects, has_wiki, has_discussions, security_and_analysis}'`;
   `gh api "repos/$repo/actions/permissions/workflow"`.
+- **Actions policies** (public): whether one already allows
+  `pull_request_target` for `pr_preparation.yaml`, read as section 3 does.
+  Another workflow on `pull_request_target` is blocked too; allowing it is the
+  human's choice, so list it and leave it.
 - **Protections:** `gh api "repos/$repo/rulesets"` (with each ruleset's
   details), and classic branch protection
   (`gh api "repos/$repo/branches/<default>/protection"`; a 404 means none).
