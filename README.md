@@ -1,8 +1,9 @@
 # sdlc
 
-A Claude Code plugin that runs software and marketing work on any GitHub
-repository through an org of agent roles. You set the agenda; a conductor staffs
-the smallest team that can do the job.
+sdlc runs software and marketing work on any GitHub repository through an org
+of agent roles. You set the agenda and a conductor staffs the smallest team
+that can do the job. The plugin is tested and supported on **Claude Code** and
+**Codex CLI**.
 
 Under a CEO, four trees cover the lifecycle: technology (CTO, Architect,
 Engineer, QA, Security, Release), marketing (CMO, Brand Designer, Animator,
@@ -11,11 +12,23 @@ IP), and product (CPO, PM, Data Analyst, Product Designer). Every repo change
 passes a multi-round software review, and questions wait in an inbox instead of
 interrupting you.
 
-This repository is also the `KnobanLabs` Claude Code plugin marketplace. The
-plugin also installs in Codex CLI, GitHub Copilot CLI and Antigravity CLI, as
-an experiment: see [Other agent CLIs](#other-agent-clis-experimental).
+This repository hosts the `KnobanLabs` plugin marketplace.
+[GitHub Copilot CLI and Antigravity CLI](#other-agent-clis-experimental)
+are experimental.
 
 ## Install
+
+### Codex CLI
+
+```bash
+codex plugin marketplace add KnobanLabs/sdlc
+codex plugin add sdlc@KnobanLabs
+```
+
+Start a new session and follow the [Codex CLI setup](plugins/sdlc/README.md#codex-cli)
+for hook trust, agent limits and sandbox permissions.
+
+### Claude Code
 
 In a Claude Code session:
 
@@ -31,18 +44,19 @@ claude plugin marketplace add KnobanLabs/sdlc
 claude plugin install sdlc@KnobanLabs
 ```
 
-Then finish setup with the [Quick start](plugins/sdlc/README.md#quick-start)
-(your config file and attribution settings). Run `/sdlc:setup` to set up a new
-project, or to bring an existing repository in line, and ask for work, such as
-"Engineer, fix #57" or "CEO, work tickets #12 to #18 and QA the app". Skills
-are invoked as `/sdlc:<skill>`.
-
 If you switch Claude accounts during a session, see
 [Install without claude.ai sync](#install-without-claudeai-sync).
 
+### Both hosts
+
+Finish the [Quick start](plugins/sdlc/README.md#quick-start). To set up a new
+project or bring an existing repository in line, run `$sdlc:setup` in Codex CLI
+or `/sdlc:setup` in Claude Code. Then ask for work, such as "Engineer, fix #57"
+or "CEO, work tickets #12 to #18 and QA the app".
+
 ## Update
 
-Auto-update is off by default for third-party marketplaces. Either:
+In Claude Code, auto-update is off by default for third-party marketplaces. Either:
 
 - run `/plugin marketplace update KnobanLabs` in a session (or
   `claude plugin update sdlc@KnobanLabs` in your shell), or
@@ -111,17 +125,12 @@ Keep in mind:
 
 ## Other agent CLIs (experimental)
 
-The plugin is written for Claude Code, the only host it is tested on. The same
-files also install in three other agent CLIs, where its agents read a
-translation table
-([`harness.md`](plugins/sdlc/skills/protocol/references/harness.md)) for what
-each Claude Code tool and setting means there. That support was built from each
-CLI's documentation and **has not been run**. Expect rough edges, and please
+GitHub Copilot CLI and Antigravity CLI support is based on their documentation
+and hasn't been tested. Please
 [report](https://github.com/KnobanLabs/sdlc/issues/new/choose) what you find.
 
 | CLI | Install |
 |---|---|
-| [Codex CLI](https://learn.chatgpt.com/docs/plugins) | `codex plugin marketplace add KnobanLabs/sdlc`, then `codex plugin add sdlc@KnobanLabs` |
 | [GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference) | `copilot plugin marketplace add KnobanLabs/sdlc`, then `copilot plugin install sdlc@KnobanLabs` |
 | [Antigravity CLI](https://antigravity.google/docs/plugins) | Clone this repository, then `agy plugin install /path/to/sdlc/plugins/sdlc`. It has no update command: pull and install again |
 
@@ -129,15 +138,15 @@ Each host needs some setup of its own, and each has gaps Claude Code doesn't:
 see [Other agent CLIs](plugins/sdlc/README.md#other-agent-clis) in the plugin's
 README before you start.
 
-### DeepSeek models
+## DeepSeek models
 
 DeepSeek is a model vendor, so the plugin reaches its models through a host
 that can run them. DeepSeek publishes setup guides for
 [Claude Code](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/),
 [Codex](https://api-docs.deepseek.com/quick_start/agent_integrations/codex/) and
 [Copilot CLI](https://github.com/deepseek-ai/awesome-deepseek-agent/blob/main/docs/copilot_cli.md);
-follow the one for your host, then install the plugin as that host does. This
-is untested too, and:
+follow the one for your host, then install the plugin as that host does. These
+model configurations are untested.
 
 - Anthropic
   [doesn't support](https://code.claude.com/docs/en/llm-gateway) routing Claude
@@ -150,9 +159,10 @@ is untested too, and:
 
 ## Requirements
 
-- Claude Code with subagent nesting on (the default):
-  `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` of at least 2, and 3 (the default) for
-  workstream leads
+- [Codex CLI](https://learn.chatgpt.com/docs/plugins) or Claude Code with
+  subagent nesting enabled. See [Codex CLI setup](plugins/sdlc/README.md#codex-cli)
+  for agent limits. In Claude Code, set `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`
+  to at least 2, or 3 (the default) for workstream leads.
 - `git`, to add the marketplace
 - [`gh`](https://cli.github.com) 2.99+ authenticated, with the `project` scope
   if you use GitHub Projects (`gh auth refresh -s project`)

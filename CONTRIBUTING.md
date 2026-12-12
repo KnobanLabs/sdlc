@@ -57,12 +57,12 @@ agree that your contribution is licensed under the same license.
   _Releasing_).
 - The plugin's README, `plugins/sdlc/README.md`, describes its org, layout and
   known gaps; keep it in step with what you change.
-- Skills and agents are written for Claude Code. Codex CLI, Copilot CLI and
-  Antigravity CLI load them too, experimentally, and their agents read
-  `plugins/sdlc/skills/protocol/references/harness.md` for what each Claude
-  Code tool and setting means there. A change for one of those hosts goes in
-  that file. CI can't check it, so if you have the host, say in the pull
-  request what you ran.
+- We test and support Claude Code and Codex CLI. Copilot CLI and Antigravity
+  CLI are experimental. Skills and agents use Claude Code's tool and setting
+  names. Put host-specific guidance in
+  `plugins/sdlc/skills/protocol/references/harness.md`. CI doesn't run those
+  hosts, so say in the pull request what you tested and cite the documentation
+  for anything you couldn't run.
 
 ### Secret scan before each commit
 

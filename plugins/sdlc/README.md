@@ -1,12 +1,15 @@
 # sdlc
 
-A Claude Code plugin that runs software and marketing work on any GitHub
-repository through an org of agent roles. You set the agenda; a conductor staffs
-the smallest team that can do the job.
+sdlc runs software and marketing work on any GitHub repository through an org
+of agent roles. You set the agenda and a conductor staffs the smallest team
+that can do the job. The plugin is tested and supported on **Claude Code** and
+**Codex CLI**.
 
 ## Quick start
 
-1. Install the plugin from the KnobanLabs marketplace, in a Claude Code session:
+1. Install from the KnobanLabs marketplace. For **Codex CLI**, follow the
+   [Codex CLI setup](#codex-cli), then continue with step 2. In **Claude Code**,
+   run these commands in a session:
 
    ```
    /plugin marketplace add KnobanLabs/sdlc
@@ -16,7 +19,7 @@ the smallest team that can do the job.
 2. Copy `settings.example.json` to `~/.sdlc/settings.json` and list the
    users, organizations, and repositories that count as yours
    ([Settings](#settings)).
-3. Turn off Claude Code's own attribution in `~/.claude/settings.json`:
+3. **Claude Code only** — turn off attribution in `~/.claude/settings.json`.
 
    ```json
    { "attribution": { "commit": "", "pr": "" } }
@@ -30,13 +33,14 @@ the smallest team that can do the job.
    you have before it starts, and tells you what is missing and what it will
    do without it; `skills/animator/references/tools.md` lists what it
    recommends for each need.
-5. Keep Claude Code's subagent nesting on (the default). Workers spawn their own
+5. **Claude Code only** — keep nesting on (the default). Workers spawn their own
    reviewers, which needs `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` of at least 2;
    workstream leads need 3 (the default). Conductors check this and
    `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` at job start and tell you if either is
    too low.
 6. Starting a project, or bringing an existing repository or GitHub Project in
-   line? Run `/sdlc:setup`. It asks what you want to build and how, recommends
+   line? Run `$sdlc:setup` in Codex CLI or `/sdlc:setup` in Claude Code. It asks
+   what you want to build and how, recommends
    an answer to every setup question, and then creates or adjusts the
    repository, its settings and protections, and a Project board with its
    fields, views, and workflows. A team you choose then seeds the backlog.
@@ -192,14 +196,12 @@ Local state lives in `~/.sdlc/`: settings, and per-repo profiles and jobs.
   instruction too (they have no edit or spawn tools, but can read GitHub and
   the web to verify behavior).
 - Agent teams are optional and experimental; everything works without them.
-- Codex CLI, Copilot CLI and Antigravity CLI are untested, and each has gaps of
-  its own: see [Other agent CLIs](#other-agent-clis).
+- See [Other agent CLIs](#other-agent-clis) for host-specific limits.
 
 ## Other agent CLIs
 
-Codex CLI, GitHub Copilot CLI and Antigravity CLI load the same files. This
-support is **experimental and has not been run**: it was built from each CLI's
-documentation, and each host's notes below are what that documentation says.
+The Codex smoke test covered skill discovery and dispatching a QA worker.
+GitHub Copilot CLI and Antigravity CLI remain **experimental and untested**.
 Outside Claude Code, agents read `skills/protocol/references/harness.md` for
 their host's equivalent of each Claude Code tool and setting. The quick start
 above applies, apart from the Claude Code settings in steps 3 and 5.

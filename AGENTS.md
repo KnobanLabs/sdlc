@@ -14,9 +14,9 @@ plus one hook that prints a fixed reminder after a compaction, with no MCP
 servers or executables. It is public under the MIT License. Users install it with
 `/plugin marketplace add KnobanLabs/sdlc` and `/plugin install sdlc@KnobanLabs`.
 
-It is written for Claude Code and tested only there. Codex CLI, Copilot CLI and
-Antigravity CLI load the same files, experimentally: outside Claude Code, agents
-read `skills/protocol/references/harness.md` for what each Claude Code tool and
+Claude Code and Codex CLI are tested and supported. Copilot CLI and Antigravity
+CLI are experimental. Outside Claude Code, agents read
+`skills/protocol/references/harness.md` for what each Claude Code tool and
 setting means on their host.
 
 | Path                              | What it is                                                            |
@@ -68,8 +68,8 @@ case when an agent misbehaves in a way a rule should have prevented.
 - **Claude Code's wording stays.** Skills and agents name Claude Code's tools
   and settings. What another host calls each goes in
   `skills/protocol/references/harness.md`, not into the skills; a host-specific
-  rule the instructions need goes there too. Nothing there has been run, so say
-  where a new entry comes from in the pull request.
+  rule the instructions need goes there too. Say in the pull request what you
+  tested and where any untested entries came from.
 - **`check_rules.py` is the record of decisions.** When a change alters a
   recorded decision, update its entry in `RULES` in the same pull request.
   Raise a token budget only on purpose, and say why in the pull request.

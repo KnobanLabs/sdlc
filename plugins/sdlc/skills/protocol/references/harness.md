@@ -2,10 +2,11 @@
 
 These instructions name Claude Code's tools and settings. On Codex CLI, GitHub
 Copilot CLI, or Antigravity CLI, each name means the entry below; every other
-rule applies unchanged. The entries come from each harness's documentation, not
-from runs: if a tool named here isn't in your session, use the one your harness
-lists for the same job and say so in your report. On a harness not listed, do
-that for every row.
+rule applies unchanged. Claude Code and Codex CLI are tested and supported.
+Copilot CLI and Antigravity CLI are experimental. The table follows each
+harness's documentation. If a tool named here isn't in your session, use the
+one your harness lists for the same job and say so in your report. On a harness
+not listed, do that for every row.
 
 ## 1. Equivalents
 
