@@ -29,7 +29,8 @@ Scope, prior decisions, the human's instructions (including any model or effort
 they asked for, and for which roles).
 
 ## Definition of done
-Checkable conditions, including `sdlc:expert-review` convergence.
+Checkable conditions, including `sdlc:expert-review` convergence (for a film,
+`sdlc:animation-review`).
 
 ## Escalate when
 Situations that must come back up the chain.
@@ -57,7 +58,8 @@ Branch, PR, each file and why.
 ## Evidence
 Commands and results, tests, screenshot file names.
 ## Review
-`sdlc:expert-review` rounds, fixes, declined findings and why, or "pending".
+`sdlc:expert-review` (for a film, `sdlc:animation-review`) rounds, fixes,
+declined findings and why, or "pending".
 ## Acceptance criteria
 Each with its evidence, or why not met.
 ## Created

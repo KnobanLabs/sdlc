@@ -17,6 +17,8 @@ ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.pat
 P = "skills/protocol/SKILL.md"
 R = "skills/protocol/references/"
 ER = "skills/expert-review/SKILL.md"
+AR = "skills/animation-review/SKILL.md"
+AN = "skills/animator/SKILL.md"
 
 # (decision, file glob relative to ROOT, regex). Matched case-insensitively
 # against the file with whitespace collapsed.
@@ -283,6 +285,37 @@ RULES = [
     ("Product Designer reports to the CPO; CTO staffs for UI specs", "skills/product-designer/SKILL.md", r"You report to the CPO; the CTO staffs you for UI specs"),
     ("Product Designer designs every state", "skills/product-designer/SKILL.md", r"Design every state"),
     ("Brand Designer reports to the CMO", "skills/brand-designer/SKILL.md", r"You report to the CMO"),
+    ("Marketing tree has the Animator", P, r"\| \*\*CMO\*\* \|.*\| Animator \| `animator` \| `animator` \|"),
+    ("Animator reports to the CMO", AN, r"You report to the CMO"),
+    ("animator reminder: no repo changes", AN, r"never change repository files"),
+    ("Animator can't watch or hear, and says so in every report", AN, r"You can't watch motion\s+or hear sound: say so in every report"),
+    ("Animator builds its checks before animating", AN, r"Instruments before content"),
+    ("Animator judges the rendered output, never the source", AN, r"Judge the output, never the source"),
+    ("Animator asks for the human's viewing through the inbox, without waiting on it", AN, r"The human's viewing is the first real one.*through the inbox\. Neither holds the work unless\s+the brief says so"),
+    ("Animator never rewords a beat to match a reviewer", AN, r"Never reword a beat to match what a reviewer saw"),
+    ("Animator never delivers an unconverged review as done", AN, r"A review that doesn't converge is reported, never delivered as\s+done"),
+    ("Animator reviews at the animatic, before polish", AN, r"Run\s+`sdlc:animation-review` here at its `animatic` stage, before any polish"),
+    ("Every film passes animation-review", AN, r"Every film passes `sdlc:animation-review` before\s+delivery"),
+    ("Animator never trades away the human's rules for a film", AN, r"never\s+yours to trade away, whatever a reviewer says"),
+    ("Animator stops only the processes it recorded", AN, r"stop only those, never by name"),
+    ("Brand Designer leaves films with their own story to the Animator", "skills/brand-designer/SKILL.md", r"animated from scratch, not assembled from app footage and brand graphics, is\s+the Animator's"),
+    ("A film's author spawns animation-review's reviewers itself", P, r"and a\s+film's author `sdlc:animation-review`'s"),
+    # animation-review behavior
+    ("AR reviewers use the read-only animation-reviewer agent", AR, r"`sdlc:animation-reviewer` agent"),
+    ("AR never replaces a person watching", AR, r"never replaces a person watching the film; say so in every\s+report"),
+    ("AR cold viewer is new every round and gets only a neutral copy and what is heard", AR, r"cold viewer is new every round\.\*\* Copy the target into its scratch\s+folder under a neutral name.*give it only that copy and Heard"),
+    ("AR tells the cold viewer what it hears as it sounds, never what it means", AR, r"described as it sounds.*never by what it means"),
+    ("AR without the sources reports one round and fixes nothing", AR, r"run one round, fix\s+nothing, and report the findings"),
+    ("AR animatic stage skips the continuity lens", AR, r"At the `animatic` stage, spawn only the cold viewer and Lens C"),
+    ("AR completes on a round with no Blocker or Major reported", AR, r"no reviewer reported a Blocker or Major, apart from findings you declined"),
+    ("AR fixes the film, never the brief", AR, r"Fix the film, never the brief"),
+    ("AR first-round reviewers aren't told what the author thinks", AR, r"In the first\s+round, no reviewer is told what you think is wrong"),
+    ("AR adjudicator compares the cold viewer's account with the beats", AR, r"Lay the cold viewer's account beside the beats"),
+    ("AR adjudicator opens the evidence before changing anything", AR, r"Open the evidence before changing anything"),
+    ("AR brief is the authority and not under review", AR, r"says what the film should be and is not under review"),
+    ("AR reviewers write only in their scratch folder", AR, r"Write only inside \[scratch\s+folder\]"),
+    ("AR reviewers never stop processes by name", AR, r"never stop\s+processes by name"),
+    ("AR stops honestly at the round limit", AR, r"Never loop past Y or claim success\s+you didn't earn"),
     ("Product Designer owns token values; Architect owns structure", R + "design.md", r"Product\s+Designer owns design token values; the Architect owns how tokens\s+are structured"),
     ("CTO routes UI specs to the Product Designer", "skills/cto/SKILL.md", r"UI without a design spec → Product Designer"),
     ("Product work routes to the CPO's tree", R + "conducting.md", r"product direction, requirements,\s+product-usage questions, and UX to the CPO's"),
@@ -477,6 +510,8 @@ ROOT_ENTRIES = {".antigravity-plugin", ".claude-plugin", "LICENSE", "README.md",
 # The caps Codex, Copilot CLI and Antigravity share for a skill's or an agent's
 # frontmatter.
 NAME_CAP, DESCRIPTION_CAP = 64, 1024
+# Read-only agents the two review skills spawn: no role skill, no org table row.
+REVIEWERS = {"expert-reviewer", "animation-reviewer"}
 SKILL_SHELL = re.compile(r"(?:^|\s)!`|^\s*```!", re.M)
 
 
@@ -578,7 +613,7 @@ def structural():
         problems.append(f"settings checks could not run ({e!r})")
     problems += compaction_hook()
     for path in files("skills/*/SKILL.md"):
-        if os.path.basename(os.path.dirname(path)) not in ("protocol", "expert-review") and "Load `sdlc:protocol` with the Skill tool" not in norm(open(path).read()):
+        if os.path.basename(os.path.dirname(path)) not in ("protocol", "expert-review", "animation-review") and "Load `sdlc:protocol` with the Skill tool" not in norm(open(path).read()):
             problems.append(f"{path}: must load sdlc:protocol with the Skill tool")
     for path in files("agents/*.md"):
         try:
@@ -589,11 +624,11 @@ def structural():
         name = os.path.basename(path)[:-3]
         if fm.get("name") != name or len(name) < 3:
             problems.append(f"{path}: name must match the file and be 3+ characters")
-        if name == "expert-reviewer":
+        if name in REVIEWERS:
             tools = {t.strip() for t in str(fm.get("tools", "")).split(",") if t.strip()}
             if not tools or tools & {"Agent", "Task", "Edit", "Write", "NotebookEdit"}:
                 problems.append(f"{path}: reviewer must list tools, with no edit or spawn tools")
-            if not {"WebFetch", "WebSearch"} <= tools:
+            if name == "expert-reviewer" and not {"WebFetch", "WebSearch"} <= tools:
                 problems.append(f"{path}: reviewer needs WebFetch and WebSearch to verify against sources")
         if fm.get("model") != "inherit" or "effort" in fm:
             problems.append(f"{path}: must use model: inherit and omit effort")
@@ -601,10 +636,10 @@ def structural():
             if s.split(":")[-1] not in skills:
                 problems.append(f"{path}: loads missing skill {s}")
         loads = " and ".join(f"`{s}`" for s in fm.get("skills", []))
-        if name != "expert-reviewer" and f"If {loads} aren't both in your context in full (at the start, or after a compaction), load them with the Skill tool" not in norm(open(path).read()):
+        if name not in REVIEWERS and f"If {loads} aren't both in your context in full (at the start, or after a compaction), load them with the Skill tool" not in norm(open(path).read()):
             problems.append(f"{path}: must reload its own skills with the Skill tool at the start and after a compaction")
     table = set(re.findall(r"^\|[^|]+\| `[a-z-]+` \| `([a-z-]+)` \|", open(os.path.join(ROOT, P)).read(), re.M))
-    agents = {os.path.basename(f)[:-3] for f in files("agents/*.md")} - {"expert-reviewer"}
+    agents = {os.path.basename(f)[:-3] for f in files("agents/*.md")} - REVIEWERS
     for name in sorted(table - agents):
         problems.append(f"protocol org table lists agent {name} with no agents/{name}.md")
     for name in sorted(agents - table):
@@ -621,7 +656,7 @@ def structural():
 
 
 # Context budgets (tokens, estimated at 3.7 characters each). Raise only on purpose.
-BUDGETS = {"always_on_descriptions": 3800}
+BUDGETS = {"always_on_descriptions": 4100}  # raised from 3800 for the Animator and animation-review
 # After a compaction Claude Code re-attaches only the first 5,000 tokens of each
 # invoked skill. Its docs don't say how it counts them, and sizes here are
 # estimates, so this leaves some room but can't guarantee a skill fits.

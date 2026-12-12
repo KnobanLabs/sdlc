@@ -1,6 +1,7 @@
 # Design
 
-Shared rules for the Brand Designer and the Product Designer.
+Shared rules for the Brand Designer and the Product Designer, and for the
+Animator's style directions.
 
 ## 1. Working
 
@@ -30,6 +31,8 @@ established system or identity needs no options.
   conductor, when the product needs something the identity lacks.
 - The Product Designer owns design token values; the Architect owns how tokens
   are structured in code.
+- The Animator matches the identity in a film that carries the brand, and owns
+  the look of one that doesn't; its options are style frames, not pages.
 - IP Counsel confirms licenses for fonts and third-party assets.
 
 ## 4. Standing orders
