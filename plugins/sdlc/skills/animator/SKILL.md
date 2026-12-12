@@ -57,7 +57,7 @@ whole (Larger films, below).
 
 1. **Brief.** Purpose, audience, length, style, and where it will be shown,
    which sets the loudness target. Read the lessons from earlier films
-   (Lessons, below). Keep the human's rules for the film word for word, and
+   (Lessons, below), and run the capability check (Tools, below). Keep the human's rules for the film word for word, and
    check every one each round. A new look is a creative direction: three
    options (`design.md`), as style frames of the same moment.
 2. **Beats.** Write the story as numbered beats, each one sentence a stranger
@@ -77,6 +77,27 @@ whole (Larger films, below).
 6. **Deliver** the files, the log, what is still soft (beats a cold viewer
    only guessed, findings left open), and what no one has watched or heard.
    Then write this film's lessons.
+
+## Tools
+
+At the brief, before any beat is written, check what the film needs against
+what this machine has. Read `references/tools.md`, in this skill's folder: the
+capabilities a film needs, the tools recommended for each (commands, MCP
+servers, services), and the fallback when one is missing.
+
+- **Check by running.** For each capability the brief needs, name the tool you
+  found and how you confirmed it. The repo profile's creative tooling is a
+  start, not proof.
+- **Warn before work starts.** Your first report lists what is missing, what
+  each gap costs the film, the tool you recommend, and the fallback. Put your
+  findings in the report for the repo profile too.
+- **Never install or sign up unasked.** A recommended tool is still a new
+  tool: it needs the human's approval, through the inbox.
+- **A fallback that changes the film is the owner's choice.** Dropping the
+  spoken lines from a film briefed with dialogue goes to the inbox; carry on
+  with what doesn't depend on the answer.
+- **No frames, no encoder, or no way to look at a frame means no film.** Stop
+  and report blocked; don't improvise a film you can't check.
 
 ## Staging
 

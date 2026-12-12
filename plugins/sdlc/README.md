@@ -24,7 +24,12 @@ the smallest team that can do the job.
 
 4. Have `gh` 2.99+ authenticated, with the `project` scope if you use GitHub
    Projects (`gh auth refresh -s project`), and (for UI work) a browser MCP such
-   as Chrome DevTools configured.
+   as Chrome DevTools configured. For animated films, have a tool that renders
+   frames and a video encoder (such as Blender and `ffmpeg`), and sources for
+   voice, effects, and music if the film has sound. The Animator checks what
+   you have before it starts, and tells you what is missing and what it will
+   do without it; `skills/animator/references/tools.md` lists what it
+   recommends for each need.
 5. Keep Claude Code's subagent nesting on (the default). Workers spawn their own
    reviewers, which needs `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` of at least 2;
    workstream leads need 3 (the default). Conductors check this and
@@ -166,6 +171,7 @@ new session.
 |---|---|
 | `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, screenshots, repo profile, legal, design, templates, and `harness.md`, which tells agents outside Claude Code what each Claude Code tool and setting means on their host) |
 | `skills/<role>/` | Twenty role skills, plus `clean`, `inbox`, `resume`, `setup`, `stop`, `transfer`, `software-review`, and `animation-review` |
+| `skills/animator/references/tools.md` | What an animated film needs (rendering, encoding, voice, effects, music, transcription, post-production), the tools recommended for each, and the fallback without one |
 | `skills/setup/references/` | Setup's interview and defaults, its GitHub setup (settings, rulesets, the Project and its views, and the steps that need a browser), and the files it writes |
 | `agents/` | Worker definitions for every role except the CEO, plus the read-only `software-reviewer` and `animation-reviewer` |
 | `hooks/hooks.json` | One `SessionStart` hook for compactions. It prints a fixed reminder to reload `sdlc:protocol` and the role's skill, because a resumed session's first compaction can restore no skills. It runs in every session with the plugin, adding about 90 tokens per compaction, and runs nothing but `echo` |

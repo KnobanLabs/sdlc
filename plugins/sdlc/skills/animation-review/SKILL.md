@@ -39,6 +39,10 @@ review; never silently degrade the loop into one pass. Outside Claude Code, read
 `harness.md` in the `sdlc:protocol` skill's `references/` first, for your
 harness's spawn and message tools.
 
+Then confirm the film can be seen at all: a tool that extracts frames and
+measures sound (such as `ffmpeg`), and image reading. Without both, no lens can
+work: say so and stop.
+
 ## Brief
 
 Collect once, and give each reviewer only the parts its lens names:
