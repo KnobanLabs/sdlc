@@ -129,8 +129,8 @@ then `gh api <href> --jq '{name, enforcement, conditions, rules}'` for each. A
 policy that is `active`, has a `restrict_action_events` rule listing
 `pull_request_target`, and whose `workflow_path` covers
 `.github/workflows/pr_preparation.yaml` (no `workflow_path`, an empty or `~ALL`
-`include`, or a pattern matching it, and not excluded) already allows the event: leave it as it
-is, and create nothing. An active event policy that covers the file without
+`include`, or a pattern matching it, and not excluded) already allows the
+event: leave it as it is, and create nothing. An active event policy that covers the file without
 that event blocks it as well: say so, and leave changing it to the human. When
 a policy can't be read, say so, and ask before creating one.
 
@@ -159,8 +159,8 @@ longer start. When GitHub refuses the policy, it becomes a step for the human
 `pr-lint-title`, and the failed run's annotation says GitHub restricts
 `pull_request_target`. Create the policy as above, or in the browser (section
 9); adopting the repository with `/sdlc:setup` also finds it missing and plans
-it. Then make one edit event on each stuck pull request, such as editing its title
-or body: `~PR Preparation` runs on `edited`, and `pr-lint-title` reports.
+it. Then make one edit event on each stuck pull request, such as editing its
+title or body: `~PR Preparation` runs on `edited`, and `pr-lint-title` reports.
 
 ## 4. Security
 

@@ -139,7 +139,8 @@ it differs. Then list:
   before any protection exists, and only in a new, empty repository), pushing
   an existing local history, repository and security settings, a public
   repository's `pull_request_target` policy, rulesets, labels removed,
-  environments, secrets, organization-wide issue fields or types, and fields, options, or views changed on an existing Project.
+  environments, secrets, organization-wide issue fields or types, and fields,
+  options, or views changed on an existing Project.
 - **What GitHub may refuse** on the owner's plan, and the fallback
   (`references/github-setup.md`, section 1). When the plan can't be read,
   say it's unknown.
