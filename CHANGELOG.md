@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.0.0](https://github.com/KnobanLabs/sdlc/compare/v2.1.1...v3.0.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* add an animator role and animation review, and rename expert-review to software-review ([#31](https://github.com/KnobanLabs/sdlc/issues/31))
+
+### Features
+
+* add an animator role and animation review, and rename expert-review to software-review ([#31](https://github.com/KnobanLabs/sdlc/issues/31)) ([3ae478b](https://github.com/KnobanLabs/sdlc/commit/3ae478b5d4fa8ef54de20185f5538a8814456e22))
+* add experimental support for codex, copilot and antigravity ([#29](https://github.com/KnobanLabs/sdlc/issues/29)) ([66d616b](https://github.com/KnobanLabs/sdlc/commit/66d616b3d4a7ec817fb47e0c2f9ce1f3b16bbf0a))
+* let several animators make a long film in parallel ([#32](https://github.com/KnobanLabs/sdlc/issues/32)) ([e1431af](https://github.com/KnobanLabs/sdlc/commit/e1431afbfbf4b6a2a2fa4ea6f0c1d8318c2ac4ad))
+* make the animator learn from misses and earlier films, add craft rules and a tools check ([#33](https://github.com/KnobanLabs/sdlc/issues/33)) ([ac1281b](https://github.com/KnobanLabs/sdlc/commit/ac1281bc24da8c1142a2d9136486e492be19e1e4))
+* raise the setup ruleset's merge queue build limit to 5 ([#30](https://github.com/KnobanLabs/sdlc/issues/30)) ([c738b62](https://github.com/KnobanLabs/sdlc/commit/c738b627cd4ed8710aeb9d0b24387d5f9a4ad162))
+* tune the setup ruleset's merge queue and approval settings ([#26](https://github.com/KnobanLabs/sdlc/issues/26)) ([295887b](https://github.com/KnobanLabs/sdlc/commit/295887b4761d55b76270116ff2c7f1b287a71229))
+
 ## [2.1.1](https://github.com/KnobanLabs/sdlc/compare/v2.1.0...v2.1.1) (2026-11-29)
 
 
