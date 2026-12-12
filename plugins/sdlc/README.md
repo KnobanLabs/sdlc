@@ -125,9 +125,11 @@ new session.
   so `/sdlc:setup` plans a repository policy that allows it for
   `~PR Preparation` alone, scoped by its `workflow_path`. A policy without that
   scope would restrict every workflow in the repository. A public repository
-  set up before this has pull requests stuck on `pr-lint-title`: run
-  `/sdlc:setup` on it again, then edit the title or body of each stuck pull
-  request so the check runs.
+  set up before this has pull requests stuck on `pr-lint-title`. In its
+  **Settings**, under **Actions**, **Policies**, create an **Active** policy
+  that targets `.github/workflows/pr_preparation.yaml` alone and allows only
+  the `pull_request_target` event. Then edit the title or body of each stuck
+  pull request so the check runs.
 - **Tickets:** whichever role picks up a ticket assigns it to you and keeps its
   status current (Todo, In Progress, In Review, Done), whether or not the work
   touches code. Work needing several roles is split into sub-issues, one per role.
