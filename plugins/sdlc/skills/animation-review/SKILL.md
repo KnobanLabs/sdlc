@@ -146,7 +146,8 @@ reads:
 
 Go through the film in order and write, shot by shot, what you believe happens:
 who does what, to what, and who notices. Mark each statement sure, guess, or
-can't tell. Then give the story in three sentences. Your findings are the
+can't tell, and add "heard" to any you know only from the list above and not
+from the picture. Then give the story in three sentences. Your findings are the
 moments you couldn't follow, and what a character was doing or holding that you
 couldn't make out.
 ````
@@ -157,8 +158,10 @@ Lens B, continuity:
 Hunt, frame by frame, for what a viewer would see as wrong: objects that
 appear, vanish, jump, float, or pass through each other or a body; limbs bent
 past a joint, detached, or stretched; a one-frame flash of color, pose, or
-position; frozen or repeated frames where motion should continue; a held object
-that isn't held; and, across each cut, what was where and in whose hand.
+position; a whole change of pose done in one or two frames (count them); a
+limb that crosses a face or the object in use on its way; frozen or repeated
+frames where motion should continue; a held object that isn't held; and,
+across each cut, what was where and in whose hand.
 Measure the difference between consecutive frames to find one-frame events and
 stale stretches, then look at each. Check every rule below and report each
 breach:
@@ -178,8 +181,11 @@ Check the film against its intent:
 [Beats] [Style] [Heard]
 
 Camera: is each beat's action in the clear and large enough in frame; does any
-angle hide the action or sit oddly (behind a back, too high, too far); does a
-cut swap which side of the frame a character is on. Poses: a clear silhouette;
+angle hide the action or sit oddly (behind a back, too high, too far); does
+what matters separate in light and dark from what is behind it. Cuts: does one
+swap which side of the frame a character is on, land before an action or a
+line has finished, or join two similar views of one subject. Poses: a clear
+silhouette;
 report how many frames each key pose holds, and flag one under about half a
 second. Design: palette, line, and shading consistent with the style across
 shots (sample the colors). Sound: overall loudness and true peak, against the
@@ -199,12 +205,15 @@ Only after every reviewer has returned.
 
 - **Lay the cold viewer's account beside the beats.** Each beat it got wrong,
   guessed, or couldn't tell is a finding, Blocker or Major, whatever its own
-  table says. This comparison is yours: the viewer never sees the beats.
+  table says. This comparison is yours: the viewer never sees the beats. A
+  wrong reading says what the picture shows; fix that resemblance. A beat it
+  knows only as "heard" is carried by its sound: report it as such.
 - **Open the evidence before changing anything.** Reviewers misread stills. If
   valid, make the smallest change that fixes it, trying staging first (the
   camera's side, size in frame, a longer hold) and a sound second, before
   finer motion. If wrong, change nothing and give the concrete reason. Every
-  decline goes on Declined with its reason.
+  decline goes on Declined with its reason. Before reversing an earlier
+  change, read why it was made: a finding may ask for what a past round fixed.
 - **What only the owner can decide** (a changed or dropped beat, a relaxed
   rule, more speech than the brief allows) goes to the owner, not into the
   film.
