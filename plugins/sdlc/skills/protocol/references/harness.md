@@ -37,11 +37,12 @@ with this line, filled in from the protocol's org table:
 > the task in your brief, and report with the worker report template.
 
 Add "then `references/legal.md`" for the legal tree, and "then
-`references/design.md`" for the Brand and Product Designers. The Architect,
+`references/design.md`" for the Brand and Product Designers and the Animator. The Architect,
 Engineer, QA, Security Engineer, and Release Engineer write files and work in a
 worktree of their own; for every other role, add "treating the main checkout as
-read-only". A reviewer for `sdlc:expert-review` is a general subagent given the
-reviewer prompt and told it is read-only: no edits, no spawns, no GitHub writes.
+read-only". A reviewer for `sdlc:software-review` or
+`sdlc:animation-review` is a general subagent given the reviewer prompt and told
+it is read-only: no edits, no spawns, no GitHub writes.
 
 ## 3. Your own worktree
 

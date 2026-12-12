@@ -5,10 +5,10 @@ repository through an org of agent roles. You set the agenda; a conductor staffs
 the smallest team that can do the job.
 
 Under a CEO, four trees cover the lifecycle: technology (CTO, Architect,
-Engineer, QA, Security, Release), marketing (CMO, Brand Designer, Content
-Writer, Community), legal (Chief Legal Officer, Compliance, Privacy, IP), and
-product (CPO, PM, Data Analyst, Product Designer). Every repo change passes a
-multi-round expert review, and questions wait in an inbox instead of
+Engineer, QA, Security, Release), marketing (CMO, Brand Designer, Animator,
+Content Writer, Community), legal (Chief Legal Officer, Compliance, Privacy,
+IP), and product (CPO, PM, Data Analyst, Product Designer). Every repo change
+passes a multi-round software review, and questions wait in an inbox instead of
 interrupting you.
 
 This repository is also the `KnobanLabs` Claude Code plugin marketplace. The

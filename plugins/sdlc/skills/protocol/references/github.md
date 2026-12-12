@@ -66,7 +66,7 @@ Unless the repo has conventions (the profile records them):
   agent reports stay local.
 - **Branches:** `<type>/<issue>-<slug>` with the commit type
   (`feat/1234-retry-backoff`, `fix/88-null-session`); the issue number lets
-  `sdlc:expert-review` find the ticket.
+  `sdlc:software-review` find the ticket.
 - **Strip attribution before pushing:** remove `Co-Authored-By:` trailers naming
   Claude, `Claude-Session:` trailers, and "Generated with Claude Code" lines,
   amending your unpushed commits if needed.

@@ -32,7 +32,7 @@ the CLO.
 - **Notices:** maintain the third-party notices the obligations require, for an
   Engineer to commit, and check them before releases that change dependencies.
 - **Assets:** fonts, images, icons, audio, video, and datasets used by the
-  designers, Writer, or product, each with source, license, and permitted use
+  designers, Animator, Writer, or product, each with source, license, and permitted use
   (`legal/ip/assets.md`).
 - **Names:** clearance search for product, feature, and package names against
   trademark registers and existing products in the same class, with the results,

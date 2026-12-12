@@ -16,7 +16,9 @@ import sys
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
 P = "skills/protocol/SKILL.md"
 R = "skills/protocol/references/"
-ER = "skills/expert-review/SKILL.md"
+SR = "skills/software-review/SKILL.md"
+AR = "skills/animation-review/SKILL.md"
+AN = "skills/animator/SKILL.md"
 
 # (decision, file glob relative to ROOT, regex). Matched case-insensitively
 # against the file with whitespace collapsed.
@@ -29,7 +31,7 @@ RULES = [
     ("Staffing is not reporting", P, r"Staffing is not reporting"),
     ("Only the technology tree changes repo files", P, r"Only the CTO and roles under it change a repository's files"),
     ("Conductor and worker modes", P, r"\*\*conductor\*\*.*\*\*worker\*\*"),
-    ("Nesting: workers spawn their own reviewers", P, r"Workers spawn `sdlc:expert-review`'s reviewers themselves"),
+    ("Nesting: workers spawn their own reviewers", P, r"Workers spawn `sdlc:software-review`'s reviewers themselves"),
     ("Only conductors spawn SDLC roles", P, r"Only conductors spawn SDLC roles"),
     ("The protocol loads with the Skill tool, which a compaction can restore", P, r"loaded with the Skill tool: a compaction restores\s+recent skills loaded that way, up to a limit, but few of the files you Read"),
     ("After a compaction, reload rules and job state before acting", P, r"\*\*After a compaction\*\*.*act\s+on nothing from the summary's memory of a rule\. First load this protocol and your role's skill with the Skill tool again.*Read again each reference your work follows \(a conductor: at least `conducting\.md` and `templates\.md`, and `workstreams\.md`.*Only\s+then brief, dispatch, review, or sign off"),
@@ -97,7 +99,7 @@ RULES = [
     ("A role's override covers what it spawns", P, r"It covers all that role\s+spawns, since agents inherit from their spawner"),
     ("Speed can't be set per agent", P, r"Speed can't be set per agent"),
     ("Ask the human when a model or effort request can't be met", P, r"Ask the human when a request can't be met as given"),
-    ("ER reviewers run on the model and effort they inherit", ER, r"runs on the model and effort it inherits"),
+    ("SR reviewers run on the model and effort they inherit", SR, r"runs on the model and effort it inherits"),
     # Communication
     ("Proxies relay verbatim", P, r"relay verbatim"),
     ("Decisions go up the chain", P, r"up the chain"),
@@ -170,8 +172,8 @@ RULES = [
     ("Settings docs: dependencies and tools need approval", "README.md", r"\| `owned` \|.*except dangerous operations and new dependencies and tools"),
     ("Settings docs: enterprises can't be listed", "README.md", r"\| `owned` \|.*Enterprises can't be listed"),
     # Review gate
-    ("Every repo change passes expert-review", P, r"Every repo change"),
-    ("Authors run their own expert-review", P, r"Whoever makes the change runs it"),
+    ("Every repo change passes software-review", P, r"Every repo change"),
+    ("Authors run their own software-review", P, r"Whoever makes the change runs it"),
     ("Fallback: authors without the Agent tool report awaiting review", P, r"author without the Agent tool.{0,80}awaiting review"),
     ("Non-technology conductors never fix review findings", P, r"must not change code"),
     # Precedence and repo skills
@@ -283,6 +285,37 @@ RULES = [
     ("Product Designer reports to the CPO; CTO staffs for UI specs", "skills/product-designer/SKILL.md", r"You report to the CPO; the CTO staffs you for UI specs"),
     ("Product Designer designs every state", "skills/product-designer/SKILL.md", r"Design every state"),
     ("Brand Designer reports to the CMO", "skills/brand-designer/SKILL.md", r"You report to the CMO"),
+    ("Marketing tree has the Animator", P, r"\| \*\*CMO\*\* \|.*\| Animator \| `animator` \| `animator` \|"),
+    ("Animator reports to the CMO", AN, r"You report to the CMO"),
+    ("animator reminder: no repo changes", AN, r"never change repository files"),
+    ("Animator can't watch or hear, and says so in every report", AN, r"You can't watch motion\s+or hear sound: say so in every report"),
+    ("Animator builds its checks before animating", AN, r"Instruments before content"),
+    ("Animator judges the rendered output, never the source", AN, r"Judge the output, never the source"),
+    ("Animator asks for the human's viewing through the inbox, without waiting on it", AN, r"The human's viewing is the first real one.*through the inbox\. Neither holds the work unless\s+the brief says so"),
+    ("Animator never rewords a beat to match a reviewer", AN, r"Never reword a beat to match what a reviewer saw"),
+    ("Animator never delivers an unconverged review as done", AN, r"A review that doesn't converge is reported, never delivered as\s+done"),
+    ("Animator reviews at the animatic, before polish", AN, r"Run\s+`sdlc:animation-review` here at its `animatic` stage, before any polish"),
+    ("Every film passes animation-review", AN, r"Every film passes `sdlc:animation-review` before\s+delivery"),
+    ("Animator never trades away the human's rules for a film", AN, r"never\s+yours to trade away, whatever a reviewer says"),
+    ("Animator stops only the processes it recorded", AN, r"stop only those, never by name"),
+    ("Brand Designer leaves films with their own story to the Animator", "skills/brand-designer/SKILL.md", r"animated from scratch, not assembled from app footage and brand graphics, is\s+the Animator's"),
+    ("A film's author spawns animation-review's reviewers itself", P, r"and a\s+film's author `sdlc:animation-review`'s"),
+    # animation-review behavior
+    ("AR reviewers use the read-only animation-reviewer agent", AR, r"`sdlc:animation-reviewer` agent"),
+    ("AR never replaces a person watching", AR, r"never replaces a person watching the film; say so in every\s+report"),
+    ("AR cold viewer is new every round and gets only a neutral copy and what is heard", AR, r"cold viewer is new every round\.\*\* Copy the target into its scratch\s+folder under a neutral name.*give it only that copy and Heard"),
+    ("AR tells the cold viewer what it hears as it sounds, never what it means", AR, r"described as it sounds.*never by what it means"),
+    ("AR without the sources reports one round and fixes nothing", AR, r"run one round, fix\s+nothing, and report the findings"),
+    ("AR animatic stage skips the continuity lens", AR, r"At the `animatic` stage, spawn only the cold viewer and Lens C"),
+    ("AR completes on a round with no Blocker or Major reported", AR, r"no reviewer reported a Blocker or Major, apart from findings you declined"),
+    ("AR fixes the film, never the brief", AR, r"Fix the film, never the brief"),
+    ("AR first-round reviewers aren't told what the author thinks", AR, r"In the first\s+round, no reviewer is told what you think is wrong"),
+    ("AR adjudicator compares the cold viewer's account with the beats", AR, r"Lay the cold viewer's account beside the beats"),
+    ("AR adjudicator opens the evidence before changing anything", AR, r"Open the evidence before changing anything"),
+    ("AR brief is the authority and not under review", AR, r"says what the film should be and is not under review"),
+    ("AR reviewers write only in their scratch folder", AR, r"Write only inside \[scratch\s+folder\]"),
+    ("AR reviewers never stop processes by name", AR, r"never stop\s+processes by name"),
+    ("AR stops honestly at the round limit", AR, r"Never loop past Y or claim success\s+you didn't earn"),
     ("Product Designer owns token values; Architect owns structure", R + "design.md", r"Product\s+Designer owns design token values; the Architect owns how tokens\s+are structured"),
     ("CTO routes UI specs to the Product Designer", "skills/cto/SKILL.md", r"UI without a design spec → Product Designer"),
     ("Product work routes to the CPO's tree", R + "conducting.md", r"product direction, requirements,\s+product-usage questions, and UX to the CPO's"),
@@ -388,25 +421,25 @@ RULES = [
     ("Transfer marks the job transferred", "skills/transfer/SKILL.md", r"Mark\*\* each transferred job `transferred`"),
     ("Transfer handoff in chat and a file, standing alone", "skills/transfer/SKILL.md", r"handoff\.md` and show it in chat.*standing alone"),
     ("Protocol: stopped is a lifecycle state", P, r"can be \*\*stopped\*\*"),
-    # expert-review behavior
-    ("ER defaults: 2 reviewers, 5 rounds", ER, r"\| X \| reviewers per round \| 2 \|.*\| Y \| maximum rounds \| 5 \|"),
-    ("ER never silently degrades", ER, r"never silently degrade"),
-    ("ER reviewers use the read-only expert-reviewer agent", ER, r"`sdlc:expert-reviewer` agent"),
-    ("ER reviewers verify behavior against sources online", ER, r"Verify, don't assume.*WebSearch, WebFetch.*cite the source"),
-    ("ER reviewers may read linked issues and PRs", ER, r"read them with `gh issue view` or `gh pr view`"),
-    ("ER waits for every reviewer before finishing", ER, r"never finish your own turn while reviewers are still running"),
-    ("ER ticket is not under review", ER, r"not itself up for review"),
-    ("ER green-button example", ER, r"button A should be green"),
-    ("ER reviewers never edit", ER, r"Do not edit any code"),
-    ("ER at most 15 findings", ER, r"at most 15 findings"),
-    ("ER redundant comments are Low", ER, r"stale or redundant\s+comment"),
-    ("ER completion: >75% approve, no High or Critical", ER, r"more than 75%"),
-    ("ER same reviewers across rounds", ER, r"\*\*the same\s+reviewers\*\*"),
-    ("ER gives up honestly after Y rounds", ER, r"did not converge"),
+    # software-review behavior
+    ("SR defaults: 2 reviewers, 5 rounds", SR, r"\| X \| reviewers per round \| 2 \|.*\| Y \| maximum rounds \| 5 \|"),
+    ("SR never silently degrades", SR, r"never silently degrade"),
+    ("SR reviewers use the read-only software-reviewer agent", SR, r"`sdlc:software-reviewer` agent"),
+    ("SR reviewers verify behavior against sources online", SR, r"Verify, don't assume.*WebSearch, WebFetch.*cite the source"),
+    ("SR reviewers may read linked issues and PRs", SR, r"read them with `gh issue view` or `gh pr view`"),
+    ("SR waits for every reviewer before finishing", SR, r"never finish your own turn while reviewers are still running"),
+    ("SR ticket is not under review", SR, r"not itself up for review"),
+    ("SR green-button example", SR, r"button A should be green"),
+    ("SR reviewers never edit", SR, r"Do not edit any code"),
+    ("SR at most 15 findings", SR, r"at most 15 findings"),
+    ("SR redundant comments are Low", SR, r"stale or redundant\s+comment"),
+    ("SR completion: >75% approve, no High or Critical", SR, r"more than 75%"),
+    ("SR same reviewers across rounds", SR, r"\*\*the same\s+reviewers\*\*"),
+    ("SR gives up honestly after Y rounds", SR, r"did not converge"),
 
     # Other harnesses (issue #28). Claude Code's wording stays; harness.md translates it.
     ("The protocol sends other harnesses to harness.md first", P, r"Tool and setting names here are Claude Code's: on any other harness, Read `references/harness\.md` first"),
-    ("ER sends other harnesses to harness.md", ER, r"Outside Claude Code, read `harness\.md` in the `sdlc:protocol` skill's `references/` first"),
+    ("SR sends other harnesses to harness.md", SR, r"Outside Claude Code, read `harness\.md` in the `sdlc:protocol` skill's `references/` first"),
     ("harness.md is from documentation: a missing tool is replaced and reported", R + "harness.md", r"come from each harness's documentation, not from runs: if a tool named here isn't in your session, use the one your harness lists for the same job and say so in your report"),
     ("Codex workers don't inherit the conductor's history", R + "harness.md", r"`spawn_agent`, with `fork_turns: \"none\"`"),
     ("Antigravity never uses a plugin agent type", R + "harness.md", r"The role line, never a plugin agent type"),
@@ -438,6 +471,7 @@ FORBIDDEN = [
     ("Designer split into Brand and Product Designer", "**/*", r"sdlc:designer|`designer`|skills/designer|\bthe Designer\b"),
     ("Enterprise ownership entries removed", "**/*", r"### Enterprises|read:enterprise|sdlc/enterprises|Listed enterprises"),
     ("Pause flags no-push and keep-running removed", "**/*", r"no-push|keep-running"),
+    ("Expert review renamed to software review", "**/*", r"expert[- ]review"),
     ("Pause renamed to stop", "**/*", r"sdlc:pause|skills/pause|`paused`|chore\(wip\): pause"),
     ("Markdown config replaced by settings.json", "**/*", r"config\.md|config\.example|`- (span|jurisdictions|inbox_threshold):`"),
     ("Outdated no-nesting claim removed", "**/*", r"Execution is flat|plain subagent cannot spawn|Plain subagents can't"),
@@ -477,6 +511,8 @@ ROOT_ENTRIES = {".antigravity-plugin", ".claude-plugin", "LICENSE", "README.md",
 # The caps Codex, Copilot CLI and Antigravity share for a skill's or an agent's
 # frontmatter.
 NAME_CAP, DESCRIPTION_CAP = 64, 1024
+# Read-only agents the two review skills spawn: no role skill, no org table row.
+REVIEWERS = {"software-reviewer", "animation-reviewer"}
 SKILL_SHELL = re.compile(r"(?:^|\s)!`|^\s*```!", re.M)
 
 
@@ -578,7 +614,7 @@ def structural():
         problems.append(f"settings checks could not run ({e!r})")
     problems += compaction_hook()
     for path in files("skills/*/SKILL.md"):
-        if os.path.basename(os.path.dirname(path)) not in ("protocol", "expert-review") and "Load `sdlc:protocol` with the Skill tool" not in norm(open(path).read()):
+        if os.path.basename(os.path.dirname(path)) not in ("protocol", "software-review", "animation-review") and "Load `sdlc:protocol` with the Skill tool" not in norm(open(path).read()):
             problems.append(f"{path}: must load sdlc:protocol with the Skill tool")
     for path in files("agents/*.md"):
         try:
@@ -589,11 +625,11 @@ def structural():
         name = os.path.basename(path)[:-3]
         if fm.get("name") != name or len(name) < 3:
             problems.append(f"{path}: name must match the file and be 3+ characters")
-        if name == "expert-reviewer":
+        if name in REVIEWERS:
             tools = {t.strip() for t in str(fm.get("tools", "")).split(",") if t.strip()}
             if not tools or tools & {"Agent", "Task", "Edit", "Write", "NotebookEdit"}:
                 problems.append(f"{path}: reviewer must list tools, with no edit or spawn tools")
-            if not {"WebFetch", "WebSearch"} <= tools:
+            if name == "software-reviewer" and not {"WebFetch", "WebSearch"} <= tools:
                 problems.append(f"{path}: reviewer needs WebFetch and WebSearch to verify against sources")
         if fm.get("model") != "inherit" or "effort" in fm:
             problems.append(f"{path}: must use model: inherit and omit effort")
@@ -601,10 +637,10 @@ def structural():
             if s.split(":")[-1] not in skills:
                 problems.append(f"{path}: loads missing skill {s}")
         loads = " and ".join(f"`{s}`" for s in fm.get("skills", []))
-        if name != "expert-reviewer" and f"If {loads} aren't both in your context in full (at the start, or after a compaction), load them with the Skill tool" not in norm(open(path).read()):
+        if name not in REVIEWERS and f"If {loads} aren't both in your context in full (at the start, or after a compaction), load them with the Skill tool" not in norm(open(path).read()):
             problems.append(f"{path}: must reload its own skills with the Skill tool at the start and after a compaction")
     table = set(re.findall(r"^\|[^|]+\| `[a-z-]+` \| `([a-z-]+)` \|", open(os.path.join(ROOT, P)).read(), re.M))
-    agents = {os.path.basename(f)[:-3] for f in files("agents/*.md")} - {"expert-reviewer"}
+    agents = {os.path.basename(f)[:-3] for f in files("agents/*.md")} - REVIEWERS
     for name in sorted(table - agents):
         problems.append(f"protocol org table lists agent {name} with no agents/{name}.md")
     for name in sorted(agents - table):
@@ -621,7 +657,7 @@ def structural():
 
 
 # Context budgets (tokens, estimated at 3.7 characters each). Raise only on purpose.
-BUDGETS = {"always_on_descriptions": 3800}
+BUDGETS = {"always_on_descriptions": 4100}  # raised from 3800 for the Animator and animation-review
 # After a compaction Claude Code re-attaches only the first 5,000 tokens of each
 # invoked skill. Its docs don't say how it counts them, and sizes here are
 # estimates, so this leaves some room but can't guarantee a skill fits.

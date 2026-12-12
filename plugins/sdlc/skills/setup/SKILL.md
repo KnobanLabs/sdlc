@@ -176,7 +176,7 @@ instead (Project fields rather than issue fields, no merge queue, and so on).
    - **Otherwise** (a new project, a clone made in this session, or a folder
      that became a git repository in it), the
      Release Engineer's worktree can't reach the clone, so write the files
-     yourself, following the same references, and run `sdlc:expert-review`
+     yourself, following the same references, and run `sdlc:software-review`
      with the clone's path as its target. In a new, empty repository, push the
      first commit (`chore: initialize the repository`) to the default branch;
      in an existing one, open a pull request.

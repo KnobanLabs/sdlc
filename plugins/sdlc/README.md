@@ -77,14 +77,15 @@ roles say so.
 |---|---|
 | Leadership | CEO (`ceo`) |
 | Technology, under the CTO (`cto`) | Architect, Engineer, QA, Security, Release (`architect`, `engineer`, `qa`, `security`, `release`) |
-| Marketing, under the CMO (`cmo`) | Brand Designer, Content Writer, Community (`brand-designer`, `writer`, `community`) |
+| Marketing, under the CMO (`cmo`) | Brand Designer, Animator, Content Writer, Community (`brand-designer`, `animator`, `writer`, `community`) |
 | Legal, under the Chief Legal Officer (`clo`) | Compliance Officer, Privacy Counsel, IP Counsel (`compliance`, `privacy`, `ip`) |
 | Product, under the Chief Product Officer (`cpo`) | PM, Data Analyst, Product Designer (`pm`, `analyst`, `product-designer`) |
 
 Skills are invoked as `/sdlc:<skill>`. Any role invoked directly runs its own job.
 `/sdlc:setup [owner/repo] [project]` sets up a new project, or adopts an
 existing repository or Project; `/sdlc:inbox` answers waiting questions;
-`/sdlc:expert-review` reviews any change; `/sdlc:clean [owner/repo]` sweeps
+`/sdlc:software-review` reviews any change; `/sdlc:animation-review` reviews
+any animation or video; `/sdlc:clean [owner/repo]` sweeps
 what stale jobs left on your machine, after you confirm its plan.
 `/sdlc:stop` brings every agent to a safe stop (finishing its current step,
 committing and pushing work in progress, stopping its processes);
@@ -134,8 +135,13 @@ new session.
   risk. License audits belong to IP Counsel, not Security.
 - **No attribution:** agents write as you, and never post to social platforms
   (they draft; you post).
-- **Every repo change** passes `sdlc:expert-review`; UI PRs include before and
+- **Every repo change** passes `sdlc:software-review`; UI PRs include before and
   after screenshots unless the repo's guidance says otherwise.
+- **Animated films** are built in code by the Animator and pass
+  `sdlc:animation-review`: a cold viewer who isn't told the story, a
+  frame-by-frame continuity check, and a craft and sound check. No agent can
+  watch motion or hear sound; they work from frames, measurements, and the
+  spoken lines, and say so. Watch a film yourself before you publish it.
 - **Model, effort, and speed** (normal or fast mode) follow your session for
   the whole tree, reviewers included, unless you ask for a different model or
   effort for a role (which then covers everything that role starts) or a job.
@@ -154,9 +160,9 @@ new session.
 | Path | Contents |
 |---|---|
 | `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, screenshots, repo profile, legal, design, templates, and `harness.md`, which tells agents outside Claude Code what each Claude Code tool and setting means on their host) |
-| `skills/<role>/` | Nineteen role skills, plus `clean`, `inbox`, `resume`, `setup`, `stop`, `transfer`, and `expert-review` |
+| `skills/<role>/` | Twenty role skills, plus `clean`, `inbox`, `resume`, `setup`, `stop`, `transfer`, `software-review`, and `animation-review` |
 | `skills/setup/references/` | Setup's interview and defaults, its GitHub setup (settings, rulesets, the Project and its views, and the steps that need a browser), and the files it writes |
-| `agents/` | Worker definitions for every role except the CEO, plus the read-only `expert-reviewer` |
+| `agents/` | Worker definitions for every role except the CEO, plus the read-only `software-reviewer` and `animation-reviewer` |
 | `hooks/hooks.json` | One `SessionStart` hook for compactions. It prints a fixed reminder to reload `sdlc:protocol` and the role's skill, because a resumed session's first compaction can restore no skills. It runs in every session with the plugin, adding about 90 tokens per compaction, and runs nothing but `echo` |
 | `.antigravity-plugin/plugin.json` | The manifest Antigravity CLI reads, the same as `.claude-plugin/plugin.json`. Codex CLI and Copilot CLI read Claude Code's |
 | `rules/AGENTS.md` | The compaction reminder as an Antigravity always-on rule, since Antigravity has no hook that fires after a compaction. About 90 tokens each turn, on Antigravity only; it is text and runs nothing |

@@ -36,7 +36,7 @@ fit-check mismatch.
    from the profile, passing locally.
 7. **Docs:** update docs for changed behavior in the same change; run the docs
    build.
-8. **Review:** `sdlc:expert-review` on your branch, or "awaiting review" if you
+8. **Review:** `sdlc:software-review` on your branch, or "awaiting review" if you
    can't spawn subagents.
 9. **Deliver:** push; open a draft PR (Conventional Commits title, `Fixes #N`, summary, verification), with
     the before/after screenshot table for user-visible changes (`screenshots.md`);
