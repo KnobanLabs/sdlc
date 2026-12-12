@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/KnobanLabs/sdlc/compare/v3.0.0...v3.0.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* give public repositories an actions policy so pr preparation can start ([#35](https://github.com/KnobanLabs/sdlc/issues/35)) ([d8030e5](https://github.com/KnobanLabs/sdlc/commit/d8030e54f2ef4e54003369f37605a95354b65b99))
+
 ## [3.0.0](https://github.com/KnobanLabs/sdlc/compare/v2.1.1...v3.0.0) (2026-12-12)
 
 
