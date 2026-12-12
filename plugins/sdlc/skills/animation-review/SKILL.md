@@ -39,6 +39,10 @@ review; never silently degrade the loop into one pass. Outside Claude Code, read
 `harness.md` in the `sdlc:protocol` skill's `references/` first, for your
 harness's spawn and message tools.
 
+Then confirm the film can be seen at all: a tool that extracts frames and
+measures sound (such as `ffmpeg`), and image reading. Without both, no lens can
+work: say so and stop.
+
 ## Brief
 
 Collect once, and give each reviewer only the parts its lens names:
@@ -146,7 +150,8 @@ reads:
 
 Go through the film in order and write, shot by shot, what you believe happens:
 who does what, to what, and who notices. Mark each statement sure, guess, or
-can't tell. Then give the story in three sentences. Your findings are the
+can't tell, and add "heard" to any you know only from the list above and not
+from the picture. Then give the story in three sentences. Your findings are the
 moments you couldn't follow, and what a character was doing or holding that you
 couldn't make out.
 ````
@@ -157,8 +162,10 @@ Lens B, continuity:
 Hunt, frame by frame, for what a viewer would see as wrong: objects that
 appear, vanish, jump, float, or pass through each other or a body; limbs bent
 past a joint, detached, or stretched; a one-frame flash of color, pose, or
-position; frozen or repeated frames where motion should continue; a held object
-that isn't held; and, across each cut, what was where and in whose hand.
+position; a whole change of pose done in one or two frames (count them); a
+limb that crosses a face or the object in use on its way; frozen or repeated
+frames where motion should continue; a held object that isn't held; and,
+across each cut, what was where and in whose hand.
 Measure the difference between consecutive frames to find one-frame events and
 stale stretches, then look at each. Check every rule below and report each
 breach:
@@ -178,8 +185,11 @@ Check the film against its intent:
 [Beats] [Style] [Heard]
 
 Camera: is each beat's action in the clear and large enough in frame; does any
-angle hide the action or sit oddly (behind a back, too high, too far); does a
-cut swap which side of the frame a character is on. Poses: a clear silhouette;
+angle hide the action or sit oddly (behind a back, too high, too far); does
+what matters separate in light and dark from what is behind it. Cuts: does one
+swap which side of the frame a character is on, land before an action or a
+line has finished, or join two similar views of one subject. Poses: a clear
+silhouette;
 report how many frames each key pose holds, and flag one under about half a
 second. Design: palette, line, and shading consistent with the style across
 shots (sample the colors). Sound: overall loudness and true peak, against the
@@ -199,18 +209,28 @@ Only after every reviewer has returned.
 
 - **Lay the cold viewer's account beside the beats.** Each beat it got wrong,
   guessed, or couldn't tell is a finding, Blocker or Major, whatever its own
-  table says. This comparison is yours: the viewer never sees the beats.
+  table says. This comparison is yours: the viewer never sees the beats. A
+  wrong reading says what the picture shows; fix that resemblance. A beat it
+  knows only as "heard" is carried by its sound: report it as such.
 - **Open the evidence before changing anything.** Reviewers misread stills. If
   valid, make the smallest change that fixes it, trying staging first (the
   camera's side, size in frame, a longer hold) and a sound second, before
   finer motion. If wrong, change nothing and give the concrete reason. Every
-  decline goes on Declined with its reason.
+  decline goes on Declined with its reason. Before reversing an earlier
+  change, read why it was made: a finding may ask for what a past round fixed.
 - **What only the owner can decide** (a changed or dropped beat, a relaxed
   rule, more speech than the brief allows) goes to the owner, not into the
   film.
+- **A defect the film's own checks passed** gets a check before it gets a
+  fix: one that fails on the film as reviewed, and passes after.
 - **After changing:** rebuild, run the film's own checks again on the whole
   film, and compare with the last round to confirm that only the frames you
   meant changed.
+- **Compare with the last round.** If the cold viewer got fewer beats, or a
+  finding sits in frames you didn't mean to change, find the change that
+  caused it and undo that change; if you can't tell which, go back to the last
+  round's film. Cold viewers vary: when a beat you didn't touch is lost, send
+  a second fresh cold viewer before undoing anything.
 - **Keep the round:** the film as reviewed, the findings, your verdicts, and a
   copy of the evidence you relied on. Scratch folders are removed afterwards.
 
@@ -219,7 +239,7 @@ Report each round:
 ```
 ## Round N — film at [path]
 
-Beats the cold viewer got: 9 of 12 (missed 3, 7, 10)
+Beats the cold viewer got: 9 of 12 (missed 3, 7, 10); last round 8 of 12
 
 | # | Lens | Time (frames) | Severity | Finding | Verdict | What I did |
 |---|---|---|---|---|---|---|

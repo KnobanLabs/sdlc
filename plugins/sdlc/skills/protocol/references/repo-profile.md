@@ -57,6 +57,7 @@ field listed here.
 11. **Data sources:** each source, its read-only access method, whether it holds
     personal data, and the human's approval for agents to query it.
 12. **Creative tooling:** video (Remotion, ffmpeg, recording, text-to-speech),
+    animation (a renderer, voice, effects and music sources, transcription),
     image and font tools present, and tools approved for install.
 13. **Legal and compliance:** the repo's license, LICENSE and NOTICE files,
     contributor terms (CLA or DCO), privacy policy and terms locations,
