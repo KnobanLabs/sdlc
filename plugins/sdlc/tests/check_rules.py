@@ -16,7 +16,7 @@ import sys
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
 P = "skills/protocol/SKILL.md"
 R = "skills/protocol/references/"
-ER = "skills/expert-review/SKILL.md"
+SR = "skills/software-review/SKILL.md"
 AR = "skills/animation-review/SKILL.md"
 AN = "skills/animator/SKILL.md"
 
@@ -31,7 +31,7 @@ RULES = [
     ("Staffing is not reporting", P, r"Staffing is not reporting"),
     ("Only the technology tree changes repo files", P, r"Only the CTO and roles under it change a repository's files"),
     ("Conductor and worker modes", P, r"\*\*conductor\*\*.*\*\*worker\*\*"),
-    ("Nesting: workers spawn their own reviewers", P, r"Workers spawn `sdlc:expert-review`'s reviewers themselves"),
+    ("Nesting: workers spawn their own reviewers", P, r"Workers spawn `sdlc:software-review`'s reviewers themselves"),
     ("Only conductors spawn SDLC roles", P, r"Only conductors spawn SDLC roles"),
     ("The protocol loads with the Skill tool, which a compaction can restore", P, r"loaded with the Skill tool: a compaction restores\s+recent skills loaded that way, up to a limit, but few of the files you Read"),
     ("After a compaction, reload rules and job state before acting", P, r"\*\*After a compaction\*\*.*act\s+on nothing from the summary's memory of a rule\. First load this protocol and your role's skill with the Skill tool again.*Read again each reference your work follows \(a conductor: at least `conducting\.md` and `templates\.md`, and `workstreams\.md`.*Only\s+then brief, dispatch, review, or sign off"),
@@ -99,7 +99,7 @@ RULES = [
     ("A role's override covers what it spawns", P, r"It covers all that role\s+spawns, since agents inherit from their spawner"),
     ("Speed can't be set per agent", P, r"Speed can't be set per agent"),
     ("Ask the human when a model or effort request can't be met", P, r"Ask the human when a request can't be met as given"),
-    ("ER reviewers run on the model and effort they inherit", ER, r"runs on the model and effort it inherits"),
+    ("SR reviewers run on the model and effort they inherit", SR, r"runs on the model and effort it inherits"),
     # Communication
     ("Proxies relay verbatim", P, r"relay verbatim"),
     ("Decisions go up the chain", P, r"up the chain"),
@@ -172,8 +172,8 @@ RULES = [
     ("Settings docs: dependencies and tools need approval", "README.md", r"\| `owned` \|.*except dangerous operations and new dependencies and tools"),
     ("Settings docs: enterprises can't be listed", "README.md", r"\| `owned` \|.*Enterprises can't be listed"),
     # Review gate
-    ("Every repo change passes expert-review", P, r"Every repo change"),
-    ("Authors run their own expert-review", P, r"Whoever makes the change runs it"),
+    ("Every repo change passes software-review", P, r"Every repo change"),
+    ("Authors run their own software-review", P, r"Whoever makes the change runs it"),
     ("Fallback: authors without the Agent tool report awaiting review", P, r"author without the Agent tool.{0,80}awaiting review"),
     ("Non-technology conductors never fix review findings", P, r"must not change code"),
     # Precedence and repo skills
@@ -421,25 +421,25 @@ RULES = [
     ("Transfer marks the job transferred", "skills/transfer/SKILL.md", r"Mark\*\* each transferred job `transferred`"),
     ("Transfer handoff in chat and a file, standing alone", "skills/transfer/SKILL.md", r"handoff\.md` and show it in chat.*standing alone"),
     ("Protocol: stopped is a lifecycle state", P, r"can be \*\*stopped\*\*"),
-    # expert-review behavior
-    ("ER defaults: 2 reviewers, 5 rounds", ER, r"\| X \| reviewers per round \| 2 \|.*\| Y \| maximum rounds \| 5 \|"),
-    ("ER never silently degrades", ER, r"never silently degrade"),
-    ("ER reviewers use the read-only expert-reviewer agent", ER, r"`sdlc:expert-reviewer` agent"),
-    ("ER reviewers verify behavior against sources online", ER, r"Verify, don't assume.*WebSearch, WebFetch.*cite the source"),
-    ("ER reviewers may read linked issues and PRs", ER, r"read them with `gh issue view` or `gh pr view`"),
-    ("ER waits for every reviewer before finishing", ER, r"never finish your own turn while reviewers are still running"),
-    ("ER ticket is not under review", ER, r"not itself up for review"),
-    ("ER green-button example", ER, r"button A should be green"),
-    ("ER reviewers never edit", ER, r"Do not edit any code"),
-    ("ER at most 15 findings", ER, r"at most 15 findings"),
-    ("ER redundant comments are Low", ER, r"stale or redundant\s+comment"),
-    ("ER completion: >75% approve, no High or Critical", ER, r"more than 75%"),
-    ("ER same reviewers across rounds", ER, r"\*\*the same\s+reviewers\*\*"),
-    ("ER gives up honestly after Y rounds", ER, r"did not converge"),
+    # software-review behavior
+    ("SR defaults: 2 reviewers, 5 rounds", SR, r"\| X \| reviewers per round \| 2 \|.*\| Y \| maximum rounds \| 5 \|"),
+    ("SR never silently degrades", SR, r"never silently degrade"),
+    ("SR reviewers use the read-only software-reviewer agent", SR, r"`sdlc:software-reviewer` agent"),
+    ("SR reviewers verify behavior against sources online", SR, r"Verify, don't assume.*WebSearch, WebFetch.*cite the source"),
+    ("SR reviewers may read linked issues and PRs", SR, r"read them with `gh issue view` or `gh pr view`"),
+    ("SR waits for every reviewer before finishing", SR, r"never finish your own turn while reviewers are still running"),
+    ("SR ticket is not under review", SR, r"not itself up for review"),
+    ("SR green-button example", SR, r"button A should be green"),
+    ("SR reviewers never edit", SR, r"Do not edit any code"),
+    ("SR at most 15 findings", SR, r"at most 15 findings"),
+    ("SR redundant comments are Low", SR, r"stale or redundant\s+comment"),
+    ("SR completion: >75% approve, no High or Critical", SR, r"more than 75%"),
+    ("SR same reviewers across rounds", SR, r"\*\*the same\s+reviewers\*\*"),
+    ("SR gives up honestly after Y rounds", SR, r"did not converge"),
 
     # Other harnesses (issue #28). Claude Code's wording stays; harness.md translates it.
     ("The protocol sends other harnesses to harness.md first", P, r"Tool and setting names here are Claude Code's: on any other harness, Read `references/harness\.md` first"),
-    ("ER sends other harnesses to harness.md", ER, r"Outside Claude Code, read `harness\.md` in the `sdlc:protocol` skill's `references/` first"),
+    ("SR sends other harnesses to harness.md", SR, r"Outside Claude Code, read `harness\.md` in the `sdlc:protocol` skill's `references/` first"),
     ("harness.md is from documentation: a missing tool is replaced and reported", R + "harness.md", r"come from each harness's documentation, not from runs: if a tool named here isn't in your session, use the one your harness lists for the same job and say so in your report"),
     ("Codex workers don't inherit the conductor's history", R + "harness.md", r"`spawn_agent`, with `fork_turns: \"none\"`"),
     ("Antigravity never uses a plugin agent type", R + "harness.md", r"The role line, never a plugin agent type"),
@@ -471,6 +471,7 @@ FORBIDDEN = [
     ("Designer split into Brand and Product Designer", "**/*", r"sdlc:designer|`designer`|skills/designer|\bthe Designer\b"),
     ("Enterprise ownership entries removed", "**/*", r"### Enterprises|read:enterprise|sdlc/enterprises|Listed enterprises"),
     ("Pause flags no-push and keep-running removed", "**/*", r"no-push|keep-running"),
+    ("Expert review renamed to software review", "**/*", r"expert[- ]review"),
     ("Pause renamed to stop", "**/*", r"sdlc:pause|skills/pause|`paused`|chore\(wip\): pause"),
     ("Markdown config replaced by settings.json", "**/*", r"config\.md|config\.example|`- (span|jurisdictions|inbox_threshold):`"),
     ("Outdated no-nesting claim removed", "**/*", r"Execution is flat|plain subagent cannot spawn|Plain subagents can't"),
@@ -511,7 +512,7 @@ ROOT_ENTRIES = {".antigravity-plugin", ".claude-plugin", "LICENSE", "README.md",
 # frontmatter.
 NAME_CAP, DESCRIPTION_CAP = 64, 1024
 # Read-only agents the two review skills spawn: no role skill, no org table row.
-REVIEWERS = {"expert-reviewer", "animation-reviewer"}
+REVIEWERS = {"software-reviewer", "animation-reviewer"}
 SKILL_SHELL = re.compile(r"(?:^|\s)!`|^\s*```!", re.M)
 
 
@@ -613,7 +614,7 @@ def structural():
         problems.append(f"settings checks could not run ({e!r})")
     problems += compaction_hook()
     for path in files("skills/*/SKILL.md"):
-        if os.path.basename(os.path.dirname(path)) not in ("protocol", "expert-review", "animation-review") and "Load `sdlc:protocol` with the Skill tool" not in norm(open(path).read()):
+        if os.path.basename(os.path.dirname(path)) not in ("protocol", "software-review", "animation-review") and "Load `sdlc:protocol` with the Skill tool" not in norm(open(path).read()):
             problems.append(f"{path}: must load sdlc:protocol with the Skill tool")
     for path in files("agents/*.md"):
         try:
@@ -628,7 +629,7 @@ def structural():
             tools = {t.strip() for t in str(fm.get("tools", "")).split(",") if t.strip()}
             if not tools or tools & {"Agent", "Task", "Edit", "Write", "NotebookEdit"}:
                 problems.append(f"{path}: reviewer must list tools, with no edit or spawn tools")
-            if name == "expert-reviewer" and not {"WebFetch", "WebSearch"} <= tools:
+            if name == "software-reviewer" and not {"WebFetch", "WebSearch"} <= tools:
                 problems.append(f"{path}: reviewer needs WebFetch and WebSearch to verify against sources")
         if fm.get("model") != "inherit" or "effort" in fm:
             problems.append(f"{path}: must use model: inherit and omit effort")

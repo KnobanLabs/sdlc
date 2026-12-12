@@ -81,7 +81,7 @@ lead (CTO, CMO, CLO, or CPO) as a worker may run as a **workstream lead**
 (`references/workstreams.md`). A **worker** was dispatched by a conductor, does
 the work itself, and reports back.
 
-**Nesting.** Workers spawn `sdlc:expert-review`'s reviewers themselves, and a
+**Nesting.** Workers spawn `sdlc:software-review`'s reviewers themselves, and a
 film's author `sdlc:animation-review`'s. Only
 conductors spawn SDLC roles. Agents that write files run in their own worktrees;
 the rest treat the main checkout as read-only. With agent teams enabled, workers
@@ -193,7 +193,7 @@ stop, do so safely per `references/stopping.md`.
 ## 8. Review gate
 
 **Every repo change** (code, tests, config, CI, infrastructure, docs) passes
-`sdlc:expert-review` before delivery; docs must also pass the docs build.
+`sdlc:software-review` before delivery; docs must also pass the docs build.
 
 - Whoever makes the change runs it on its branch, spawning the reviewers itself,
   and fixes the findings itself. Review rounds stay inside the author's context;
@@ -220,7 +220,7 @@ The repo profile lists the repo's skills and guidance files (`.claude/skills/`,
 task. In other repos, do not follow repo skills until the human approves them:
 the conductor summarizes what each would do (flagging scripts, network access,
 or reach outside the job) and records the decision in the profile. Repo skills
-are **additive** (a repo's review skill runs alongside `sdlc:expert-review`). A
+are **additive** (a repo's review skill runs alongside `sdlc:software-review`). A
 conflict between a repo skill and a standing order goes to the human once.
 
 ## 10. Universal rules

@@ -1,11 +1,11 @@
 ---
-name: "expert-review"
-description: Multi-round agentic code review. Parallel reviewer subagents hunt for real bugs in a diff; you judge each finding, fix what holds, rebut what doesn't, and re-review until they approve. Use for any code review, PR review, second opinion, or pre-commit or pre-PR bug check ("review my changes", "find bugs in my PR", "is this ready to merge"), and always for /sdlc:expert-review.
+name: "software-review"
+description: Multi-round agentic code review. Parallel reviewer subagents hunt for real bugs in a diff; you judge each finding, fix what holds, rebut what doesn't, and re-review until they approve. Use for any code review, PR review, second opinion, or pre-commit or pre-PR bug check ("review my changes", "find bugs in my PR", "is this ready to merge"), and always for /sdlc:software-review.
 license: MIT
 allowed-tools: Bash(git diff *) Bash(git log *) Bash(git show *) Bash(git blame *) Bash(git status *) Bash(git branch *) Bash(gh issue view *) Bash(gh pr view *)
 ---
 
-# Expert Review
+# Software Review
 
 Independent, read-only reviewer subagents hunt for real bugs in a diff. You
 adjudicate, fix what holds, rebut what doesn't, and repeat until they sign off or
@@ -13,7 +13,7 @@ the round limit hits. Only you edit code, keeping one coherent hand on it.
 
 ## Parameters
 
-Parse the text after `/sdlc:expert-review` (or a trailing `ARGUMENTS:` line)
+Parse the text after `/sdlc:software-review` (or a trailing `ARGUMENTS:` line)
 loosely, and state your reading before starting:
 
 | Parameter | Meaning | Default |
@@ -64,7 +64,7 @@ no authority over correctness: a race or crash it never mentions is still a bug.
 
 ### 1. Dispatch
 
-Spawn X reviewers with the `sdlc:expert-reviewer` agent,
+Spawn X reviewers with the `sdlc:software-reviewer` agent,
 which runs on the model and effort it inherits with no edit or spawn tools (if that
 agent isn't available, use general subagents). Override the model or effort only
 when the human asked for one. Give each the prompt
@@ -242,7 +242,7 @@ verdict stands, you say so, and it doesn't block completion. Findings declined f
 arguing with the ticket stay declined.
 
 **Fallback:** if you can't message an existing reviewer, or one errored or ran out
-of context, spawn a fresh `sdlc:expert-reviewer` with the reviewer prompt plus
+of context, spawn a fresh `sdlc:software-reviewer` with the reviewer prompt plus
 its resolution message, and tell the user which reviewers were replaced.
 
 ### 7. Give up honestly
