@@ -487,7 +487,8 @@ RULES = [
     # Other harnesses (issue #28). Claude Code's wording stays; harness.md translates it.
     ("The protocol sends other harnesses to harness.md first", P, r"Tool and setting names here are Claude Code's: on any other harness, Read `references/harness\.md` first"),
     ("SR sends other harnesses to harness.md", SR, r"Outside Claude Code, read `harness\.md` in the `sdlc:protocol` skill's `references/` first"),
-    ("harness.md is from documentation: a missing tool is replaced and reported", R + "harness.md", r"come from each harness's documentation, not from runs: if a tool named here isn't in your session, use the one your harness lists for the same job and say so in your report"),
+    ("Claude Code and Codex CLI are supported, other CLIs experimental", R + "harness.md", r"Claude Code and Codex CLI are tested and supported\. Copilot CLI and Antigravity CLI are experimental\."),
+    ("A missing tool is replaced and reported", R + "harness.md", r"The table follows each harness's documentation\. If a tool named here isn't in your session, use the one your harness lists for the same job and say so in your report"),
     ("Codex workers don't inherit the conductor's history", R + "harness.md", r"`spawn_agent`, with `fork_turns: \"none\"`"),
     ("Antigravity never uses a plugin agent type", R + "harness.md", r"The role line, never a plugin agent type"),
     ("Without plugin agents, a brief opens with the role line", R + "harness.md", r"You are the \\<Role> in the SDLC org, in worker mode\. Load `sdlc:protocol` and > `sdlc:<skill>` in full first, then the protocol's `references/harness\.md`"),

@@ -56,17 +56,17 @@ checks keep it that way. They fail on:
 - a marketplace entry that holds more than metadata or points anywhere but
   `./plugins/sdlc`.
 
-Codex CLI, Copilot CLI and Antigravity CLI load the same files, experimentally
-(the plugin README's _Other agent CLIs_). For them the plugin adds a second
+Claude Code and Codex CLI are tested and supported. Copilot CLI and Antigravity
+CLI are experimental. For hosts beyond Claude Code the plugin adds a second
 manifest that must match the first, a Codex catalog with the one entry, and
 `rules/AGENTS.md`, the same reminder as fixed text that Antigravity keeps in
 context. None of them runs anything: the rule checks hold those files to that
 shape, and keep out a root `plugin.json`, which would change what Copilot CLI
 loads. Codex runs the hook only after the user trusts it. Copilot CLI has no
 compaction event for it to match, and discards a hook's plain-text output if it
-runs one anyway; Antigravity doesn't read the file. That support is built from
-each CLI's documentation and untested, so how those hosts treat the plugin's
-files is less certain than on Claude Code.
+runs one anyway; Antigravity doesn't read the file. The Codex smoke test
+covered skill discovery and worker dispatch. Hook behavior on these three
+hosts is based on their documentation and hasn't been tested.
 
 Its agents run inside the user's Claude Code, or one of those other hosts, with
 that session's permission settings, and act through the user's own `git` and
