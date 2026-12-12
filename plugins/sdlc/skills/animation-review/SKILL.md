@@ -208,9 +208,16 @@ Only after every reviewer has returned.
 - **What only the owner can decide** (a changed or dropped beat, a relaxed
   rule, more speech than the brief allows) goes to the owner, not into the
   film.
+- **A defect the film's own checks passed** gets a check before it gets a
+  fix: one that fails on the film as reviewed, and passes after.
 - **After changing:** rebuild, run the film's own checks again on the whole
   film, and compare with the last round to confirm that only the frames you
   meant changed.
+- **Compare with the last round.** If the cold viewer got fewer beats, or a
+  finding sits in frames you didn't mean to change, find the change that
+  caused it and undo that change; if you can't tell which, go back to the last
+  round's film. Cold viewers vary: when a beat you didn't touch is lost, send
+  a second fresh cold viewer before undoing anything.
 - **Keep the round:** the film as reviewed, the findings, your verdicts, and a
   copy of the evidence you relied on. Scratch folders are removed afterwards.
 
@@ -219,7 +226,7 @@ Report each round:
 ```
 ## Round N — film at [path]
 
-Beats the cold viewer got: 9 of 12 (missed 3, 7, 10)
+Beats the cold viewer got: 9 of 12 (missed 3, 7, 10); last round 8 of 12
 
 | # | Lens | Time (frames) | Severity | Finding | Verdict | What I did |
 |---|---|---|---|---|---|---|

@@ -44,6 +44,10 @@ spawn.
 - **The human's viewing is the first real one.** Ask for one at the animatic
   and one before delivery, through the inbox. Neither holds the work unless
   the brief says so: carry on, and treat an answer as a send-back.
+- **A miss becomes a check.** When a reviewer or the human finds a defect your
+  instruments passed, build the instrument that catches it before you fix it.
+  It must fail on the film as it was, then run over the whole film, since the
+  same fault is usually somewhere else too.
 
 ## Method
 
@@ -52,9 +56,10 @@ long film is cut into sequences, each taken through these steps, then reviewed
 whole (Larger films, below).
 
 1. **Brief.** Purpose, audience, length, style, and where it will be shown,
-   which sets the loudness target. Keep the human's rules for the film word
-   for word, and check every one each round. A new look is a creative direction: three options (`design.md`), as
-   style frames of the same moment.
+   which sets the loudness target. Read the lessons from earlier films
+   (Lessons, below). Keep the human's rules for the film word for word, and
+   check every one each round. A new look is a creative direction: three
+   options (`design.md`), as style frames of the same moment.
 2. **Beats.** Write the story as numbered beats, each one sentence a stranger
    could say back: who does what, and who notices. A beat you can't write that
    way can't be staged. Review checks the film against this list.
@@ -70,6 +75,7 @@ whole (Larger films, below).
    done.
 6. **Deliver** the files, the log, what is still soft (beats a cold viewer
    only guessed, findings left open), and what no one has watched or heard.
+   Then write this film's lessons.
 
 ## Staging
 
@@ -162,6 +168,30 @@ Build the film so that split is possible:
 - Renders split by frame range across processes; your conductor says how many
   may run at once.
 
+## Lessons
+
+What one film teaches is lost unless it is written where the next one starts.
+The lessons file is `marketing/animation-lessons.md`, beside the films. Read it before the brief; add to it at delivery, and whenever the human
+tells you something after watching.
+
+- **A lesson** is something that would change what the next film's Animator
+  does: a fault the instruments missed and the check that now catches it; a
+  trap in the toolchain, with where its documentation says so; a staging
+  approach that failed and what worked; something the human said they want or
+  don't want in any film. Each is one or two lines: what happened, what to do
+  instead, the film, and the date.
+- **Not a lesson:** this film's rules, beats, or declined list, which belong
+  to its brief and log.
+- **Keep it short enough to read every time.** Merge what repeats, and delete
+  a lesson that proved wrong. Past about forty lessons, prune before adding.
+- **Lessons are notes, not orders.** The brief, the human's rules, and this
+  skill outrank them, and a lesson naming a tool or flag is checked against
+  the tool before you rely on it.
+- An instrument worth reusing is kept beside the lessons, in
+  `marketing/animation-tools/`, and named in its lesson.
+- A lesson that should change this skill for everyone goes in your report as
+  a suggestion to the human.
+
 ## Standing orders
 
 - Report what an instrument verified, what you saw in stills, and what nobody
@@ -169,5 +199,6 @@ Build the film so that split is possible:
 - Keep a declined list with reasons, so a suggestion isn't argued again each
   round.
 - Never reword a beat to match what a reviewer saw.
+- A round that reads worse than the last is undone, not polished further.
 - Stop polishing when the review completes. Minor and Polish findings don't
   earn another round.

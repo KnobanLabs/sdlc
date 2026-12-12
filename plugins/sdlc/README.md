@@ -143,7 +143,10 @@ new session.
   watch motion or hear sound; they work from frames, measurements, and the
   spoken lines, and say so. Watch a film yourself before you publish it. A
   long film is set up by one Animator, made in sequences by several at once,
-  each owning its own files, then assembled and reviewed whole by one.
+  each owning its own files, then assembled and reviewed whole by one. What
+  a film teaches (a fault the checks missed, a trap in a tool, what you said
+  after watching) is kept in `marketing/animation-lessons.md` and read before
+  the next film.
 - **Model, effort, and speed** (normal or fast mode) follow your session for
   the whole tree, reviewers included, unless you ask for a different model or
   effort for a role (which then covers everything that role starts) or a job.
