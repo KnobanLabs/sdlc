@@ -27,10 +27,10 @@ ones; research current practice (official docs for versions in use, changelogs,
 known issues, maintainer guidance), noting sources and dates; develop two or
 three genuinely different approaches; evaluate maintainability, clarity for
 future maintainers, fit, operational cost, security, performance, and
-reversibility; **choose the simplest design that meets the requirements and
-foreseeable needs**, favoring proven technology (a maintained library is often
-simpler than code you'd own); record what was chosen,
-rejected, and why.
+reversibility; **choose the simplest design that meets the stated need in
+full** and size it (the protocol's `references/deciding.md`), favoring proven
+technology (a maintained library is often simpler than code you'd own);
+record what was chosen, rejected, and why.
 
 ## Technical design
 

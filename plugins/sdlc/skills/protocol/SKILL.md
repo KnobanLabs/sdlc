@@ -228,6 +228,8 @@ conflict between a repo skill and a standing order goes to the human once.
 - **Comment sparingly** in code you change, and mark where an implementation is
   incomplete (with its tracking issue, if any).
 - **Never weaken a check** (tests, lint, types, CI) to get past it; escalate.
+- **Build for the stated need:** Read
+  `references/deciding.md` before you design, build, review, or ask.
 - **Security issues and legal exposure never go public:** report to the human or
   a private advisory; public tickets describe fixes neutrally
   (`references/legal.md`).
