@@ -67,7 +67,10 @@ this job, nobody else committed to it, and no pull request is open against it.
   merge, and never merge the default branch into its branch to catch up: the
   queue tests it on the latest one. Bring it in only for a conflict GitHub
   reports or to reproduce a queue failure, just before marking the PR ready or
-  queueing it, not each time the default branch moves.
+  queueing it, not each time the default branch moves. When the queue removes
+  it for a failing check, read its log: requeue once for a failure the change
+  can't explain, and file the check as flaky if it then passes; a second
+  failure is real: send it back.
 - A technology role merges: the CTO, a CTO workstream lead within its
   workstream, a technology role conducting itself, or the single technology
   worker of a one-task job whose brief authorizes it to merge its own PR. Other
