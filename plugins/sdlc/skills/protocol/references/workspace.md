@@ -56,11 +56,22 @@ start, the conductor reports slots held by other jobs alongside open jobs.
   lockfile.
 - The git stash, branch namespace, config, and hooks are shared (`approvals.md`,
   section 3).
-- Workers push only their own branches. Only the integrating technology role
+- Delete temp files only by name, never by wildcard: other agents write in the
+  same folders.
+- Workers push only their own branches, after every commit (not in other repos,
+  where each push needs approval), so an agent that dies keeps its commits. Only
+  the integrating technology role
   (or a CTO workstream lead, within its workstream) merges or marks PRs ready; only the Release Engineer tags or releases (with
   approval).
-- Stagger heavy work (full test suites, browsers, video renders) so the machine
-  isn't starved.
+- **Heavy runs** (full test suites, browser tests, builds, renders): at most 2
+  per machine at once, or the profile's limit. In the run's own command, take
+  the lowest `<n>` up to the limit for which
+  `mkdir -p ~/.sdlc/heavy && mkdir ~/.sdlc/heavy/<n>` succeeds, write
+  `ps -o pid=,lstart= -p $$` to `<n>/pid`, and set a `trap` that removes
+  `<n>/pid` and then `rmdir`s the folder on exit, even on failure. A lock is
+  free once that `ps`, run for its PID, no longer prints what its `pid` holds
+  (the run was killed, or the PID reused): remove it the same way. Else wait and
+  retry. It queues runs, never skips a required check.
 - **Leases:** claim an unsplittable resource (a shared test environment, a single
   browser the tooling can drive) with `~/.sdlc/<owner>/<repo>/leases/<resource>.md`
   naming holder, job, and time. Release it when done; never take one held by

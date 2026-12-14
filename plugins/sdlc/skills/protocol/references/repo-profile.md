@@ -45,7 +45,8 @@ field listed here.
    `docs/standards.md`, `docs/architecture/`.
 7. **Runtime:** ports, databases, containers, compose files, queues, and external
    services; untracked files needed (for `.worktreeinclude`); how to override
-   ports and database names.
+   ports and database names; which commands are heavy runs, and a limit other
+   than 2 if this machine needs one (`workspace.md`, section 3).
 8. **UI:** whether there is one and how to start it; supported viewports
    (default mobile, tablet, desktop); available browser MCP tools; test accounts
    (names only).

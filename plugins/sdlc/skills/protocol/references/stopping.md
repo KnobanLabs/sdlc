@@ -20,6 +20,12 @@ What every agent does when its conductor messages it to stop (`/sdlc:stop`,
    next step, and anything half-finished. Return the summary block with status
    `stopped`. The ticket's Project status doesn't change.
 
-**Resuming an `interrupted` task** (cut off mid-step by `/sdlc:stop now`): first
-review uncommitted changes against the last commit, keep what verifies, and note
+An agent that dies (a usage limit, a sign-in failure, a crash) leaves its task
+`interrupted` too: its conductor stops its processes, containers, and browsers from the
+ledger (verifying each PID still runs the recorded command), keeps its
+slot and claim, and resumes it from its worktree if it still exists, else from
+its pushed branch.
+
+**Resuming an `interrupted` task** (cut off mid-step by `/sdlc:stop now` or by
+dying): first review uncommitted changes against the last commit, keep what verifies, and note
 what was discarded.
