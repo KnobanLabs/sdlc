@@ -510,10 +510,20 @@ RULES = [
     ("Outside Claude Code, the protocol's own rule covers a compaction", R + "harness.md", r"whenever your context opens with a summary, reload before acting"),
     ("Other harnesses' attribution trailers are stripped", R + "harness.md", r"`Co-authored-by:` lines naming Codex, Copilot, Antigravity, or Gemini"),
     ("A sandbox refusal goes to the human, never around the sandbox", R + "harness.md", r"Never work around the refusal, and never suggest a flag or mode that turns the harness's checks off"),
+
+    # Parallel work: heavy runs, agents that die, shared temp files, workstream leads, the merge queue
+    ("Heavy runs: at most 2 per machine, an atomic mkdir lock stamped with its PID and start time, removed by pid then rmdir on exit, freed when that stamp no longer matches", R + "workspace.md", r"at most 2 per machine at once, or the profile's limit.*`mkdir -p ~/\.sdlc/heavy && mkdir ~/\.sdlc/heavy/<n>` succeeds, write `ps -o pid=,lstart= -p \$\$` to `<n>/pid`, and set a `trap` that removes `<n>/pid` and then `rmdir`s the folder on exit, even on failure\. A lock is free once that `ps`, run for its PID, no longer prints what its `pid` holds \(the run was killed, or the PID reused\): remove it the same way\. Else wait and retry\. It queues runs, never skips a required check"),
+    ("The profile names heavy runs and may change their limit", R + "repo-profile.md", r"which commands are heavy runs, and a limit other than 2"),
+    ("Workstream leads never end their turn while their workers run", R + "workstreams.md", r"It never ends its turn while its workers still run.*Dispatch them in the foreground"),
+    ("Workers push after every commit", R + "workspace.md", r"Workers push only their own branches, after every commit \(not in other repos, where each push needs approval\), so an agent that dies keeps its commits"),
+    ("A dead agent's task is interrupted and resumed", R + "stopping.md", r"An agent that dies \(a usage limit, a sign-in failure, a crash\) leaves its task `interrupted` too: its conductor stops its processes, containers, and browsers from the ledger \(verifying each PID still runs the recorded command\), keeps its slot and claim, and resumes it from its worktree if it still exists, else from its pushed branch"),
+    ("Delete only your own temp files, by name", R + "workspace.md", r"Delete temp files only by name, never by wildcard: other agents write in the same folders"),
+    ("A PR the merge queue removes is requeued once, then goes back", R + "approvals.md", r"When the queue removes it for a failing check, read its log: requeue once for a failure the change can't explain, and file the check as flaky if it then passes; a second failure is real: send it back"),
 ]
 
 # Removed features must not return. (decision, file glob, regex)
 FORBIDDEN = [
+    ("Staggering heavy work replaced by heavy-run locks", "**/*", r"Stagger heavy work"),
     ("Usage-limit management removed", "**/*", r"usage_limits|usage\.json|five-hour|usage guard|SDLC_USAGE"),
     ("Question modes removed", "**/*", r"question_mode|follow-ups mode|`automated`"),
     ("Work day removed", "**/*", r"work day"),
@@ -719,11 +729,11 @@ SKILL_CAP = 4700
 FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% headroom
     P: 4500,  # raised from 4300 for the after-compaction rule; stays under SKILL_CAP
     R + "github.md": 2000,
-    R + "workspace.md": 1780,
+    R + "workspace.md": 1950,  # raised from 1780 for heavy-run locks, pushing after every commit, and deleting temp files by name
     R + "templates.md": 1300,
     R + "conducting.md": 2200,
-    R + "approvals.md": 1250,
-    R + "stopping.md": 400,
+    R + "approvals.md": 1320,  # raised from 1250 for pull requests the merge queue removes
+    R + "stopping.md": 500,  # raised from 400 for agents that die mid-task
     R + "harness.md": 1900,  # read by every agent outside Claude Code, and by none inside it
 }
 
