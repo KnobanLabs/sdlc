@@ -41,6 +41,10 @@ needs approval):
   `gh api repos/<owner>/<repo>/issues/<N>/sub_issues -F sub_issue_id=<id>`, using
   the issue's numeric `id`, not its number). PRs reference the sub-issue they
   fix.
+- **Progress isn't completion:** sub-issue and milestone progress count issues
+  closed as not planned as done. Before reporting progress, check each one's
+  `stateReason` (`gh issue view <N> --json stateReason`) and report
+  `NOT_PLANNED` ones apart.
 - **Write as the human:** no footers, signatures, authorship labels, role names,
   job IDs, or session links.
 - Record every GitHub artifact you create in the ledger.

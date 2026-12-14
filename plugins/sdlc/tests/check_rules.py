@@ -209,6 +209,43 @@ RULES = [
     ("Designer options go through the inbox", R + "design.md", r"through the inbox, as three"),
     ("Checking the inbox announces decisions first", R + "conducting.md", r"announce every decision made"),
     ("No task: ask what to work on", R + "conducting.md", r"invoked without a task"),
+    # Deciding: design for the stated need, and how a question reaches the human
+    ("Every role reads deciding.md before designing, building, reviewing, or asking", P, r"Build for the stated need:\*\* Read `references/deciding\.md` before you design, build, review, or ask"),
+    ("Design: the stated need, nothing beyond it", R + "deciding.md", r"Build the best design for the need a ticket or ADR states, and nothing beyond it"),
+    ("Design: every requirement traces to a source, or is cut or asked", R + "deciding.md", r"Trace every requirement to a source.*Each requirement names its source in the ticket or ADR\. Raise a requirement with none with its owner \(the PM for a ticket, the Architect for an ADR\), who cuts it or asks the human.*never drop it yourself"),
+    ("Design: never meet less of the need to make it simpler", R + "deciding.md", r"Never meet less of the need to make it simpler.*security, privacy, accessibility, and testing rule, still applies in full"),
+    ("Design: size it first; simplest design beside the pick when it outgrows the ticket", R + "deciding.md", r"Size it before you build it.*put the simplest design that meets the need to the human beside your pick"),
+    ("Design: prefer what exists", R + "deciding.md", r"Prefer what exists:\*\* what the platform, the code, or an approved dependency already provides"),
+    ("Design: safeguards fit their risk; leaving a finding unfixed is the human's call", R + "deciding.md", r"Fit each safeguard to its risk.*Detecting it, with written steps to fix it by hand, is often enough.*unfixed because its case is unlikely is the human's call"),
+    ("Design: stop a review spiral", R + "deciding.md", r"Stop a review spiral:\*\* when a review's fixes add more rules than they settle, or three rounds haven't settled it"),
+    ("Every review reports needless complexity, never what a rule requires", R + "deciding.md", r"Every review reports needless complexity.*Name the simpler design that meets the same need in full\. Never report as needless what a stated requirement or a security, privacy, accessibility, or testing rule requires"),
+    ("Questions: look for an earlier answer first", R + "deciding.md", r"Check for an earlier answer\*\* first, in the ticket, its comments, and the repo's job inboxes.*quotes the earlier answer, what was done with it, and what has changed"),
+    ("Questions: decision first, the simplest option always among them", R + "deciding.md", r"Lay it out as the inbox entry\*\* \(`templates\.md`\), decision first, its options always including the simplest"),
+    ("Questions: one decision each, parts numbered", R + "deciding.md", r"One decision per question\.\*\* Number the parts"),
+    ("Questions: name who is affected, never a generic stand-in", R + "deciding.md", r"Name who is affected,\*\* specifically, as the product knows them.*never a generic stand-in"),
+    ("Questions: plain words, no review or process jargon", R + "deciding.md", r"No review or process jargon"),
+    ("Questions: short, linking the full analysis", R + "deciding.md", r"Keep it short,\*\*.*link the full analysis"),
+    ("Questions: lasting decisions spelled out", R + "deciding.md", r"Spell out lasting decisions:\*\*.*never only a document or ticket number"),
+    ("Cold read before a question waits for the human", R + "deciding.md", r"fresh general subagent only the entry's text, told to open nothing.*cold-read it again with a new agent\. After three rewrites, send it as it stands.*Record the outcome in the entry"),
+    ("Conductors vet every question per deciding.md", R + "conducting.md", r"you also raise your own\. Vet each per `deciding\.md`"),
+    ("Inbox entries: decision first, then the fixed layout and the cold read", R + "templates.md", r"\*\*Decide:\*\*.*\*\*Recommended:\*\*.*\*\*If no answer:\*\*.*\*\*Today:\*\*.*\*\*Affects:\*\*.*\*\*Options:\*\* the simplest included.*\| Option \| What it does \| Cost and size \| What could go wrong \(how likely, how bad, how anyone would notice\) \| Undo \|.*\*\*Cold read:\*\*"),
+    ("Every question the human reads takes the inbox layout", R + "templates.md", r"Every question the human reads takes this layout, written per `deciding\.md`"),
+    ("Reports' open questions use the inbox layout", R + "templates.md", r"## Open questions Each laid out as an inbox entry"),
+    ("Direct questions keep their own form", R + "templates.md", r"except a direct question \(protocol section 5\)"),
+    ("Direct questions and creative directions keep their forms, without a cold read", R + "deciding.md", r"A direct question \(protocol section 5\) keeps its own form, and a creative direction goes to the human as `design\.md` says, with no cold read"),
+    ("Leaving a finding unfixed is a critical question", R + "deciding.md", r"Leaving a blocking finding unfixed because its case is unlikely is the human's call \(a critical question\)"),
+    ("Dependent questions stay drafts until the question they depend on is answered", R + "deciding.md", r"Dependent questions wait\.\*\* A question that matters only for one answer to another open question stays a draft.*isn't cold-read, polished, or asked until that question is answered, and is dropped if the answer makes it moot\. Ask the question it depends on first"),
+    ("Inbox entries record what they depend on, and drafts", R + "templates.md", r"\*\*Depends on:\*\*.*\*\*Status:\*\* draft \| dropped: <why> \| open"),
+    ("Drafts are opened or dropped once their question is answered, however the answer arrives", R + "conducting.md", r"re-dispatch blocked work\s+once its questions are answered, first opening or dropping the drafts that\s+depend on them"),
+    ("The inbox check asks each draft an answer opens", R + "conducting.md", r"and each draft an answer opens, until all are\s+answered"),
+    ("Workstream leads record dependent questions as drafts", R + "workstreams.md", r"records open \(a dependent one as a draft\) in the inbox"),
+    ("Below-threshold decisions keep Announced", R + "templates.md", r"needs only Decide, Status, and Announced"),
+    ("Drafts skip the cold read", R + "deciding.md", r"A draft, or a question decided below the threshold, skips this"),
+    ("Completion is never judged from sub-issue or milestone progress", R + "github.md", r"sub-issue and milestone progress count issues closed as not planned as done\. Before reporting progress, check each one's `stateReason` \(`gh issue view <N> --json stateReason`\) and report `NOT_PLANNED` ones apart"),
+    ("No conclusions before the staffed verifiers report, or label each claim", R + "conducting.md", r"Before roles you staffed to verify something report, give the human no conclusion on it; if you must, label each claim checked \(with evidence\) or assumed"),
+    ("Nothing builds on a decision the human hasn't made", R + "deciding.md", r"Don't build on a pending decision\.\*\* Work, tickets, and ticket edits that depend on a decision the human hasn't made yet.*wait for it, as drafts at most"),
+    ("A ticket's label or a staffed role's flag adds the role it names", R + "conducting.md", r"A ticket's label calling for a role \(design, security\), or a staffed role flagging another's area, adds that role"),
+    ("PM: every requirement has a source", "skills/pm/SKILL.md", r"Every requirement names its source in the ticket \(the protocol's `references/deciding\.md`, section 1\); cut one with none, or ask"),
     ("Workstream lead rules", R + "workstreams.md", r"# Workstream leads"),
     ("Split parts larger than the span into workstreams", R + "workstreams.md", r"more tasks than the\s+span, split it into\s+workstreams"),
     ("CEO on top: lead plans, CEO dispatches leads, lead integrates", R + "workstreams.md", r"CEO on top:\*\* staff the tree's lead as a worker to plan the split, dispatch\s+the leads yourself"),
@@ -252,6 +289,7 @@ RULES = [
     # Roles
     ("Architect weighs dependency vs building on equal criteria", "skills/architect/SKILL.md", r"same criteria"),
     ("Architect: simplest design", "skills/architect/SKILL.md", r"simplest design"),
+    ("Architect: the stated need in full, sized, per deciding.md", "skills/architect/SKILL.md", r"simplest design that meets the stated need in full\*\* and size it \(the protocol's `references/deciding\.md`\)"),
     ("Architect: ADRs superseded, never rewritten", "skills/architect/SKILL.md", r"supersedes"),
     ("Engineer: failing test first for bugs", "skills/engineer/SKILL.md", r"failing test"),
     ("Engineer: refactors preserve behavior", "skills/engineer/SKILL.md", r"Refactors preserve behavior"),
@@ -489,6 +527,8 @@ RULES = [
     ("SR completion: >75% approve, no High or Critical", SR, r"more than 75%"),
     ("SR same reviewers across rounds", SR, r"\*\*the same\s+reviewers\*\*"),
     ("SR gives up honestly after Y rounds", SR, r"did not converge"),
+    ("SR reviewers report needless complexity, never what the ticket or a rule requires", SR, r"Report needless complexity in how the diff meets its need, never in what the ticket asks.*Name the simpler design that meets the same need in full\..*Never report what an acceptance criterion or a security, privacy, accessibility, or testing rule requires"),
+    ("SR stops a review spiral", SR, r"Stop a spiral:\*\* when fixes add more rules than they settle, or three rounds haven't settled it.*Simplify what you own and keep reviewing \(Y still applies\); for a design you don't own, stop as in step 7"),
 
     # Other harnesses (issue #28). Claude Code's wording stays; harness.md translates it.
     ("The protocol sends other harnesses to harness.md first", P, r"Tool and setting names here are Claude Code's: on any other harness, Read `references/harness\.md` first"),
@@ -530,6 +570,7 @@ FORBIDDEN = [
     ("Markdown config replaced by settings.json", "**/*", r"config\.md|config\.example|`- (span|jurisdictions|inbox_threshold):`"),
     ("Outdated no-nesting claim removed", "**/*", r"Execution is flat|plain subagent cannot spawn|Plain subagents can't"),
     ("Acceptance command removed; cleanup is automatic", "**/*", r"sdlc:accept|skills/accept|Only the human accepts|until (the human )?accept|awaiting your acceptance|Cleanup report"),
+    ("Designing for foreseeable needs replaced by the stated need", "**/*", r"foreseeable needs"),
 ]
 
 
@@ -720,8 +761,9 @@ FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% hea
     P: 4500,  # raised from 4300 for the after-compaction rule; stays under SKILL_CAP
     R + "github.md": 2000,
     R + "workspace.md": 1780,
-    R + "templates.md": 1300,
-    R + "conducting.md": 2200,
+    R + "templates.md": 1550,  # raised from 1300 for the inbox entry's decision layout
+    R + "conducting.md": 2400,  # raised from 2200 for the pointer to deciding.md and the roles a label or flag calls for
+    R + "deciding.md": 1490,  # read before any design, build, review, or question
     R + "approvals.md": 1250,
     R + "stopping.md": 400,
     R + "harness.md": 1900,  # read by every agent outside Claude Code, and by none inside it

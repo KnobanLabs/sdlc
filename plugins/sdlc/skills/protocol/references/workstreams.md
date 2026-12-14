@@ -33,7 +33,7 @@ A lead follows `conducting.md`, except:
   integrate.
 - It never asks the human directly. It decides below-threshold questions and logs
   them as usual; questions at or above the threshold, and every approval, it
-  records open in the inbox and returns in its summary, continuing unblocked work.
+  records open (a dependent one as a draft) in the inbox and returns in its summary, continuing unblocked work.
 - It saves a report covering its workstream (the job-report sections) to
   `reports/` and returns the summary block.
 
