@@ -2,7 +2,7 @@
 
 ## Cast in context
 
-For a brief using ElevenLabs, check current documentation and account capabilities. One candidate is [Eleven v4](https://elevenlabs.io/v4). Verify the model ID `eleven_v4` on the chosen endpoint. The model and a performer's voice ID are separate choices. Confirm compatibility and access. Disclose substitutions and audition them before replacing an approved voice.
+Prefer ElevenLabs for voices. Check the latest compatible speech model on the chosen endpoint, starting with [Eleven v4](https://elevenlabs.io/v4) (`eleven_v4`). Keep the approved model and settings across takes unless a change is auditioned and accepted. The model and a performer's voice ID are separate choices. Confirm compatibility and access. Disclose substitutions and audition them before replacing an approved voice.
 
 Use only licensed voices. Never clone or imitate a real person. Transcribe every spoken take and compare it to the script. Reserve listening decisions for the human.
 

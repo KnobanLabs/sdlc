@@ -12,6 +12,22 @@ the Animator. A planning request ends with a plan. For production, follow
 spoken copy with the Content Writer when staffed. For reviewing existing
 footage use `sdlc:animation-review`.
 
+## Recommended models
+
+- **Driver** — Choose one lead, either GPT-6.3 Astra or Claude Opus 5.6.
+  The driver coordinates the work, reconciles findings and tracks the human's decisions.
+- **Reviewers** — Use both GPT-6.3 Astra and Claude Opus 5.6. Aim for at
+  least two independent subagent instances of each across review rounds.
+  See [review assignments](references/review.md) for the division of work.
+- **Storyboards and design sheets** — Prefer `gpt-image-2.6-sunburst`.
+- **Generated video** — Prefer Muse Video 2.
+- **Voices and sound effects** — Prefer the latest compatible ElevenLabs
+  models for each task. The current starting points are Eleven v4
+  (`eleven_v4`) for speech and SFX v3 (`eleven_text_to_sound_v3`) for effects.
+
+These are recommendations. Follow the protocol's model inheritance and
+approval rules. A recommendation alone never authorizes an override.
+
 ## Decide what to test
 
 Pick a question that can change the production method. Can a viewer tell
@@ -43,7 +59,7 @@ Read only the guides the question needs, relative to this skill.
 
 ## Boundaries
 
-- Tool names in these guides are examples. Check availability, current
+- Check availability, current
   documentation, rights, quota and cost under the Animator's tool rules.
   This method grants no permission for uploads, purchases or installation.
   Keep external takes as versioned sources. Rebuilding the edit must never

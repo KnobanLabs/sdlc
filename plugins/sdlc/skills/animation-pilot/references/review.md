@@ -1,5 +1,26 @@
 # Collaborative review
 
+## Independent assignments
+
+Recommend one driver (GPT-6.3 Astra or Claude Opus 5.6) and a review team
+using **both** families. Aim for two or more distinct GPT-6.3 Astra
+subagents and two or more distinct Claude Opus 5.6 subagents across rounds.
+The driver does not count as a reviewer. Repeated prompts to one agent
+count as one perspective.
+
+For a storyboard pass, one Astra reviewer can check staging and another
+can trace missing references. One Opus reviewer can check emotional clarity
+and another can track continuity across cuts. Rotate assignments to avoid
+confounding model choice with the question. Keep findings independent until
+adjudication. Check corrections against the same evidence.
+
+Apply this preference across the workflow within the protocol's staffing
+rules. Keep one reviewer per prescribed lens and preserve the fresh cold
+viewer. Do not add extra lenses or rounds to reach a headcount. Ask the
+conductor about additional specialist checks. Inherit the session settings
+unless the human explicitly requests an override. Follow the protocol for
+effort and unavailable models. Verify and report the actual assignments.
+
 ## Review in rounds
 
 Use the Animator's required animatic and final reviews. The film's author

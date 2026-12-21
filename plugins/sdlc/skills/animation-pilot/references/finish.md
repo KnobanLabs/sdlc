@@ -8,6 +8,18 @@ Start a cue sheet during writing and gather sound references while timing boards
 
 Record exact locked picture and dialogue revisions. Mute generated clip audio by default. Bring back only selected, cleared elements after checking for duplicate speech, music and effects. Keep level-matched listening copies separate from masters.
 
+## Generated effects
+
+Prefer ElevenLabs for generated sound effects. Check the latest compatible
+[effects model](https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert)
+and select it explicitly. At writing, use [SFX v3](https://elevenlabs.io/docs/changelog/2026/11/2)
+(`eleven_text_to_sound_v3`). Reserve `eleven_v4` for speech.
+
+Describe the material, action, force, microphone distance, duration and tail.
+Generate isolated effects for separate tracks. Request a loop only for a
+continuous bed. Keep cue IDs, parameters, selected takes and usage rights.
+Check the actual onset against the picture and retain enough decay.
+
 ## Build the mix
 
 1. **Dialogue and narration.** Work from selected dry takes. A practical working default is 48 kHz PCM at 24-bit or a floating-point session, subject to delivery requirements. Preserve originals. Use clip gain, careful cleanup, short crossfades and modest EQ or dynamics as needed. Protect breaths, consonants and the distinction between intimate narration and voices in the room.

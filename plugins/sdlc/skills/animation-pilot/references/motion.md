@@ -2,7 +2,7 @@
 
 ## Plan each shot
 
-Use Muse Video 2 when requested and available. Verify current limits for duration, input count, audio, resolution and aspect ratio. Split at natural cuts, keeping one continuous performance per generation where practical. Use global edit frames and clip-local cue times. Preserve both boundary poses, remaining line fragments, room tone and the resume point.
+Prefer Muse Video 2 for generated video when available and authorized. Verify current limits for duration, input count, audio, resolution and aspect ratio. Split at natural cuts, keeping one continuous performance per generation where practical. Use global edit frames and clip-local cue times. Preserve both boundary poses, remaining line fragments, room tone and the resume point.
 
 Select one mode explicitly.
 
