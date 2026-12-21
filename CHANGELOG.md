@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.1.0](https://github.com/KnobanLabs/sdlc/compare/v3.0.0...v3.1.0) (2026-12-21)
+
+
+### Features
+
+* add an animation pilot skill for planning short trials ([#39](https://github.com/KnobanLabs/sdlc/issues/39)) ([46be2a2](https://github.com/KnobanLabs/sdlc/commit/46be2a27b4bab5ef216e1fba107322aa69746225))
+* design for the stated need and put clearer decisions to the human ([#37](https://github.com/KnobanLabs/sdlc/issues/37)) ([9e3d3e1](https://github.com/KnobanLabs/sdlc/commit/9e3d3e1aaaa89f66e51d1c64dac8c10624bbe8a5))
+* keep parallel agents from losing work or overloading the machine ([#38](https://github.com/KnobanLabs/sdlc/issues/38)) ([bfb29e5](https://github.com/KnobanLabs/sdlc/commit/bfb29e52983c243b4c7b6b5e54dae117bf3d3faf))
+
+
+### Bug Fixes
+
+* give public repositories an actions policy so pr preparation can start ([#35](https://github.com/KnobanLabs/sdlc/issues/35)) ([d8030e5](https://github.com/KnobanLabs/sdlc/commit/d8030e54f2ef4e54003369f37605a95354b65b99))
+
 ## [3.0.0](https://github.com/KnobanLabs/sdlc/compare/v2.1.1...v3.0.0) (2026-12-12)
 
 
