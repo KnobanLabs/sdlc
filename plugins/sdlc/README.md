@@ -181,6 +181,10 @@ new session.
   a film teaches (a fault the checks missed, a trap in a tool, what you said
   after watching) is kept in `marketing/animation-lessons.md` and read before
   the next film.
+- **Animation pilots** use `/sdlc:animation-pilot` to plan a short sequence
+  before committing to a production method. Check camera coverage, dialogue
+  timing and prop continuity across cuts. The Animator still owns production
+  and both animation reviews.
 - **Model, effort, and speed** (normal or fast mode) follow your session for
   the whole tree, reviewers included, unless you ask for a different model or
   effort for a role (which then covers everything that role starts) or a job.
@@ -207,7 +211,7 @@ new session.
 | Path | Contents |
 |---|---|
 | `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, screenshots, repo profile, legal, design, deciding, templates, and `harness.md`, which tells agents outside Claude Code what each Claude Code tool and setting means on their host) |
-| `skills/<role>/` | Twenty role skills, plus `clean`, `inbox`, `resume`, `setup`, `stop`, `transfer`, `software-review`, and `animation-review` |
+| `skills/<role>/` | Twenty role skills, plus `clean`, `inbox`, `resume`, `setup`, `stop`, `transfer`, `software-review`, `animation-review`, and `animation-pilot` |
 | `skills/animator/references/tools.md` | What an animated film needs (rendering, encoding, voice, effects, music, transcription, post-production), the tools recommended for each, and the fallback without one |
 | `skills/setup/references/` | Setup's interview and defaults, its GitHub setup (settings, rulesets, the Project and its views, and the steps that need a browser), and the files it writes |
 | `agents/` | Worker definitions for every role except the CEO, plus the read-only `software-reviewer` and `animation-reviewer` |
