@@ -186,6 +186,14 @@ new session.
   effort for a role (which then covers everything that role starts) or a job.
   Speed can't be set per agent. Agent files use `model: inherit` and no
   `effort`.
+- **Heavy runs** (full test suites, browser tests, builds, renders) run at most
+  two at once per machine, or the limit in the repo profile; the rest queue,
+  and every required check still runs.
+- **Interruptions:** workers push after every commit, so one cut off by a usage
+  limit, a sign-in failure, or a crash is resumed from its branch.
+- **Merge queue:** a pull request the queue removes for a failure the change
+  can't explain is requeued once after its log is read, and the check is filed
+  as flaky if it then passes.
 - **Large jobs:** a conductor coordinates at most 8 tasks per run directly
   (`span` in settings). Beyond that, the work splits into workstreams, each run
   by a workstream lead (a CTO, CMO, CLO, or CPO in lead mode) that staffs,

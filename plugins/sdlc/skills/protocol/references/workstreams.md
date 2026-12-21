@@ -26,6 +26,10 @@ A lead follows `conducting.md`, except:
   the top conductor's `job.md`, `ledger.md`, `inbox.md`, and `reports/`.
 - It staffs only within its budget and slots, any role its workstream needs; its
   workers never lead.
+- It never ends its turn while its workers still run: a lead is a subagent, and
+  one that does is handed back unfinished. Dispatch them in the foreground
+  (several in one message run side by side) and wait for each; a stop then
+  reaches it only as they return.
 - A CTO lead merges its workstream's PRs once checks pass and review converged;
   other leads hand repo changes over as usual. No lead changes anything outside
   its workstream. Cross-workstream integration (merge order, conflicts in shared
