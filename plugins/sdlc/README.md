@@ -116,7 +116,22 @@ new session.
   Critical questions, including every approval, always wait for you rather than
   being decided. Work that depends on an answer waits;
   everything else continues. When nothing else can proceed, the conductor stops
-  and tells you how many questions are waiting.
+  and tells you how many questions are waiting. Each question leads with the
+  decision and one recommendation, sets the simplest option (often "don't build
+  it") beside it with its cost and risk, and names who is affected. Before it
+  reaches you, it is tried on an agent that sees only its text, and
+  a question you already answered isn't asked again unless something changed.
+  A question that matters only for one answer to another waits as a draft until
+  that one is answered, and is dropped if it no longer matters.
+- **Reports:** until the roles checking something (QA, Security, legal) report,
+  a conductor gives you no conclusion on it, or labels each claim checked or
+  assumed. Progress counts issues closed as not planned apart from completed
+  ones, since GitHub's sub-issue and milestone progress counts both as done.
+- **Designs fit the stated need:** agents trace each requirement to a source
+  (what the product does today, a request, a rule, or your decision) and build
+  what it needs in full, nothing beyond, and every review reports needless
+  complexity.
+  Nothing is built on a decision you haven't made yet.
 - **Approvals:** in your repos, agents act within their roles; dangerous,
   destructive, or irreversible operations, new dependencies and tools, and any
   write elsewhere, wait for you.
@@ -183,7 +198,7 @@ new session.
 
 | Path | Contents |
 |---|---|
-| `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, screenshots, repo profile, legal, design, templates, and `harness.md`, which tells agents outside Claude Code what each Claude Code tool and setting means on their host) |
+| `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, screenshots, repo profile, legal, design, deciding, templates, and `harness.md`, which tells agents outside Claude Code what each Claude Code tool and setting means on their host) |
 | `skills/<role>/` | Twenty role skills, plus `clean`, `inbox`, `resume`, `setup`, `stop`, `transfer`, `software-review`, and `animation-review` |
 | `skills/animator/references/tools.md` | What an animated film needs (rendering, encoding, voice, effects, music, transcription, post-production), the tools recommended for each, and the fallback without one |
 | `skills/setup/references/` | Setup's interview and defaults, its GitHub setup (settings, rulesets, the Project and its views, and the steps that need a browser), and the files it writes |

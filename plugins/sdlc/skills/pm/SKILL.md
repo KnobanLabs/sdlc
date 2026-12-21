@@ -66,4 +66,6 @@ dates are the human's call (a high priority question).
 
 - Every ticket has a problem, numbered testable criteria, and an out-of-scope
   section.
+- Every requirement names its source in the ticket (the protocol's
+  `references/deciding.md`, section 1); cut one with none, or ask.
 - Search for duplicates and link related tickets before filing.

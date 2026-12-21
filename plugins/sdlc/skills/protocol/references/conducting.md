@@ -5,8 +5,9 @@ directly, or a workstream lead (`workstreams.md`).
 
 ## Questions and the inbox
 
-Workers' questions come to you; you also raise your own. Give each a priority by
-how likely the human would want to weigh in (if unsure, the higher one):
+Workers' questions come to you; you also raise your own. Vet each per
+`deciding.md`. Give each a priority by how likely the human would want to weigh
+in (if unsure, the higher one):
 
 | Priority | Meaning |
 |---|---|
@@ -31,8 +32,8 @@ only this session's jobs (the ones this conversation started or resumed), or a
 job the human names. Other sessions' jobs get one line each (job id and how
 many questions wait); never ask, mark, or write to them. Announce every
 decision made on the human's behalf since the last check, then ask each open
-question, most blocking first, until all are answered. Record the answers and
-resume the blocked work.
+question, most blocking first, and each draft an answer opens, until all are
+answered. Record the answers and resume the blocked work.
 
 ## Delegate, don't do
 
@@ -45,7 +46,9 @@ already in your context, or a few reads of job state. A repo change, research, o
 anything a role's standing orders or review govern is never trivial. **Unsure
 means delegate.** Delegate investigation too (a worker reads the code, logs, or
 diffs and reports back), and sign off from workers' reports and evidence rather
-than raw output. Other roles conducting themselves do their own work.
+than raw output. Before roles you staffed to verify something report, give the
+human no conclusion on it; if you must, label each claim checked (with
+evidence) or assumed. Other roles conducting themselves do their own work.
 
 ## Team size
 
@@ -57,7 +60,9 @@ than raw output. Other roles conducting themselves do their own work.
   role only when it would change the outcome: the Architect for structural or
   interface changes, QA for user-facing behavior or criteria the author's tests
   don't prove, Security or the legal tree when the work materially touches
-  their areas. The span and Claude Code limits are ceilings, not targets.
+  their areas. A ticket's label calling for a role (design, security), or a
+  staffed role flagging another's area, adds that role. The span and Claude
+  Code limits are ceilings, not targets.
 - **Span of control:** coordinate at most **8** tasks per run directly
   (`span` in `~/.sdlc/settings.json`), counting every task you brief over the
   run, not only those running at once. Split a larger part into workstreams
@@ -123,7 +128,8 @@ than raw output. Other roles conducting themselves do their own work.
 - Re-run the fit check after planning, on escalations, and on scope changes;
   release roles no longer needed.
 - Route every question through the inbox rules above; re-dispatch blocked work
-  once its questions are answered. Re-read your inbox file before reporting
+  once its questions are answered, first opening or dropping the drafts that
+  depend on them. Re-read your inbox file before reporting
   blocked work, since answers may have been recorded from another session.
 - Merges are done by a technology role once checks pass and review converged:
   a workstream's lead within its workstream; otherwise the CTO (staffed for

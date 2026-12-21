@@ -67,7 +67,7 @@ Issues, PRs, ledger entries.
 ## Cleanup
 What you removed, and anything left with why.
 ## Open questions
-With full context, and what each blocks.
+Each laid out as an inbox entry (below).
 ## Follow-ups
 Out-of-scope findings (filed where appropriate).
 ## Resume from
@@ -114,13 +114,27 @@ Bundled requests number each action for individual approval.
 
 ## Inbox
 
-`jobs/<job-id>/inbox.md`, one entry per question, open or decided.
+`jobs/<job-id>/inbox.md`, one entry per question, open or decided. Every
+question the human reads takes this layout, written per `deciding.md`, except a
+direct question (protocol section 5). An approval request's template replaces
+Decide to Options; a question decided below the threshold needs only Decide,
+Status, and Announced.
 
 ```markdown
 ## Q<n>: <title>
-- **Priority:** low | medium | high | critical  **Raised by:** <role>  **Blocks:** <what waits>
-- **Question:** ...  **Options:** ... (recommended marked)
-- **Status:** open | answered: <answer> | decided by conductor: <answer and why> (<date>)
+- **Priority:** low | medium | high | critical  **Raised by:** <role>  **Blocks:** <what waits>  **Depends on:** <Q<n> answered <answer> | none>
+- **Decide:** <the decision, one sentence>
+- **Recommended:** <one option>, because <one sentence>; if you agree, <what happens next>
+- **If no answer:** <what stays blocked, and what waiting costs>
+- **Today:** <what exists, who needs the change and why, why now>
+- **Affects:** <who, as the product knows them, and how; changes to data, cost, or schedule>
+- **Options:** the simplest included
+
+  | Option | What it does | Cost and size | What could go wrong (how likely, how bad, how anyone would notice) | Undo |
+  |---|---|---|---|---|
+
+- **Cold read:** <option it chose; terms it guessed or files it needed; rewrites>
+- **Status:** draft | dropped: <why> | open | answered: <answer> | decided by conductor: <answer and why> (<date>)
 - **Announced:** yes | no
 ```
 
