@@ -35,6 +35,7 @@ needs approval):
 - **Search before filing;** on a duplicate, comment there and tell the conductor.
 - Use the repo's templates and labels.
 - **Link everything:** `Fixes #N` in PRs, related issues to each other.
+- **PR descriptions** follow `pr-description.md`, inside a repo's template too.
 - **One role per ticket:** split multi-role work into sub-issues under a parent,
   one per role, ordered with blocking links:
   `gh issue create --parent <N> --blocked-by <M> ...` (`gh` 2.94+; otherwise
@@ -66,8 +67,7 @@ Unless the repo has conventions (the profile records them):
   breaking change adds `!` after the type and a `BREAKING CHANGE:` footer.
   Reference the issue in a footer (`Refs #1234`).
 - **PRs:** drafts titled the same way (a squash merge uses the title as the
-  commit), with `Fixes #N`, a summary, and how it was verified. Review rounds and
-  agent reports stay local.
+  commit). Review rounds and agent reports stay local.
 - **Branches:** `<type>/<issue>-<slug>` with the commit type
   (`feat/1234-retry-backoff`, `fix/88-null-session`); the issue number lets
   `sdlc:software-review` find the ticket.
