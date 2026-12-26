@@ -53,7 +53,9 @@ Workers run their own reviews; run the fallback only for those awaiting review
 verify against acceptance criteria and any design spec when the delivery
 changes user-facing behavior or its criteria aren't proven by the author's
 tests; sign off from the
-summaries and, when needed, the reports, and merge per `approvals.md`. With
+summaries and, when needed, the reports, and merge per `approvals.md`. Before
+marking a PR ready, check its description (`pr-description.md`, section 2); send
+one that fails back to its author. With
 workstreams, leads merge their own; you own cross-workstream merge order,
 conflicts in shared files, and default-branch CI.
 

@@ -171,6 +171,13 @@ new session.
   (they draft; you post).
 - **Every repo change** passes `sdlc:software-review`; UI PRs include before and
   after screenshots unless the repo's guidance says otherwise.
+- **Pull request descriptions** lead with what the reviewer is approving, then
+  one line per change, why, how it was verified, and what needs the reviewer's
+  attention. They cut filler (restated issue text, how the problem was found,
+  review history, hedging), never a change, risk, or decision, and fold long
+  detail into a collapsed block. Security fixes are described neutrally.
+  A repo's own PR template or skill sets the sections; the rule still governs
+  how they're written.
 - **Animated films** are built in code by the Animator and pass
   `sdlc:animation-review`: a cold viewer who isn't told the story, a
   frame-by-frame continuity check, and a craft and sound check. No agent can
@@ -210,7 +217,7 @@ new session.
 
 | Path | Contents |
 |---|---|
-| `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, screenshots, repo profile, legal, design, deciding, templates, and `harness.md`, which tells agents outside Claude Code what each Claude Code tool and setting means on their host) |
+| `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, PR descriptions, screenshots, repo profile, legal, design, deciding, templates, and `harness.md`, which tells agents outside Claude Code what each Claude Code tool and setting means on their host) |
 | `skills/<role>/` | Twenty role skills, plus `clean`, `inbox`, `resume`, `setup`, `stop`, `transfer`, `software-review`, `animation-review`, and `animation-pilot` |
 | `skills/animator/references/tools.md` | What an animated film needs (rendering, encoding, voice, effects, music, transcription, post-production), the tools recommended for each, and the fallback without one |
 | `skills/setup/references/` | Setup's interview and defaults, its GitHub setup (settings, rulesets, the Project and its views, and the steps that need a browser), and the files it writes |

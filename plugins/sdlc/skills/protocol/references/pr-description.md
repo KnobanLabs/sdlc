@@ -1,0 +1,61 @@
+# Pull request descriptions
+
+A PR's description is for the person who approves it, often a code owner who
+hasn't read the issue. Write it so they can tell quickly what they're approving.
+Cut filler, never meaning.
+
+## 1. Layout
+
+Lead with 1 to 3 plain sentences saying what the reviewer is approving: the
+change in behavior, who notices it (named as the product knows them), and where.
+Then short sections:
+
+```markdown
+<lead: what changes, for whom, and where>
+
+## Changes
+- <one line per change in behavior or interface>
+
+## Why
+Fixes #<N>. <the reason, in a sentence or two>
+
+## Verified
+- `<command>`: <result>
+
+## Needs your attention
+<risks, deviations from the acceptance criteria, accepted trade-offs, anything
+unusual; or "none">
+
+<details><summary>Details</summary>
+
+<measurements, flake rates, root-cause analysis, or a link to the issue or report>
+
+</details>
+```
+
+- **Cut:** text restated from the issue, how the problem was found, review
+  history, hedging, and explanations of code the diff already shows.
+- **Keep:** every change in behavior, risk, deviation from the acceptance
+  criteria, and decision a person made. Shorter never means dropping one. The
+  one exception: a vulnerability or legal exposure being fixed never goes
+  public; describe the fix neutrally (protocol section 10, `legal.md`). A
+  security risk the change adds stays in Needs your attention.
+- **Detail** (measurements, flake rates, root-cause analysis) goes in the
+  collapsed `<details>` block, or a link to the issue or report.
+- **Screenshots:** the before/after table (`screenshots.md`) goes in Verified.
+- **No questions:** Needs your attention informs the reviewer; a decision the
+  human must make goes to the inbox (`deciding.md`).
+
+## 2. Check
+
+Before opening a PR, and again before marking it ready: someone who hasn't read
+the issue can say what they're approving from the lead and Changes alone, and
+the description fits about one screen apart from Verified and the details block.
+If not, rewrite it first, never by dropping a Keep item.
+
+## 3. Repo templates
+
+A repo's own PR template or repo skill sets the section names and required
+fields where it has them. This file then governs how they're written: the lead
+first, the cut and keep lists, and collapsed detail. What a section above would
+hold and the template has no place for goes in its main description.
