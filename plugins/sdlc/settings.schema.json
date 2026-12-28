@@ -43,7 +43,7 @@
       "examples": [["US-ID", "EU"]]
     },
     "inbox_threshold": {
-      "description": "Questions at or above this priority wait in the inbox for you; below it, conductors decide and report. Critical questions, including every approval, always come to you.",
+      "description": "Questions at or above this priority wait in the inbox for you; below it, conductors decide and report. Conductors never decide critical questions, including every approval.",
       "enum": ["low", "medium", "high", "critical"],
       "default": "high"
     },

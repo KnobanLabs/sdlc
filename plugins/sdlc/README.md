@@ -75,12 +75,47 @@ version so keys added since are recognized. A filled-in file:
 |---|---|---|
 | `owned` | Your own account only | Repositories owned by these users and organizations, and the repositories listed, count as yours: writes there need no approval, except dangerous operations and new dependencies and tools. Each entry needs its `host` (`github.com` or an Enterprise Server host). Enterprises can't be listed |
 | `jurisdictions` | None: the legal tree asks first | Where legal and compliance analysis applies, as countries or states |
-| `inbox_threshold` | `high` | Questions at or above this priority (`low`, `medium`, `high`, `critical`) wait in the inbox for you; below it, conductors decide and report. Critical questions, including every approval, always come to you |
+| `inbox_threshold` | `high` | Questions at or above this priority (`low`, `medium`, `high`, `critical`) wait in the inbox for you; below it, conductors decide and report. Conductors never decide critical questions, including every approval |
 | `span` | `8` | Tasks one conductor coordinates directly per run. Larger jobs split into workstreams of at most this many tasks, each under a workstream lead |
 | `standing_orders` | None | Instructions every role follows, one string each |
 
 If the file doesn't parse, nothing counts as yours until you fix it, and the
 roles say so.
+
+## Shared questions
+
+By default, questions wait for you alone. To let other people answer them on
+GitHub, without running sdlc, add `.github/sdlc-answerers.json` to the default
+branch of a repository you own (`/sdlc:setup` offers to):
+
+```json
+{
+  "product": ["sam-example"],
+  "technical": ["lee-example", "kim-example"],
+  "default": []
+}
+```
+
+The kinds are `technical`, `product`, `marketing`, `legal`, `security`,
+`privacy`, `operations`, and `default`.
+
+- **Who is asked:** each question becomes an issue assigned to the people listed
+  for its kind. If any of them, other than the person running the job, wrote its
+  ticket or is assigned to it, only they are asked. A kind with nobody listed
+  goes to `default`, and an empty `default` to the person running the job.
+  Changing the file doesn't move questions already asked.
+- **How they answer:** with an option's number or in their own words. Someone who
+  runs sdlc can also use `/sdlc:inbox`, if their own settings count the
+  repository as theirs (`owned`).
+- **Handing it on:** assign someone else to the issue. Anyone assigned can decide.
+- **When replies are read:** whenever the job plans work or stops, and on
+  `/sdlc:inbox` and `/sdlc:resume`. A stopped job doesn't watch for them.
+- **What is never posted:** approvals and scope changes, which stay with the
+  person running the job, in their own session (no comment approves anything);
+  unfixed vulnerabilities, legal exposure, and personal or customer data; and a
+  question that can't be answered from its text alone.
+
+Anyone who can see the repository can read the issues.
 
 ## The org
 
@@ -108,15 +143,16 @@ new session.
 
 - **Inbox:** questions wait in an inbox instead of interrupting you, one per
   job; `/sdlc:inbox` asks only the current session's questions, so two sessions
-  running side by side never mix them. A
+  running side by side never mix them
+  ([shared questions](#shared-questions) assigned to you are the exception). A
   conductor asks you directly only what to work on (when you give it no task)
   and fit checks (when you've picked the wrong entry point). Run
   `/sdlc:inbox` (or say "ask your questions now") to hear the decisions made on
   your behalf and answer what's waiting. Questions below your threshold
   (`/sdlc:inbox medium`, a "threshold: medium" in your request, or
   `inbox_threshold` in settings; default `high`) are decided by the conductor.
-  Critical questions, including every approval, always wait for you rather than
-  being decided. Work that depends on an answer waits;
+  Conductors never decide critical questions, including every approval. Work
+  that depends on an answer waits;
   everything else continues. When nothing else can proceed, the conductor stops
   and tells you how many questions are waiting. Each question leads with the
   decision and one recommendation, sets the simplest option (often "don't build
@@ -234,7 +270,7 @@ new session.
 
 | Path | Contents |
 |---|---|
-| `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, PR descriptions, screenshots, repo profile, legal, design, deciding, templates, and `harness.md`, which tells agents outside Claude Code what each Claude Code tool and setting means on their host) |
+| `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, PR descriptions, screenshots, repo profile, legal, design, deciding, shared inbox, templates, and `harness.md`, which tells agents outside Claude Code what each Claude Code tool and setting means on their host) |
 | `skills/<role>/` | Twenty role skills, plus `clean`, `inbox`, `resume`, `setup`, `stop`, `transfer`, `software-review`, `animation-review`, and `animation-pilot` |
 | `skills/animator/references/tools.md` | What an animated film needs (rendering, encoding, voice, effects, music, transcription, post-production), the tools recommended for each, and the fallback without one |
 | `skills/animator/references/illustrated.md` | The method for a film of painted pictures, voices, and sound: its stages and what closes each, the viewing before bulk painting, approvals tied to files, and the last check |
@@ -242,6 +278,7 @@ new session.
 | `skills/animation-review/references/swarm.md` | How a large crew checks and repairs a finished film, only when you ask for one |
 | `skills/setup/references/` | Setup's interview and defaults, its GitHub setup (settings, rulesets, the Project and its views, and the steps that need a browser), and the files it writes |
 | `agents/` | Worker definitions for every role except the CEO, plus the read-only `software-reviewer` and `animation-reviewer` |
+| `answerers.schema.json` | The format of a repository's `.github/sdlc-answerers.json`. The rules are in `skills/protocol/references/shared-inbox.md` |
 | `hooks/hooks.json` | One `SessionStart` hook for compactions. It prints a fixed reminder to reload `sdlc:protocol` and the role's skill, because a resumed session's first compaction can restore no skills. It runs in every session with the plugin, adding about 90 tokens per compaction, and runs nothing but `echo` |
 | `.antigravity-plugin/plugin.json` | The manifest Antigravity CLI reads, the same as `.claude-plugin/plugin.json`. Codex CLI and Copilot CLI read Claude Code's |
 | `rules/AGENTS.md` | The compaction reminder as an Antigravity always-on rule, since Antigravity has no hook that fires after a compaction. About 90 tokens each turn, on Antigravity only; it is text and runs nothing |

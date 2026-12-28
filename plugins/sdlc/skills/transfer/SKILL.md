@@ -33,7 +33,7 @@ Load `sdlc:protocol` with the Skill tool, then Read its `references/stopping.md`
    `/sdlc:resume <job-id>`. **Goal:** <one sentence>
 
    **Tasks:** <each: ticket, role, branch (pushed: yes | no), state, Resume from>
-   **Waiting on you:** <open inbox questions, verbatim, most blocking first>
+   **Waiting on you:** <open inbox questions, verbatim, most blocking first, each with its Issue line, if any>
    **Decided on your behalf:** <unannounced decisions and why>
    **Local state:** `~/.sdlc/<owner>/<repo>/jobs/<job-id>/` on <machine>. If it
    isn't on this machine, rebuild the job folder from this prompt and the pushed

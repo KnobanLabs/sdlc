@@ -154,6 +154,14 @@ the options in depth.
 3. **Plan:** the areas: `ci`, `config`, `documentation`, and `infra`, plus the
    project's own from the brief (such as `frontend`, `backend`, `mobile`, or
    `api`). The Project's name is the project's name.
+4. **Asked: "Will other people answer or follow this project's questions?"**
+   Recommend Yes for a company and No for an individual. **Yes** adds
+   `.github/sdlc-answerers.json` with every list empty (`scaffold.md`): questions
+   become issues, which anyone who can see the repository can read. Approvals
+   stay with whoever runs the job. The human adds people by editing the file;
+   never suggest or fill in names. It works only while the repository counts as
+   the human's (`approvals.md`, section 1). **No** adds nothing. Skip this for a
+   Project alone.
 
 ## Team
 
