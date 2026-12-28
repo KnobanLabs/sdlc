@@ -125,6 +125,7 @@ Status, and Announced.
 - **Priority:** low | medium | high | critical  **Raised by:** <role>  **Blocks:** <what waits>  **Depends on:** <Q<n> answered <answer> | none>
 - **Decide:** <the decision, one sentence>
 - **Recommended:** <one option>, because <one sentence>; if you agree, <what happens next>
+- **Second opinion:** <the option it picked, and why; any disagreement>
 - **If no answer:** <what stays blocked, and what waiting costs>
 - **Today:** <what exists, who needs the change and why, why now>
 - **Affects:** <who, as the product knows them, and how; changes to data, cost, or schedule>

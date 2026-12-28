@@ -226,13 +226,14 @@ RULES = [
     ("Questions: plain words, no review or process jargon", R + "deciding.md", r"No review or process jargon"),
     ("Questions: short, linking the full analysis", R + "deciding.md", r"Keep it short,\*\*.*link the full analysis"),
     ("Questions: lasting decisions spelled out", R + "deciding.md", r"Spell out lasting decisions:\*\*.*never only a document or ticket number"),
-    ("Cold read before a question waits for the human", R + "deciding.md", r"fresh general subagent only the entry's text, told to open nothing.*cold-read it again with a new agent\. After three rewrites, send it as it stands.*Record the outcome in the entry"),
+    ("Second opinion: an independent agent checks each recommendation against the sources, without being told it", R + "deciding.md", r"Second opinion:\*\* before an entry with a recommendation waits for the human.*the need, the options, and the sources, but not the recommendation, whose it is, or any draft or report that names it.*on evidence rather than taste.*give the human both picks and the reasons"),
+    ("Cold read before a question waits for the human", R + "deciding.md", r"fresh general subagent only the entry's text, told to open nothing and to read as someone who knows the product but not its code\..*list every term, outside an exact command, that person would have to guess.*cold-read it again with a new agent\. After three rewrites, send it as it stands.*Record both outcomes in the entry"),
     ("Conductors vet every question per deciding.md", R + "conducting.md", r"you also raise your own\. Vet each per `deciding\.md`"),
-    ("Inbox entries: decision first, then the fixed layout and the cold read", R + "templates.md", r"\*\*Decide:\*\*.*\*\*Recommended:\*\*.*\*\*If no answer:\*\*.*\*\*Today:\*\*.*\*\*Affects:\*\*.*\*\*Options:\*\* the simplest included.*\| Option \| What it does \| Cost and size \| What could go wrong \(how likely, how bad, how anyone would notice\) \| Undo \|.*\*\*Cold read:\*\*"),
+    ("Inbox entries: decision first, then the fixed layout and the cold read", R + "templates.md", r"\*\*Decide:\*\*.*\*\*Recommended:\*\*.*\*\*Second opinion:\*\*.*\*\*If no answer:\*\*.*\*\*Today:\*\*.*\*\*Affects:\*\*.*\*\*Options:\*\* the simplest included.*\| Option \| What it does \| Cost and size \| What could go wrong \(how likely, how bad, how anyone would notice\) \| Undo \|.*\*\*Cold read:\*\*"),
     ("Every question the human reads takes the inbox layout", R + "templates.md", r"Every question the human reads takes this layout, written per `deciding\.md`"),
     ("Reports' open questions use the inbox layout", R + "templates.md", r"## Open questions Each laid out as an inbox entry"),
     ("Direct questions keep their own form", R + "templates.md", r"except a direct question \(protocol section 5\)"),
-    ("Direct questions and creative directions keep their forms, without a cold read", R + "deciding.md", r"A direct question \(protocol section 5\) keeps its own form, and a creative direction goes to the human as `design\.md` says, with no cold read"),
+    ("Direct questions and creative directions keep their forms, without a second opinion or a cold read", R + "deciding.md", r"A direct question \(protocol section 5\) keeps its own form, and a creative direction goes to the human as `design\.md` says, with neither check in section 3"),
     ("Leaving a finding unfixed is a critical question", R + "deciding.md", r"Leaving a blocking finding unfixed because its case is unlikely is the human's call \(a critical question\)"),
     ("Dependent questions stay drafts until the question they depend on is answered", R + "deciding.md", r"Dependent questions wait\.\*\* A question that matters only for one answer to another open question stays a draft.*isn't cold-read, polished, or asked until that question is answered, and is dropped if the answer makes it moot\. Ask the question it depends on first"),
     ("Inbox entries record what they depend on, and drafts", R + "templates.md", r"\*\*Depends on:\*\*.*\*\*Status:\*\* draft \| dropped: <why> \| open"),
@@ -240,7 +241,7 @@ RULES = [
     ("The inbox check asks each draft an answer opens", R + "conducting.md", r"and each draft an answer opens, until all are\s+answered"),
     ("Workstream leads record dependent questions as drafts", R + "workstreams.md", r"records open \(a dependent one as a draft\) in the inbox"),
     ("Below-threshold decisions keep Announced", R + "templates.md", r"needs only Decide, Status, and Announced"),
-    ("Drafts skip the cold read", R + "deciding.md", r"A draft, or a question decided below the threshold, skips this"),
+    ("Drafts skip the second opinion and the cold read", R + "deciding.md", r"A draft, or a question decided below the threshold, skips both"),
     ("Completion is never judged from sub-issue or milestone progress", R + "github.md", r"sub-issue and milestone progress count issues closed as not planned as done\. Before reporting progress, check each one's `stateReason` \(`gh issue view <N> --json stateReason`\) and report `NOT_PLANNED` ones apart"),
     ("No conclusions before the staffed verifiers report, or label each claim", R + "conducting.md", r"Before roles you staffed to verify something report, give the human no conclusion on it; if you must, label each claim checked \(with evidence\) or assumed"),
     ("Nothing builds on a decision the human hasn't made", R + "deciding.md", r"Don't build on a pending decision\.\*\* Work, tickets, and ticket edits that depend on a decision the human hasn't made yet.*wait for it, as drafts at most"),
@@ -773,7 +774,7 @@ FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% hea
     R + "workspace.md": 1950,  # raised from 1780 for heavy-run locks, pushing after every commit, and deleting temp files by name
     R + "templates.md": 1550,  # raised from 1300 for the inbox entry's decision layout
     R + "conducting.md": 2400,  # raised from 2200 for the pointer to deciding.md and the roles a label or flag calls for
-    R + "deciding.md": 1490,  # read before any design, build, review, or question
+    R + "deciding.md": 1620,  # read before any design, build, review, or question; raised from 1490 for the second opinion on each recommendation
     R + "approvals.md": 1320,  # raised from 1250 for pull requests the merge queue removes
     R + "stopping.md": 500,  # raised from 400 for agents that die mid-task
     R + "harness.md": 1900,  # read by every agent outside Claude Code, and by none inside it

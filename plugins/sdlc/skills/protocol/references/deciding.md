@@ -76,15 +76,25 @@ else.
   accepted, never only a document or ticket number.
 
 A direct question (protocol section 5) keeps its own form, and a creative
-direction goes to the human as `design.md` says, with no cold read.
+direction goes to the human as `design.md` says, with neither check in section 3.
 
-## 3. Cold read
+## 3. Second opinion and cold read
 
-Before an entry waits for the human, its conductor gives a fresh general
-subagent only the entry's text, told to open nothing. It must choose an option
-and say why, list every term it had to guess, and say what it would need to
-open. If it can't decide from the text alone, guesses a term, or needs anything
-else, rewrite the entry and cold-read it again with a new agent. After three
-rewrites, send it as it stands, saying what the reader still couldn't settle.
-Record the outcome in the entry. A draft, or a question decided below the
-threshold, skips this.
+**Second opinion:** before an entry with a recommendation waits for the human,
+its conductor gives a fresh general subagent the need, the options, and the
+sources, but not the recommendation, whose it is, or any draft or report that
+names it. It checks the facts, looks for a better option, and picks the one that
+best meets the need, on evidence rather than taste. If it picks another, check
+why against the sources, then change the recommendation, or keep it and give the
+human both picks and the reasons. Where evidence can't settle it, say what the
+choice turns on.
+
+**Cold read:** then, for every entry, its conductor gives another fresh general
+subagent only the entry's text, told to open nothing and to read as someone who
+knows the product but not its code. It must choose an option and say why, list
+every term, outside an exact command, that person would have to guess, and say
+what it would need to open. If it can't decide from the text alone, lists a
+term, or needs anything else, rewrite the entry and cold-read it again with a
+new agent. After three rewrites, send it as it stands, saying what the reader
+still couldn't settle. Record both outcomes in the entry. A draft, or a question
+decided below the threshold, skips both.
