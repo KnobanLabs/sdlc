@@ -49,7 +49,8 @@ that can do the job. The plugin is tested and supported on **Claude Code** and
 
 ## Settings
 
-Every role reads `~/.sdlc/settings.json`. Start from `settings.example.json`;
+Conductors read `~/.sdlc/settings.json` and pass ownership and standing orders
+on in each worker's brief; the legal roles read `jurisdictions` there too. Start from `settings.example.json`;
 a key you leave out takes its default. Its `$schema` line points your editor at
 `settings.schema.json` as of that release, for completion, descriptions, and
 checks as you type; after updating the plugin, change its tag to the new
@@ -190,6 +191,11 @@ new session.
   effort for a role (which then covers everything that role starts) or a job.
   Speed can't be set per agent. Agent files use `model: inherit` and no
   `effort`.
+- **Prompt cache:** the CTO, CPO, Engineer, and QA agents often wait more than
+  five minutes for workers, tests, or CI, so they ask for a one-hour prompt
+  cache instead of rewriting their context after each wait. It needs Claude Code
+  2.1.248 or newer, and Claude Code ignores it while a subscription is using
+  usage credits. Your own `subagentPromptCacheTtl` setting overrides it.
 - **Heavy runs** (full test suites, browser tests, builds, renders) run at most
   two at once per machine, or the limit in the repo profile; the rest queue,
   and every required check still runs.
