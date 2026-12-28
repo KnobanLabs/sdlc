@@ -70,13 +70,14 @@ evidence) or assumed. Other roles conducting themselves do their own work.
 - **Claude Code limits:** at job start, compare the plan with
   `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` (default 3; the plan needs 2 for
   workers' own reviews, 3 with workstream leads) and
-  `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (default 20; the plan needs
+  `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (default 64; 32 with 4 GB of memory
+  or less; assume 20 before Claude Code 2.1.349; the plan needs
   agents × (1 + reviewers)). Read them with `printenv`; unset means the default.
   If either is too low for the plan, tell the human which to change and to
   what (`env` in `~/.claude/settings.json`, in a new session), then continue
   within the current limits. This is a notice, not a question.
 - **Running agents:** at most `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` ÷
-  (1 + reviewers per round), rounded down, across all layers (6 at the
+  (1 + reviewers per round), rounded down, across all layers (21 at the
   defaults), since Claude Code refuses spawns past its limit and nothing
   retries them. Queue the rest and dispatch each as a running agent returns.
   Below 1 (2 with workstream leads), the plan can't run: say so in the limits
@@ -117,7 +118,21 @@ evidence) or assumed. Other roles conducting themselves do their own work.
 ## Run
 
 - Track every task's lifecycle state in `job.md`, with the ID of the agent
-  doing it, so `/sdlc:stop` can reach it.
+  doing it, so `/sdlc:stop` can reach it. Rewrite its goal line whenever the
+  goal or phase changes, since it is read first after a compaction, and close an
+  inbox entry in the step that answers or replaces it.
+- **Pause, stop, or continue in plain words** is the human's command, for the
+  job or the task they name: mark it stopped in `job.md` and have its agents
+  follow `stopping.md`, or set the job back to `active` and resume each task from
+  its report.
+- **Before the human leaves work running alone,** put every approval it will
+  need in the inbox and say how many wait. Once approved, make the first real
+  call to each paid or outside service while they are there. Silence approves
+  nothing.
+- When the human names a number of agents, start that many, or say at once why
+  fewer.
+- What an agent opens goes to the model's provider. For material that must stay
+  on the machine, the brief says nobody opens it, and scripts check it.
 - Workers save their full report to `reports/` and return only the summary
   block (`templates.md`). Open a full report only when a decision needs it.
 - Relay questions verbatim when workers can't message each other.

@@ -30,9 +30,9 @@ loosely, and state your reading before starting:
 | Parameter | Meaning | Default |
 |---|---|---|
 | target | the video file, or a frames folder with its sound mix | the film you're working on |
-| stage | `animatic` (key poses held as stills) or `final` | final |
+| stage | `pictures` (one scene's stills, before they are timed), `animatic` (key poses held as stills), or `final` | final |
 | Y | maximum rounds | 3 |
-| brief | beats, rules, style, heard, and declined | resolved below |
+| brief | beats, rules, style, heard, timetable or census, and declined | resolved below |
 
 First confirm you can spawn subagents. If not, say so and offer a single inline
 review; never silently degrade the loop into one pass. Outside Claude Code, read
@@ -41,7 +41,7 @@ harness's spawn and message tools.
 
 Then confirm the film can be seen at all: a tool that extracts frames and
 measures sound (such as `ffmpeg`), and image reading. Without both, no lens can
-work: say so and stop.
+work: say so and stop. (`pictures` needs only image reading.)
 
 ## Brief
 
@@ -60,6 +60,11 @@ Collect once, and give each reviewer only the parts its lens names:
   can transcribe it. Taken from the sources, it is unproven: Lens C confirms
   there is sound at each time. No speaker names, stage directions, or file
   names.
+- **Timetable** (not at `pictures`): every shot with its start and end, and
+  every line and effect with its time.
+- **Census** (`pictures` only): for each shot, who and what must be in frame,
+  where, in which state, and in whose hand, and who speaks; true sizes; the plan
+  of the place; the approved design sheets.
 - **Declined:** every suggestion already declined, with its reason.
 
 **Authority:** the brief says what the film should be and is not under review.
@@ -85,6 +90,16 @@ fewer.
 At the `animatic` stage, spawn only the cold viewer and Lens C, and add to the
 common prompt: "This is an animatic: key poses held as stills at final timing.
 Judge what each pose shows, not the motion between poses."
+
+At the `pictures` stage, spawn Lens D and Lens E, neither knowing of the other:
+their findings overlap little. Their target is the scene's pictures in story
+order, each large enough to judge a hand. No cold viewer: a story is judged
+once it runs. Add to the common prompt: "These are one scene's stills in order,
+not yet timed. Open every one enlarged. What is said about sampling, motion,
+and sound doesn't apply, nor does the limit of 15 findings. Give shot and
+picture in the Time column." One round is enough when a short repair list
+follows: the stage is complete once you have checked each repair against its
+finding. Run another only where figures were painted anew.
 
 **The cold viewer is new every round.** Copy the target into its scratch
 folder under a neutral name (`film.mp4`) and give it only that copy and Heard:
@@ -182,7 +197,7 @@ Lens C, craft and sound:
 ````text
 Check the film against its intent:
 
-[Beats] [Style] [Heard]
+[Beats] [Style] [Heard] [Timetable]
 
 Camera: is each beat's action in the clear and large enough in frame; does any
 angle hide the action or sit oddly (behind a back, too high, too far); does
@@ -194,9 +209,48 @@ report how many frames each key pose holds, and flag one under about half a
 second. Design: palette, line, and shading consistent with the style across
 shots (sample the colors). Sound: overall loudness and true peak, against the
 targets if given; clipping; lines over lines, or drowned by effects; sound
-present at each time in Heard, and against its picture event, in frames; dead
+present at each time in Heard; each effect against the picture event that makes
+it, in frames; then the reverse: an action one would hear but doesn't, a sound
+nothing on screen makes, a picture already finished when its sound begins; dead
 silence. File: duration, frame count, rate, sound and picture the same length,
 first and last frame.
+
+Already declined; raise again only with a new argument:
+
+[Declined]
+````
+
+Lens D, bodies (`pictures` stage):
+
+````text
+Look only at people. For every figure: does each arm reach its own shoulder,
+with an elbow and a wrist; is the right hand on the right arm, with five
+fingers, and would its grip hold the thing; does the neck join head and chest in
+a turn a body can make; could this person reach that from there; what covers
+what, and is there an edge, a gap, or a shadow where a body meets furniture; at
+whom or what do the eyes look, and does anybody look into the camera; is it the
+person on the sheet; is the speaker's mouth open and every other shut; could a
+gesture be read as rude? Before you report, ask whether it could be meant.
+
+[Census] [Rules]
+
+Already declined; raise again only with a new argument:
+
+[Declined]
+````
+
+Lens E, places (`pictures` stage):
+
+````text
+Look only at the place and its things, picture by picture, then cut by cut.
+Against the census: who or what is missing, extra, elsewhere, of another size,
+or in another hand or state? What moved that nobody moved? Do views from other
+cameras, and from outside, agree with the plan? Does everything connect, rest
+on something, and stay inside what holds it; does the room show through a
+figure, or an old outline through the room; is anything from another time; does
+an effect show before its cause; does every walker have a free path?
+
+[Census] [Rules]
 
 Already declined; raise again only with a new argument:
 
@@ -218,6 +272,9 @@ Only after every reviewer has returned.
   finer motion. If wrong, change nothing and give the concrete reason. Every
   decline goes on Declined with its reason. Before reversing an earlier
   change, read why it was made: a finding may ask for what a past round fixed.
+- **At `pictures`,** check a continuity finding against the plan of the place, not
+  only the neighboring picture. A finding there on a body, a place, or a contact
+  that you would decline as taste goes to the owner with your reason.
 - **What only the owner can decide** (a changed or dropped beat, a relaxed
   rule, more speech than the brief allows) goes to the owner, not into the
   film.
@@ -252,11 +309,12 @@ Verdicts: Accepted, Declined, Partial.
 
 ### 4. Completion
 
-Complete when, in the round just finished, the cold viewer got every beat and
-no reviewer reported a Blocker or Major, apart from findings you declined. A
-fix counts only once a later round no longer reports its finding. Minor and
-Polish findings never start a round. When all that remains waits on the owner,
-stop and report the film as waiting on those decisions, not as complete.
+The `pictures` stage completes as step 1 says. The others complete when, in the
+round just finished, the cold viewer got every beat and no reviewer reported a
+Blocker or Major, apart from findings you declined; there a fix counts only once
+a later round no longer reports its finding. Minor and Polish findings never
+start a round. When all that remains waits on the owner, stop and report the
+film as waiting on those decisions, not as complete.
 
 When you stop, tell the user the rounds run, what changed, what was declined
 and why, which beats the cold viewer only guessed, what is open, the "Needs
@@ -264,10 +322,10 @@ human eyes" list, and that no one has watched or heard the film.
 
 ### 5. Re-review
 
-If incomplete and fewer than Y rounds have run, run another. The cold viewer is
-a fresh agent in a new scratch folder, with the same prompt and the current
-Heard. Lenses B and C go to **the same reviewers**, each sent its own
-follow-up:
+If incomplete and fewer than Y rounds have run, run another, with the lenses of
+its stage. The cold viewer is a fresh agent in a new scratch folder, with the
+same prompt and the current Heard. Every other lens goes to **the same
+reviewer**, sent its own follow-up:
 
 ```
 ## Round N resolution
@@ -289,6 +347,9 @@ with your RECOMMENDATION line.
 **Fallback:** if you can't message an existing reviewer, or one errored or ran
 out of context, spawn a fresh `sdlc:animation-reviewer` with its prompt plus
 its resolution message, and tell the user which reviewers were replaced.
+
+**A large crew:** when the human asks for many reviewers on a finished film,
+follow `references/swarm.md`, in this skill's folder, instead of these rounds.
 
 ### 6. Give up honestly
 

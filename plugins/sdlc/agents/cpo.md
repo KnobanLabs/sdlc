@@ -2,6 +2,8 @@
 name: cpo
 description: SDLC Chief Product Officer (CPO) worker. Produces a product plan with staffing, a roadmap proposal, a requirements review, or leads a product workstream.
 model: inherit
+experimental:
+  cacheTtl: 1h
 skills:
   - sdlc:protocol
   - sdlc:cpo

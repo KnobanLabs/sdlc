@@ -63,8 +63,9 @@ the approvals, or cancel. The human answers Ask items, or edits the plan, in the
 same reply; run the plan as answered.
 
 - **Remove:** per category, each item with its job, plus the space freed.
-- **Needs approval:** local branches `git branch -d` refuses (with their PR and
-  whether it merged), and remote branches whose PR merged or closed.
+- **Needs approval:** local branches that need a `-D` which `workspace.md`
+  (section 6) doesn't allow, with their PR and its state, and remote branches
+  whose PR merged or closed.
 - **Ask:** each unclear job, with its status, what is still open, and what it
   holds; and the worktrees no job names. They stay unless the human says
   otherwise.
@@ -81,8 +82,8 @@ port, if any), and no live or unclear job now holding the slot a database or
 port is named for. Remove in this order: processes; containers, compose
 projects, volumes, and databases; temp directories and browser profiles;
 worktrees (`git worktree remove` without `--force`, then `git worktree prune`);
-branches (`-d`, and `-D` or remote only as approved); leases; claims; slots.
-Leave anything that fails or has changed, and report it.
+branches (`-D` as `workspace.md`, section 6, allows; any other, or a remote one,
+only as approved); leases; claims; slots. Leave anything that fails or has changed, and report it.
 
 Claude Code locks an agent's worktree, naming its own process
 (`claude agent agent-<id> (pid <N> …)`), and a session that crashed leaves the

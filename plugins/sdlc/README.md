@@ -28,7 +28,8 @@ that can do the job. The plugin is tested and supported on **Claude Code** and
 4. Have `gh` 2.99+ authenticated, with the `project` scope if you use GitHub
    Projects (`gh auth refresh -s project`), and (for UI work) a browser MCP such
    as Chrome DevTools configured. For animated films, have a tool that renders
-   frames and a video encoder (such as Blender and `ffmpeg`), and sources for
+   frames (such as Blender), or an image model for a painted film; a video
+   encoder (such as `ffmpeg`); and sources for
    voice, effects, and music if the film has sound. The Animator checks what
    you have before it starts, and tells you what is missing and what it will
    do without it; `skills/animator/references/tools.md` lists what it
@@ -49,7 +50,8 @@ that can do the job. The plugin is tested and supported on **Claude Code** and
 
 ## Settings
 
-Every role reads `~/.sdlc/settings.json`. Start from `settings.example.json`;
+Conductors read `~/.sdlc/settings.json` and pass ownership and standing orders
+on in each worker's brief; the legal roles read `jurisdictions` there too. Start from `settings.example.json`;
 a key you leave out takes its default. Its `$schema` line points your editor at
 `settings.schema.json` as of that release, for completion, descriptions, and
 checks as you type; after updating the plugin, change its tag to the new
@@ -179,9 +181,14 @@ new session.
   exposure in any repo, is left out and taken to you instead.
   A repo's own PR template or skill sets the sections; the rule still governs
   how they're written.
-- **Animated films** are built in code by the Animator and pass
-  `sdlc:animation-review`: a cold viewer who isn't told the story, a
-  frame-by-frame continuity check, and a craft and sound check. No agent can
+- **Animated films** are built in code by the Animator, or painted by an image
+  model and cut to voices and sound, and pass `sdlc:animation-review`: a cold
+  viewer who isn't told the story, a frame-by-frame continuity check, and a
+  craft and sound check. A painted film's scenes first pass its `pictures`
+  stage: one reviewer for bodies, one for places. Before pictures are painted
+  in bulk, the Animator asks you to show a rough version to people who don't
+  know the story, and you approve pictures and sounds on a local page. A large
+  crew of reviewers and makers runs only when you ask for one. No agent can
   watch motion or hear sound; they work from frames, measurements, and the
   spoken lines, and say so. Watch a film yourself before you publish it. A
   long film is set up by one Animator, made in sequences by several at once,
@@ -191,13 +198,20 @@ new session.
   the next film.
 - **Animation pilots** use `/sdlc:animation-pilot` to plan a short sequence
   before committing to a production method. Check camera coverage, dialogue
-  timing and prop continuity across cuts. The Animator still owns production
-  and both animation reviews.
+  timing and prop continuity across cuts, and put the hardest thing the film
+  needs, usually a speaking face, in the first trial. The Animator still owns
+  production and its reviews. The pilot's guides also serve the stages of an
+  illustrated film.
 - **Model, effort, and speed** (normal or fast mode) follow your session for
   the whole tree, reviewers included, unless you ask for a different model or
   effort for a role (which then covers everything that role starts) or a job.
   Speed can't be set per agent. Agent files use `model: inherit` and no
   `effort`.
+- **Prompt cache:** the CTO, CPO, Engineer, and QA agents often wait more than
+  five minutes for workers, tests, or CI, so they ask for a one-hour prompt
+  cache instead of rewriting their context after each wait. It needs Claude Code
+  2.1.248 or newer, and Claude Code ignores it while a subscription is using
+  usage credits. Your own `subagentPromptCacheTtl` setting overrides it.
 - **Heavy runs** (full test suites, browser tests, builds, renders) run at most
   two at once per machine, or the limit in the repo profile; the rest queue,
   and every required check still runs.
@@ -221,6 +235,9 @@ new session.
 | `skills/protocol/` | The shared protocol every role loads, plus references (conducting, workstreams, stopping, approvals, workspace, GitHub, PR descriptions, screenshots, repo profile, legal, design, deciding, templates, and `harness.md`, which tells agents outside Claude Code what each Claude Code tool and setting means on their host) |
 | `skills/<role>/` | Twenty role skills, plus `clean`, `inbox`, `resume`, `setup`, `stop`, `transfer`, `software-review`, `animation-review`, and `animation-pilot` |
 | `skills/animator/references/tools.md` | What an animated film needs (rendering, encoding, voice, effects, music, transcription, post-production), the tools recommended for each, and the fallback without one |
+| `skills/animator/references/illustrated.md` | The method for a film of painted pictures, voices, and sound: its stages and what closes each, the viewing before bulk painting, approvals tied to files, and the last check |
+| `skills/animation-pilot/references/` | Guides for each stage: story, visuals, continuity, voice, motion, finishing, review pages, Blender, and a trial sheet |
+| `skills/animation-review/references/swarm.md` | How a large crew checks and repairs a finished film, only when you ask for one |
 | `skills/setup/references/` | Setup's interview and defaults, its GitHub setup (settings, rulesets, the Project and its views, and the steps that need a browser), and the files it writes |
 | `agents/` | Worker definitions for every role except the CEO, plus the read-only `software-reviewer` and `animation-reviewer` |
 | `hooks/hooks.json` | One `SessionStart` hook for compactions. It prints a fixed reminder to reload `sdlc:protocol` and the role's skill, because a resumed session's first compaction can restore no skills. It runs in every session with the plugin, adding about 90 tokens per compaction, and runs nothing but `echo` |
