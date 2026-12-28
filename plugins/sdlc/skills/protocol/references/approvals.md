@@ -2,7 +2,8 @@
 
 ## 1. Ownership
 
-A repository is the human's own if it matches any entry, on the same host
+A worker's brief settles this for the repository it names. Otherwise, a
+repository is the human's own if it matches any entry, on the same host
 (`github.com` entries never match an Enterprise Server host, or the reverse):
 
 - its current owner is the human's login (`gh api user -q .login`)
@@ -31,7 +32,8 @@ needs approval, in every repo, except sections 3 and 4. Examples:
 
 - **git:** `push --force`/`--force-with-lease`, `push --delete`, rewriting pushed
   history (rebase, amend, `filter-repo`), `reset --hard`, `clean -fd`,
-  `checkout -- .`, `restore`, `stash drop`/`clear`, `branch -D`,
+  `checkout -- .`, `restore`, `stash drop`/`clear`, `branch -D`
+  (except a merged PR's branch: `workspace.md`, section 6),
   `gc --prune=now`, `reflog expire`, editing git config or hooks
 - **gh:** deleting or archiving anything (including `gh api -X DELETE`),
   visibility changes, transfers, `--admin` merges, disabling workflows

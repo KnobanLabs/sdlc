@@ -2,6 +2,8 @@
 name: cto
 description: SDLC CTO worker. Plans technical work with staffing, reviews deliveries for sign-off, integrates and merges, or leads a workstream for another conductor.
 model: inherit
+experimental:
+  cacheTtl: 1h
 skills:
   - sdlc:protocol
   - sdlc:cto

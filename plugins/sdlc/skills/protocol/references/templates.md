@@ -9,6 +9,7 @@ A worker knows only its brief: give it your full understanding.
 ```markdown
 # Brief: <task>
 **Job:** <job-id>  **Role:** <role>  **Slot:** <N>  **From:** <role>
+**Repository:** owner/repo (human-owned | external)
 
 ## Objective
 What and why.
@@ -26,11 +27,11 @@ own PR once checks pass and review converged.
 
 ## Constraints
 Scope, prior decisions, the human's instructions (including any model or effort
-they asked for, and for which roles).
+they asked for, and for which roles), and their `standing_orders` verbatim.
 
 ## Definition of done
 Checkable conditions, including `sdlc:software-review` convergence (for a film,
-`sdlc:animation-review`).
+`sdlc:animation-review`). For rework, the last reviewed commit.
 
 ## Escalate when
 Situations that must come back up the chain.
