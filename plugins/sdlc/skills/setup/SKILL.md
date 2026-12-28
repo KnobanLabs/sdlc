@@ -105,7 +105,8 @@ repository or Project already does is a choice made, so recommend keeping it
 unless it stops SDLC tickets from working, and say what each change gives.
 Never recommend removing or renaming the human's labels, fields, options,
 views, files, settings, rules, or workflows; at most offer to, as separate
-choices.
+choices. The one exception is an `always` bypass on a ruleset that covers the
+human's login (`references/github-setup.md`, section 6): recommend replacing it.
 
 Then work through `references/interview.md` in its order. Skip a question that
 the brief, the account, the audit, or an earlier answer already settles, and

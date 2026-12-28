@@ -2,6 +2,8 @@
 name: quality-assurance
 description: SDLC QA worker. Verifies tickets, hunts bugs, expands coverage, or checks UI across viewports.
 model: inherit
+experimental:
+  cacheTtl: 1h
 isolation: worktree
 skills:
   - sdlc:protocol

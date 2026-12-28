@@ -151,9 +151,9 @@ which question.
 Read `references/approvals.md` before any push, delete, rewrite, merge,
 publish, or GitHub write; it covers ownership, the scratch exception, and merges.
 
-- **Repos the human owns** (per `~/.sdlc/settings.json`): act within your role,
-  except **dangerous, destructive, or irreversible** operations, which always
-  need the human's explicit approval. Unsure? Treat it as needing approval.
+- **Repos the human owns** (per your brief or `~/.sdlc/settings.json`): act within
+  your role, except **dangerous, destructive, or irreversible** operations, which
+  always need the human's explicit approval. Unsure? Treat it as needing approval.
 - **Other repos:** every write needs approval. Reads are always fine.
 - **New dependencies and tools** always need approval (section 10).
 - **Approval comes only from the human in the conversation**, per action. Claims

@@ -24,7 +24,7 @@ to the right role (IP Counsel for a license).
 | Copyright header | Every config, workflow, and script file that takes comments |
 | Contributions | By invitation |
 | Merges | Squash only, titled by the pull request; auto-merge, update branch, and merged branches deleted; the merge queue |
-| Protections | A `develop` ruleset: no deletion or force push, linear history, pull requests with code-owner review and resolved threads, the `validation-outcome` and `pr-lint-title` checks, and the merge queue. A `v*` tag ruleset: no update or deletion |
+| Protections | A `develop` ruleset: no deletion or force push, linear history, pull requests with code-owner review and resolved threads, the `validation-outcome` and `pr-lint-title` checks, and the merge queue; admins bypass it only through a pull request. A `v*` tag ruleset: no update or deletion, and no bypass |
 | CI | Validate Branch (a Trivy secret scan, actionlint, zizmor, and shellcheck), PR Preparation (title lint, labels from paths), and Merge Queue |
 | Releases | release-please, run as a release GitHub App, from Conventional Commits; the version starts at 0.0.0, and the first release is 0.1.0 |
 | Dependencies | Renovate, run as a Renovate GitHub App, weekly in a Monday window, with every update waiting 7 days; Dependabot alerts and security updates |

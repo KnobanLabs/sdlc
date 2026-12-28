@@ -58,7 +58,7 @@ RULES = [
     ("Span of control: 8 tasks per conductor per run", R + "conducting.md", r"at most \*\*8\*\* tasks per run directly\s+\(`span` in `~/\.sdlc/settings\.json`\)"),
     ("Span counts tasks over the run, not concurrency", R + "conducting.md", r"counting every task you brief over the\s+run"),
     ("Alert the human when spawn depth is too low", R + "conducting.md", r"CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` \(default 3; the plan needs 2.*3 with workstream leads\)"),
-    ("Alert the human when concurrent subagents are too low", R + "conducting.md", r"CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` \(default 20; the plan needs"),
+    ("Alert the human when concurrent subagents are too low", R + "conducting.md", r"CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` \(default \d+;[^)]*the plan needs"),
     ("Limit alerts are notices, then continue within limits", R + "conducting.md", r"tell the\s+human which to change and to what.*continue within the current limits.*a notice, not\s+a question"),
     ("Running agents: concurrent limit ÷ (1 + reviewers), rounded down", R + "conducting.md", r"at most `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` ÷\s+\(1 \+ reviewers per round\), rounded down"),
     ("Queue agents past the running limit", R + "conducting.md", r"Queue the rest and dispatch each as a running agent returns"),
@@ -162,6 +162,8 @@ RULES = [
     ("Job folders hold creative options in design/", P, r"`evidence/`, `design/`"),
     ("Designers: picked option moves to its durable home", R + "design.md", r"picked option moves to its durable home"),
     ("Conductor reconciles statuses at close", R + "conducting.md", r"Reconcile every run ticket"),
+    ("Briefs say whether the human owns the repository", R + "templates.md", r"\*\*Repository:\*\* owner/repo \(human-owned \| external\) ## Objective"),
+    ("Briefs carry the human's standing orders", R + "templates.md", r"and their `standing_orders` verbatim"),
     ("Briefs carry the ticket's Project and status", R + "templates.md", r"Project \(owner, number\) and current status"),
     ("Conductors send multi-role tickets to the PM to split", R + "conducting.md", r"split into sub-issues"),
     ("Approvals summary covers new dependencies and tools", P, r"New dependencies and tools\*\* always need approval"),
@@ -450,7 +452,9 @@ RULES = [
     ("clean: changes nothing until the human confirms the plan", "skills/clean/SKILL.md", r"change nothing until the human confirms\s+the plan"),
     ("clean: keeps what it can't tie to a stale job or doesn't recognize", "skills/clean/SKILL.md", r"Keep what you can't tie to a stale job or don't recognize"),
     ("clean: never deletes job folders or durable state", "skills/clean/SKILL.md", r"Never delete or move\s+job folders, the durable folders"),
-    ("clean: -D and remote branches need approval", "skills/clean/SKILL.md", r"\*\*Needs approval:\*\* local branches `git branch -d` refuses.*remote branches"),
+    ("clean: remote branches, and any -D the workspace rules don't allow, need approval", "skills/clean/SKILL.md", r"\*\*Needs approval:\*\* local branches that need a `-D` which `workspace\.md` \(section 6\) doesn't allow.*remote branches"),
+    ("-D without approval only for a branch whose PR merged at its exact tip", R + "workspace.md", r"then use `-D`, if `gh pr view <N> --json state,headRefOid` shows `MERGED` and the branch's exact tip\. Any other `-D`, or any remote branch, is an approval request"),
+    ("Approvals: branch -D is destructive except for a merged PR's branch", R + "approvals.md", r"`branch -D` \(except a merged PR's branch: `workspace\.md`, section 6\)"),
     ("clean: re-checks each item before removing it", "skills/clean/SKILL.md", r"Re-check each item just before removing it"),
     ("clean: an agent-<id> worktree belongs to the job naming that agent", "skills/clean/SKILL.md", r"`agent-<id>` is a job's when its `job\.md` or ledger names that agent ID"),
     ("clean: worktrees no job names go under Ask, never Remove", "skills/clean/SKILL.md", r"that no job names.*go\s+under Ask, never Remove"),
@@ -482,6 +486,9 @@ RULES = [
     ("CEO recommends setup for a project with none, except in setup's own job", "skills/ceo/SKILL.md", r"recommend\s+`/sdlc:setup`, which they run themselves\. A job `/sdlc:setup` started has had\s+its fit check"),
     ("setup resumes an unfinished setup, and pending steps alone", "skills/setup/SKILL.md", r"look for an unfinished setup.*resumes by applying those alone.*`done` only when no step is\s+`pending`"),
     ("setup may write a project's files itself", P, r"apart from the human-run `/sdlc:setup` writing\s+a project's setup files"),
+    ("setup: admins bypass the branch ruleset only through a pull request", "skills/setup/references/github-setup.md", r'"bypass_mode": "pull_request" \}\], "conditions": \{ "ref_name": \{ "include": \["refs/heads/<branch>"\]'),
+    ("setup: nobody bypasses the tag ruleset", "skills/setup/references/github-setup.md", r'"bypass_actors": \[\], "conditions": \{ "ref_name": \{ "include": \["refs/tags/v\*"\]'),
+    ("setup: adopting replaces an always bypass that covers the human's login", "skills/setup/SKILL.md", r"The one exception is an `always` bypass on a ruleset that covers the human's login.*recommend replacing it"),
     ("setup lists an organization only when the human administers it", "skills/setup/SKILL.md", r"Recommend adding the\s+organization \(`owned\.organizations`\)\s+only when the human administers it"),
     ("setup scans what git holds before pushing, and new history before its first commit", "skills/setup/references/github-setup.md", r"\*\*The scan\*\* checks exactly what git holds, never the working folder.*\*\*before the first\s+commit\*\*"),
     ("setup checks admin:org for organization types and fields", "skills/setup/SKILL.md", r"`admin:org`\s+for an organization whose issue types or fields setup may create"),
@@ -524,8 +531,13 @@ RULES = [
     ("SR reviewers never edit", SR, r"Do not edit any code"),
     ("SR at most 15 findings", SR, r"at most 15 findings"),
     ("SR redundant comments are Low", SR, r"stale or redundant\s+comment"),
-    ("SR completion: >75% approve, no High or Critical", SR, r"more than 75%"),
-    ("SR same reviewers across rounds", SR, r"\*\*the same\s+reviewers\*\*"),
+    ("SR completion: >75% approve on their latest review, no High or Critical", SR, r"counting each reviewer's latest review, more than 75% recommend Approve and none reported a High or Critical"),
+    ("SR a complete review stops, and only a later behavior change goes back, to one reviewer", SR, r"a complete review never starts another round\.\*\*.*If behavior or a recorded decision changes afterwards.*send that change alone to one reviewer"),
+    ("Briefs for rework name the last reviewed commit", R + "templates.md", r"For rework, the last reviewed commit\."),
+    ("SR Lows applied can't change behavior", SR, r"\*\*Low:\*\* apply only ones that can't change behavior"),
+    ("SR later rounds: the same reviewers, only those still objecting", SR, r"\*\*the same\s+reviewers\*\*, but only those whose latest review didn't recommend Approve or reported a finding above Low"),
+    ("SR reviewers diff against the base branch, never the branch's own upstream", SR, r"Never use the branch's own upstream.*`git diff <base>\.\.\.HEAD`"),
+    ("SR an empty diff is never approved", SR, r"still nothing to review, say so and recommend Comment, never Approve"),
     ("SR gives up honestly after Y rounds", SR, r"did not converge"),
     ("SR reviewers report needless complexity, never what the ticket or a rule requires", SR, r"Report needless complexity in how the diff meets its need, never in what the ticket asks.*Name the simpler design that meets the same need in full\..*Never report what an acceptance criterion or a security, privacy, accessibility, or testing rule requires"),
     ("SR stops a review spiral", SR, r"Stop a spiral:\*\* when fixes add more rules than they settle, or three rounds haven't settled it.*Simplify what you own and keep reviewing \(Y still applies\); for a design you don't own, stop as in step 7"),
@@ -580,6 +592,7 @@ FORBIDDEN = [
     ("Markdown config replaced by settings.json", "**/*", r"config\.md|config\.example|`- (span|jurisdictions|inbox_threshold):`"),
     ("Outdated no-nesting claim removed", "**/*", r"Execution is flat|plain subagent cannot spawn|Plain subagents can't"),
     ("Acceptance command removed; cleanup is automatic", "**/*", r"sdlc:accept|skills/accept|Only the human accepts|until (the human )?accept|awaiting your acceptance|Cleanup report"),
+    ("Rulesets admins can always bypass removed", "**/*", r'"bypass_mode": "always"'),
     ("Designing for foreseeable needs replaced by the stated need", "**/*", r"foreseeable needs"),
 ]
 
@@ -618,6 +631,10 @@ ROOT_ENTRIES = {".antigravity-plugin", ".claude-plugin", "LICENSE", "README.md",
 NAME_CAP, DESCRIPTION_CAP = 64, 1024
 # Read-only agents the two review skills spawn: no role skill, no org table row.
 REVIEWERS = {"software-reviewer", "animation-reviewer"}
+# Agents that often wait more than five minutes, for workers, tests, or CI. Each
+# such wait outlives the default cache and rewrites the whole context, so these
+# keep it for an hour. That costs more for agents that rarely wait.
+LONG_CACHE = {"cto", "cpo", "engineer", "quality-assurance"}
 SKILL_SHELL = re.compile(r"(?:^|\s)!`|^\s*```!", re.M)
 
 
@@ -738,6 +755,8 @@ def structural():
                 problems.append(f"{path}: reviewer needs WebFetch and WebSearch to verify against sources")
         if fm.get("model") != "inherit" or "effort" in fm:
             problems.append(f"{path}: must use model: inherit and omit effort")
+        if fm.get("experimental") != ({"cacheTtl": "1h"} if name in LONG_CACHE else None):
+            problems.append(f"{path}: only {sorted(LONG_CACHE)} set experimental, to cacheTtl: 1h")
         for s in fm.get("skills", []):
             if s.split(":")[-1] not in skills:
                 problems.append(f"{path}: loads missing skill {s}")

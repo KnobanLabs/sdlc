@@ -70,13 +70,14 @@ evidence) or assumed. Other roles conducting themselves do their own work.
 - **Claude Code limits:** at job start, compare the plan with
   `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` (default 3; the plan needs 2 for
   workers' own reviews, 3 with workstream leads) and
-  `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (default 20; the plan needs
+  `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (default 64; 32 with 4 GB of memory
+  or less; assume 20 before Claude Code 2.1.349; the plan needs
   agents × (1 + reviewers)). Read them with `printenv`; unset means the default.
   If either is too low for the plan, tell the human which to change and to
   what (`env` in `~/.claude/settings.json`, in a new session), then continue
   within the current limits. This is a notice, not a question.
 - **Running agents:** at most `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` ÷
-  (1 + reviewers per round), rounded down, across all layers (6 at the
+  (1 + reviewers per round), rounded down, across all layers (21 at the
   defaults), since Claude Code refuses spawns past its limit and nothing
   retries them. Queue the rest and dispatch each as a running agent returns.
   Below 1 (2 with workstream leads), the plan can't run: say so in the limits

@@ -2,6 +2,8 @@
 name: engineer
 description: SDLC Software Engineer worker. Implements a ticket, fix, or refactor, verified and reviewed.
 model: inherit
+experimental:
+  cacheTtl: 1h
 isolation: worktree
 skills:
   - sdlc:protocol

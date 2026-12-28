@@ -194,14 +194,20 @@ back every existing rule, parameter, and bypass actor, and add only the
 missing rules. Where a parameter differs, keep the existing value unless the
 plan changes it. `integration_id` 15368 is GitHub Actions, which reports both
 checks. Actor 5 is
-the repository's admin role, so the human can still act in an emergency.
+the repository's admin role. Agents use the human's login, so its bypass is for
+pull requests only: `always` would let them push straight to `<branch>`. In an
+emergency the human can still merge a pull request past a rule. GitHub has no
+such mode for tags, so nobody bypasses the tag ruleset; the human edits it if a
+tag must move. **Adopting,** an `always` bypass that covers the human's
+login, through this role or `OrganizationAdmin`, is **different**, not in line:
+recommend replacing it with these.
 
 ```json
 {
   "name": "<branch> branch",
   "target": "branch",
   "enforcement": "active",
-  "bypass_actors": [{ "actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always" }],
+  "bypass_actors": [{ "actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "pull_request" }],
   "conditions": { "ref_name": { "include": ["refs/heads/<branch>"], "exclude": [] } },
   "rules": [
     { "type": "deletion" },
@@ -251,7 +257,7 @@ the repository's admin role, so the human can still act in an emergency.
   "name": "versioning tag",
   "target": "tag",
   "enforcement": "active",
-  "bypass_actors": [{ "actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always" }],
+  "bypass_actors": [],
   "conditions": { "ref_name": { "include": ["refs/tags/v*"], "exclude": [] } },
   "rules": [{ "type": "update" }, { "type": "deletion" }, { "type": "non_fast_forward" }]
 }
@@ -455,6 +461,7 @@ Read, change nothing, and record each item as in line, missing, or different:
 - **Protections:** `gh api "repos/$repo/rulesets"` (with each ruleset's
   details), and classic branch protection
   (`gh api "repos/$repo/branches/<default>/protection"`; a 404 means none).
+  Check each `bypass_actors`: section 6 says which are **different**.
 - **Files:** each file in `scaffold.md` and `workflows.md`, by path and by
   purpose. A repository with its own CI, a `dependabot.yml`, or another
   release tool has made a choice. Its checks keep their names, and the

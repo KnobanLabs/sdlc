@@ -115,9 +115,11 @@ marking each removed.
   claimed it frees it (`~/.sdlc/slots/<N>/`) once none of its tasks will. A
   stopped or blocked worker keeps everything but what an install or build
   recreates (dependencies, build output, caches), which it deletes.
-- **When the task is done,** the conductor deletes its local branch only with
-  `git branch -d` (anything needing `-D`, or any remote branch, is an approval
-  request) and releases its ticket claim (`~/.sdlc/<owner>/<repo>/claims/<N>/`).
+- **When the task is done,** the conductor releases its ticket claim
+  (`~/.sdlc/<owner>/<repo>/claims/<N>/`) and deletes its local branch with
+  `git branch -d`. That refuses after a squash merge: then use `-D`, if
+  `gh pr view <N> --json state,headRefOid` shows `MERGED` and the branch's exact
+  tip. Any other `-D`, or any remote branch, is an approval request.
 
 Free a slot only after checking its `owner.md` names this job, and release a
 claim only after checking it names the task's job and task. Leave resources shared with tasks still in flight, GitHub artifacts,

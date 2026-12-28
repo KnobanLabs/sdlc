@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "sdlc settings",
-  "description": "Settings every sdlc role reads from ~/.sdlc/settings.json. A key left out takes its default.",
+  "description": "Settings for the sdlc roles, read from ~/.sdlc/settings.json. A key left out takes its default.",
   "type": "object",
   "additionalProperties": false,
   "properties": {

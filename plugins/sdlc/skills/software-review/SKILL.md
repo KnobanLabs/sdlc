@@ -68,7 +68,12 @@ Spawn X reviewers with the `sdlc:software-reviewer` agent,
 which runs on the model and effort it inherits with no edit or spawn tools (if that
 agent isn't available, use general subagents). Override the model or effort only
 when the human asked for one. Give each the prompt
-below verbatim with the ticket section filled in (or removed if no ticket).
+below verbatim, with the ticket section filled in (or removed if no ticket) and
+`<base>` replaced by the branch this merges into, as its remote ref
+(`origin/main`), or its local name without a remote. Never use the branch's own
+upstream: once the branch is pushed, that diff is empty. For work committed on
+the default branch itself, use the commit before the work. If reviewers find
+nothing to review, fix `<base>`; don't run another round.
 Reviewers stay independent of each other. Keep each reviewer's ID for later
 rounds. You need every result before adjudicating, so never finish your own turn
 while reviewers are still running.
@@ -77,9 +82,9 @@ while reviewers are still running.
 
 ````text
 You are reviewing a pull request for real bugs. Get the diff with
-`git diff @{upstream}...HEAD` (or `git diff main...HEAD` / `git diff HEAD~1`
-without an upstream); if there are uncommitted changes or the range is empty, add
-`git diff HEAD`. If a PR, branch, or path was given, review that instead.
+`git diff <base>...HEAD`; if there are uncommitted changes or the range is empty,
+add `git diff HEAD`. If a PR, branch, or path was given, review that instead. If
+there is still nothing to review, say so and recommend Comment, never Approve.
 
 Read every hunk, open surrounding code as needed (Read, Grep, git
 log/blame/show), and hunt for correctness issues: wrong or inverted conditions,
@@ -181,8 +186,8 @@ issue, noting the agreement as evidence.
 - **Diff doesn't match the ticket:** if you'd decline it, put it to the user
   instead (the ticket may be stale, or scope changed unwritten).
 - **Ticket asked for the wrong thing:** decline in one line, change nothing.
-- **Low:** apply trivially safe ones within lines the diff already changed; give
-  anything that churns or ripples beyond the diff to the user as a
+- **Low:** apply only ones that can't change behavior, within lines the diff
+  already changed; give anything else to the user as a
   take-it-or-leave-it list. A Low never triggers a round, blocks completion, or
   turns an approval into a block.
 
@@ -207,15 +212,21 @@ blocking issues are visible at a glance.
 
 ### 5. Completion
 
-Complete when, for the round just finished, more than 75% of reviewers returned
-Approve and no reviewer reported a High or Critical finding. (With X = 2, both
+Complete when, counting each reviewer's latest review, more than 75% recommend
+Approve and none reported a High or Critical finding. (With X = 2, both
 must approve.) Findings you declined because they argued with the ticket don't
 count against this, whatever their severity; list them in the report. Low
 findings are outside this check; count each reviewer's actual recommendation.
 
 When complete, tell the user the rounds run, what was fixed, what was declined and
 why, whether the change satisfies the ticket (naming open criteria), and the
-optional polish still on the table. Stop.
+optional polish still on the table.
+
+**Then stop: a complete review never starts another round.** Lows applied now
+need the checks rerun, not a reviewer. If behavior or a recorded decision changes
+afterwards (a CI fix, a conflict, new scope), send that change alone to one
+reviewer, with the last reviewed commit as `<base>`, and settle its findings with
+that reviewer. The same goes for rework whose brief names a last reviewed commit.
 
 ### 6. Re-review
 
@@ -225,7 +236,9 @@ the need. Simplify what you own and keep reviewing (Y still applies); for a
 design you don't own, stop as in step 7 and put the choice to the user.
 
 If incomplete and fewer than Y rounds have run, run another round with **the same
-reviewers**, sending each its own follow-up:
+reviewers**, but only those whose latest review didn't recommend Approve or
+reported a finding above Low. Run one that approved again only if the fixes
+replaced the design it approved. Send each its own follow-up:
 
 ```
 ## Round N resolution
