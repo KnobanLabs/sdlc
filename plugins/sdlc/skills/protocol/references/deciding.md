@@ -59,9 +59,9 @@ else.
   answered alone ("yes to 1 and 3, no to 2").
 - **Dependent questions wait.** A question that matters only for one answer to
   another open question stays a draft, its **Depends on** naming that question
-  and the answer it matters for: it isn't cold-read, polished, or asked until
-  that question is answered, and is dropped if the answer makes it moot. Ask the
-  question it depends on first.
+  and the answer it matters for: it isn't checked (section 3), polished, or
+  asked until that question is answered, and is dropped if the answer makes it
+  moot. Ask the question it depends on first.
 - **Name who is affected,** specifically, as the product knows them (its user
   roles, customers, or staff, in its own terms), never a generic stand-in such
   as "users", "the organization", or "we". Name the screen, email, setting, or
@@ -76,15 +76,27 @@ else.
   accepted, never only a document or ticket number.
 
 A direct question (protocol section 5) keeps its own form, and a creative
-direction goes to the human as `design.md` says, with no cold read.
+direction goes to the human as `design.md` says, with neither check in section 3.
 
-## 3. Cold read
+## 3. Second opinion and cold read
 
-Before an entry waits for the human, its conductor gives a fresh general
-subagent only the entry's text, told to open nothing. It must choose an option
-and say why, list every term it had to guess, and say what it would need to
-open. If it can't decide from the text alone, guesses a term, or needs anything
-else, rewrite the entry and cold-read it again with a new agent. After three
-rewrites, send it as it stands, saying what the reader still couldn't settle.
-Record the outcome in the entry. A draft, or a question decided below the
-threshold, skips this.
+**Second opinion:** before an entry that recommends one option over others (a
+new dependency or tool included, a routine merge or delete not) goes to the
+human, its conductor gives a fresh general subagent, told to change nothing, the
+need, any decision the human already made on it, the options with what follows
+each, and the sources, never saying which option is recommended or by whom. It
+checks the facts, looks for a better option, and picks one; if a source names a
+pick, it says so and judges for itself. If it picks another, check why against
+the sources, then change the recommendation or keep it, and give both picks
+and the reasons in the entry.
+
+**Cold read:** then, for every entry, its conductor gives another fresh general
+subagent only the entry's text, told to open nothing and to read as someone who
+knows the product but not its code. It must choose an option and say why, list
+every term or name, outside an exact command, that person might not know, and
+say what it would need to open. If it can't decide from the text alone, lists
+one they wouldn't know, or needs anything else, rewrite the entry and cold-read
+it again with a new agent; if that changes an option or the recommendation,
+get a new second opinion first. After three rewrites, send it as
+it stands, saying what the reader still couldn't settle. Record both outcomes in
+the entry. A draft, or a question decided below the threshold, skips both.
