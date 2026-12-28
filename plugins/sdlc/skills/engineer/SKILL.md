@@ -38,7 +38,7 @@ fit-check mismatch.
    build.
 8. **Review:** `sdlc:software-review` on your branch, or "awaiting review" if you
    can't spawn subagents.
-9. **Deliver:** push; open a draft PR (Conventional Commits title, `Fixes #N`, summary, verification), with
+9. **Deliver:** push; open a draft PR (Conventional Commits title, `Fixes #N`, described per `pr-description.md`), with
     the before/after screenshot table for user-visible changes (`screenshots.md`);
     move the ticket's Project status to review; ledger it.
 10. **Clean up** (`workspace.md`, section 6), then **report** with the worker
