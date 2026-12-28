@@ -80,14 +80,15 @@ direction goes to the human as `design.md` says, with neither check in section 3
 
 ## 3. Second opinion and cold read
 
-**Second opinion:** before an entry with a recommendation, a dependency approval
-included, goes to the human, its conductor gives a fresh general subagent, told
-to change nothing, the need, the options, and the sources, leaving out whatever
-names the recommendation or whose it is, even in the ticket. It checks the
-facts, looks for a better option, and picks the one that best meets the need, on
-evidence rather than taste. If it picks another, check why against the sources,
-then change the recommendation, or keep it and give the human both picks and the
-reasons. Where evidence can't settle it, say what the choice turns on.
+**Second opinion:** before an entry that recommends one option over others (a
+new dependency or tool included, an approval to merge or delete not) goes to the
+human, its conductor gives a fresh general subagent, told to change nothing, the
+need, any decision the human already made on it, the options with what follows
+each, and the sources, never saying which option is recommended or by whom. It
+checks the facts, looks for a better option, and picks one; if a source names a
+pick, it says so and judges for itself. If it picks another, check why against
+the sources, then change the recommendation or keep it, and give both picks
+and the reasons in the entry.
 
 **Cold read:** then, for every entry, its conductor gives another fresh general
 subagent only the entry's text, told to open nothing and to read as someone who
@@ -95,7 +96,7 @@ knows the product but not its code. It must choose an option and say why, list
 every term or name, outside an exact command, that person might not know, and
 say what it would need to open. If it can't decide from the text alone, lists
 one they wouldn't know, or needs anything else, rewrite the entry and cold-read
-it again with a new agent; if that changes the facts, options, or
-recommendation, get a new second opinion first. After three rewrites, send it as
+it again with a new agent; if that changes an option or the recommendation,
+get a new second opinion first. After three rewrites, send it as
 it stands, saying what the reader still couldn't settle. Record both outcomes in
 the entry. A draft, or a question decided below the threshold, skips both.
