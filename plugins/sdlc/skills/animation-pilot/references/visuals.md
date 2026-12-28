@@ -33,7 +33,7 @@ For generated storyboards and reference sheets, prefer [GPT Image 2.6 Sunburst](
 - **Furnish it from the script:** what the story touches, what the people who work there leave behind. Then ask of every view whether one half is crowded and the other bare.
 - **Whatever a hand touches is a prop, not scenery.** Research how it works and draw it alone, from several sides, with one true size. For a mechanism, name what turns, on what axis, held by what.
 - **Make masters for a character in many pictures:** a head sheet and one figure for each direction they look, all accepted by the same judge. Painters attach the master and ask for the same head, neck and trunk with new arms and hands, in one painting, never as parts set on by script. Then add a few small changes of face, each with a reason, tried in a five-second sample first. An identical head looks dead, and a change at every gesture is too much.
-- **Paint the hardest pictures first,** and show each beside its wide view and its neighbors before others are derived from it.
+- **Paint the hardest pictures first,** and show each beside its wide view, and its neighbors once they exist, before others are derived from it.
 
 ## Brief a painter
 

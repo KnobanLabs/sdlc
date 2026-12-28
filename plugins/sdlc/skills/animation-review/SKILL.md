@@ -226,11 +226,11 @@ Lens D, bodies (`pictures` stage):
 Look only at people. For every figure: does each arm reach its own shoulder,
 with an elbow and a wrist; is the right hand on the right arm, with five
 fingers, and would its grip hold the thing; does the neck join head and chest in
-a turn a body can make; could this person reach that from there; what covers what, and is
-there an edge, a gap, or a shadow where a body meets furniture; at whom or what
-do the eyes look, and does anybody look into the camera; is it the person on the
-sheet; is the speaker's mouth open and every other shut; could a gesture be read
-as rude? Before you report, ask whether it could be meant.
+a turn a body can make; could this person reach that from there; what covers
+what, and is there an edge, a gap, or a shadow where a body meets furniture; at
+whom or what do the eyes look, and does anybody look into the camera; is it the
+person on the sheet; is the speaker's mouth open and every other shut; could a
+gesture be read as rude? Before you report, ask whether it could be meant.
 
 [Census] [Rules]
 

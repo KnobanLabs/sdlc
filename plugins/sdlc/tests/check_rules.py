@@ -580,7 +580,7 @@ RULES = [
     ("Illustrated: an approval belongs to one file", IL, r"An approval belongs to one file.*Record its name and hash"),
     ("Illustrated: a changed file gets a new name, and approved files are read-only", IL, r"A changed file gets a new name\.\*\* Approved files and finished versions are read-only"),
     ("Illustrated: approving pictures one by one closes scenes, not the film", IL, r"Approving pictures one by one closes scenes, not the film"),
-    ("Illustrated: rules, known faults and the timetable go to every reviewer but the cold viewer", IL, r"every reviewer but the cold viewer\..*settled entries go to every reviewer but the cold viewer as Declined.*give all but the cold viewer the pictures in film order beside the timetable"),
+    ("Illustrated: rules, known faults and the timetable go to every reviewer but the cold viewer", IL, r"every reviewer but the cold viewer\..*the entries decided to stay go to every reviewer but the cold viewer as Declined.*give all but the cold viewer the pictures in film order beside the timetable"),
     ("Visuals: change the one named thing", PR + "visuals.md", r"Change the one named thing.*Use the picture itself as the base.*Never restage or move the camera in answer to one remark"),
     ("Visuals: anything that changes a pose is painted whole", PR + "visuals.md", r"Anything that changes a pose is painted whole"),
     ("Visuals: after two rejections, whole new takes", PR + "visuals.md", r"After two rejections, stop repairing:\*\* six or more whole takes"),

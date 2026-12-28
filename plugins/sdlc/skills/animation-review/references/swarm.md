@@ -35,7 +35,7 @@ vote on the board, and you resume each one whose vote is needed.
   and places find more, of which about half falls. Compare cuts through the plan
   of the place.
 - Two **viewers:** one who knows nothing, one on a phone who may leave. They
-  see the film alone, never the board; you enter what they find.
+  get the film and Heard, never the board; you enter what they find.
 - **Makers,** one kind of repair each, and at least two for timing.
 - A **skeptic** who knows every word of the human and may veto, and an
   **editor** who joins doubles and builds the page.

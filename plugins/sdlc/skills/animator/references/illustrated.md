@@ -85,8 +85,8 @@ don't cure an unclear story.
   visibly apart, each with its scope (this shot, this scene, the whole film).
   Every brief gets it whole, and every reviewer but the cold viewer.
 - **One register of known faults** for the whole film, with decision and
-  reason. Every report adds to it, and its settled entries go to every reviewer
-  but the cold viewer as Declined.
+  reason. Every report adds to it, and the entries decided to stay go to every
+  reviewer but the cold viewer as Declined.
 - **One list of what must be settled before anyone outside sees the film:**
   rights, terms, stand-ins, an expert nobody has asked, each with an owner. Show
   it with every finished version. Of these, ask the human during production only
