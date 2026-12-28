@@ -24,7 +24,7 @@ needs approval):
 | Architect | Designs on issues; tech-debt issues |
 | QA | Bug issues; verification comments |
 | Engineer, Security, Release | Push own branches; draft PRs. Security: private advisories. Release: draft releases (tags and publishing need approval) |
-| CTO | Mark PRs ready, merge, close issues it didn't open (as a workstream lead, within its workstream) |
+| CTO | Mark PRs ready, edit their descriptions, merge, close issues it didn't open (as a workstream lead, within its workstream) |
 | Product Designer | UI specs on issues (text, referencing local files) |
 | Community | Replies on issues and discussions (`gh api graphql` for discussions); `bug` and `triage` labels on incoming issues |
 | Legal tree | Neutral tickets for required work and neutral review comments, never describing legal exposure (`legal.md`) |
@@ -35,7 +35,7 @@ needs approval):
 - **Search before filing;** on a duplicate, comment there and tell the conductor.
 - Use the repo's templates and labels.
 - **Link everything:** `Fixes #N` in PRs, related issues to each other.
-- **PR descriptions** follow `pr-description.md`, inside a repo's template too.
+- **PR descriptions** follow `pr-description.md`.
 - **One role per ticket:** split multi-role work into sub-issues under a parent,
   one per role, ordered with blocking links:
   `gh issue create --parent <N> --blocked-by <M> ...` (`gh` 2.94+; otherwise

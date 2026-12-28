@@ -175,7 +175,8 @@ new session.
   one line per change, why, how it was verified, and what needs the reviewer's
   attention. They cut filler (restated issue text, how the problem was found,
   review history, hedging), never a change, risk, or decision, and fold long
-  detail into a collapsed block. Security fixes are described neutrally.
+  detail into a collapsed block. A vulnerability in a public repo, or legal
+  exposure in any repo, is left out and taken to you instead.
   A repo's own PR template or skill sets the sections; the rule still governs
   how they're written.
 - **Animated films** are built in code by the Animator and pass

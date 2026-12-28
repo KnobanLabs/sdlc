@@ -28,7 +28,7 @@ unusual; or "none">
 
 <details><summary>Details</summary>
 
-<measurements, flake rates, root-cause analysis, or a link to the issue or report>
+<measurements, flake rates, root-cause analysis, or a link to the issue>
 
 </details>
 ```
@@ -37,21 +37,22 @@ unusual; or "none">
   history, hedging, and explanations of code the diff already shows.
 - **Keep:** every change in behavior, risk, deviation from the acceptance
   criteria, and decision a person made. Shorter never means dropping one. The
-  one exception: a vulnerability or legal exposure being fixed never goes
-  public; describe the fix neutrally (protocol section 10, `legal.md`). A
-  security risk the change adds stays in Needs your attention.
+  one exception: a vulnerability in a public repo, or legal exposure in any
+  repo, never goes in a PR, fixed or not (protocol section 10, `legal.md`):
+  describe the change neutrally and take the rest to the human.
 - **Detail** (measurements, flake rates, root-cause analysis) goes in the
-  collapsed `<details>` block, or a link to the issue or report.
+  collapsed `<details>` block, or a link to the issue.
 - **Screenshots:** the before/after table (`screenshots.md`) goes in Verified.
 - **No questions:** Needs your attention informs the reviewer; a decision the
   human must make goes to the inbox (`deciding.md`).
 
 ## 2. Check
 
-Before opening a PR, and again before marking it ready: someone who hasn't read
-the issue can say what they're approving from the lead and Changes alone, and
-the description fits about one screen apart from Verified and the details block.
-If not, rewrite it first, never by dropping a Keep item.
+Before opening a PR, and again before marking it ready, reread only the lead and
+Changes: do they say what changes, for whom, and where, with no term only the
+issue explains? The description fits about one screen apart from Verified and
+the details block. If not, rewrite it first, never by dropping a Keep item; if
+it still doesn't fit, leave it longer.
 
 ## 3. Repo templates
 
