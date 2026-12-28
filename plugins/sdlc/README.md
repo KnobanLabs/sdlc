@@ -119,8 +119,9 @@ new session.
   and tells you how many questions are waiting. Each question leads with the
   decision and one recommendation, sets the simplest option (often "don't build
   it") beside it with its cost and risk, and names who is affected. Before it
-  reaches you, a second agent picks an option without being told the
-  recommendation, and a third tries the question on its text alone. A question
+  reaches you, a second agent checks any recommendation by picking an option
+  without being told it (you see both if they differ), and a third tries the
+  question on its text alone. A question
   you already answered isn't asked again unless something changed.
   A question that matters only for one answer to another waits as a draft until
   that one is answered, and is dropped if it no longer matters.

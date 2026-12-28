@@ -117,8 +117,9 @@ Bundled requests number each action for individual approval.
 `jobs/<job-id>/inbox.md`, one entry per question, open or decided. Every
 question the human reads takes this layout, written per `deciding.md`, except a
 direct question (protocol section 5). An approval request's template replaces
-Decide to Options; a question decided below the threshold needs only Decide,
-Status, and Announced.
+Decide to Options, keeping Second opinion if it recommends one option over
+others; a question decided below the threshold needs only Decide, Status, and
+Announced.
 
 ```markdown
 ## Q<n>: <title>
