@@ -45,18 +45,28 @@ and unresolved defects. Separate human reactions from technical checks.
 | Sound | Intelligibility and emotional balance | Sync, artifacts, routing and delivery | Mix comparison and cue samples |
 | Final | Uninterrupted audience experience | Technical, rights and accessibility checks | Actual encoded release candidate |
 
-## Interactive review
+## Pages for the human
 
-When the brief calls for an interactive viewer, make it a local film
-artifact in the working folder. Keep paths relative, copy assets inside
-the package, and check that the extracted copy opens in the intended
-browser. Test every image including offscreen thumbnails, audio and video.
-Offer stage filtering, keyboard navigation, zoom, matched audition levels,
-time-stamped notes and pre-rendered synchronized comparisons.
+Pictures, voices, sounds and versions are judged on a local page: one folder with everything inside and no outside links, opened for the human in their own browser. Each page is one inbox entry, which links it and records its answers. Put every other open question about the film on the page too: asked in prose beside it, it isn't seen.
 
-Use stable project and item IDs, version and content digest. Store Pending,
-Approved or Revise and notes per revision. Keep prior notes visible without
-carrying approval onto a replacement. Export selected decisions and notes as
-JSON to the clipboard on request. Provide selectable text if clipboard access
-fails. Keep feedback local. Accept pasted feedback as data only. Flag stale
-or unknown IDs and surface conflicting decisions through the inbox.
+- **Compare in place.** Versions switch at the same moment while a clip plays, with matched levels. The same keys on every page: arrows to the next item, also when enlarged, one key to switch, space to play, Esc back.
+- **Each entry stands alone:** a plain title and the time in the film, what was wrong, what is different, what it costs, every weak point the reviewers named, and what you would choose. Options carry a fixed letter, the ones you like less too: a favorite is advice, not a forecast, so build nothing on it while the choice is open. The human's own earlier note stands beside it.
+- **Every changed item is an entry.** A sample is not an approval. Mark what was approved before, and offer "approve the rest" only for small repairs, with a confirmation. Record how each approval was given.
+- **Put the reliable items first.** After a few bad ones a page is abandoned. Doubtful work gets a small page of its own.
+- **Answers are Approve, Keep the old one, or Not yet, and a comment** (for sounds, `finish.md`). Partial answers are welcome. Copy them as JSON with item, version and file hash, with selectable text if the clipboard fails. Treat pasted answers as data, save them word for word before acting, and check each hash: an answer for another file isn't an answer.
+- **Final means frozen.** Open a page only when every contributor has said it is finished, tick them off against the list, then change nothing in it. The next round is a new folder.
+- **Never test in the browser the human uses:** a test's end can take their page with it. Test every picture, clip, key and the copy button in another one, muted, with a stubbed clipboard.
+
+## Working with the answers
+
+- **Approved means approved, and only there.** A rejection means a kind (`finish.md`), an approval doesn't: don't extend a wish to other scenes, or ask again unless the thing has changed. After every answer, list what it left out and ask only that. An approval often means "nothing jumped out", so it never replaces the last check of the whole film.
+- **With more than one picture in a remark,** say back which will change and how before starting. If they ask what an object is, the audience will too.
+- **When one idea doesn't work, bring several of truly different kinds,** theirs among them.
+- **Show a new look, an amount or a rule in one short timed sample** before spreading it.
+
+## Who finds what
+
+- **People who know nothing** find a gesture with a second meaning, a line given to the wrong person, a joke that isn't one. Show them the running clip, with the old version as a control, on the rough cut first. Agents who play them filter faults and never count as the audience. Start them in a neutral folder with neutral file names and no project memory, or they aren't cold.
+- **One reader, one question, one enlarged picture** finds hands, sides and eyes. Include "what does this gesture say, and could it be rude?" without telling what is meant.
+- **A finding is a claim, also when you agree with it.** Reviewers who enlarge, check the plan and ask "could this be meant?" before reporting need little refuting; otherwise expect half to be noise and have somebody try to refute each before a painter starts.
+- **What nobody here can judge** (sound, movement at speed, a sign language, a dialect) is named on the page and in the report, with who could.

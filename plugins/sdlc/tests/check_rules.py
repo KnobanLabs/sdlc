@@ -19,6 +19,9 @@ R = "skills/protocol/references/"
 SR = "skills/software-review/SKILL.md"
 AR = "skills/animation-review/SKILL.md"
 AN = "skills/animator/SKILL.md"
+IL = "skills/animator/references/illustrated.md"
+PR = "skills/animation-pilot/references/"
+SW = "skills/animation-review/references/swarm.md"
 
 # (decision, file glob relative to ROOT, regex). Matched case-insensitively
 # against the file with whitespace collapsed.
@@ -331,7 +334,7 @@ RULES = [
     ("Animator can't watch or hear, and says so in every report", AN, r"You can't watch motion\s+or hear sound: say so in every report"),
     ("Animator builds its checks before animating", AN, r"Instruments before content"),
     ("Animator judges the rendered output, never the source", AN, r"Judge the output, never the source"),
-    ("Animator asks for the human's viewing through the inbox, without waiting on it", AN, r"The human's viewing is the first real one.*through the inbox\. Neither holds the work unless\s+the brief says so"),
+    ("Animator asks for the human's viewing through the inbox, waiting on it only when the brief says so or the film is illustrated", AN, r"The human's viewing is the first real one.*through the inbox\. Neither holds the work unless\s+the brief says so, or the film is illustrated"),
     ("Animator never rewords a beat to match a reviewer", AN, r"Never reword a beat to match what a reviewer saw"),
     ("Animator never delivers an unconverged review as done", AN, r"A review that doesn't converge is reported, never delivered as\s+done"),
     ("Animator reviews at the animatic, before polish", AN, r"Run\s+`sdlc:animation-review` here at its `animatic` stage, before any polish"),
@@ -571,6 +574,34 @@ RULES = [
     ("A dead agent's task is interrupted and resumed", R + "stopping.md", r"An agent that dies \(a usage limit, a sign-in failure, a crash\) leaves its task `interrupted` too: its conductor stops its processes, containers, and browsers from the ledger \(verifying each PID still runs the recorded command\), keeps its slot and claim, and resumes it from its worktree if it still exists, else from its pushed branch"),
     ("Delete only your own temp files, by name", R + "workspace.md", r"Delete temp files only by name, never by wildcard: other agents write in the same folders"),
     ("A PR the merge queue removes is requeued once, then goes back", R + "approvals.md", r"When the queue removes it for a failing check, read its log: requeue once for a failure the change can't explain, and file the check as flaky if it then passes; a second failure is real: send it back"),
+    # Illustrated films, and what making one taught
+    ("Illustrated: people who know nothing watch before bulk painting, and agents never count as the audience", IL, r"People who know nothing about it watch before the costly part.*they filter and never count as the audience.*Bulk painting waits for the answer, or for the human's word to go on without one"),
+    ("Illustrated: a scene passes the pictures stage from the first scene on, then one repair list", IL, r"`sdlc:animation-review` at its `pictures` stage.*from the first scene on.*One repair list"),
+    ("AR pictures stage: two independent lenses, bodies and places, and no cold viewer", AR, r"At the `pictures` stage, spawn Lens D and Lens E, neither knowing of the other.*No cold viewer"),
+    ("Illustrated: an approval belongs to one file", IL, r"An approval belongs to one file.*Record its name and hash"),
+    ("Illustrated: a changed file gets a new name, and approved files are read-only", IL, r"A changed file gets a new name\.\*\* Approved files and finished versions are read-only"),
+    ("Illustrated: approving pictures one by one closes scenes, not the film", IL, r"Approving pictures one by one closes scenes, not the film"),
+    ("Illustrated: nobody opens material that must stay on the machine", IL, r"say in every brief that nobody opens it"),
+    ("Visuals: change the one named thing", PR + "visuals.md", r"Change the one named thing.*Use the picture itself as the base.*Never restage or move the camera in answer to one remark"),
+    ("Visuals: anything that changes a pose is painted whole", PR + "visuals.md", r"Anything that changes a pose is painted whole"),
+    ("Visuals: after two rejections, whole new takes", PR + "visuals.md", r"After two rejections, stop repairing:\*\* six or more whole takes"),
+    ("Pilot: the hardest thing goes in the first trial, and the first paid clip", "skills/animation-pilot/SKILL.md", r"Put the hardest thing the film needs in the first trial, usually a face speaking in close-up"),
+    ("Motion: the first paid clip holds the hardest thing the film needs", PR + "motion.md", r"The first paid clip holds the hardest thing the film needs.*never the easiest or the first in film order"),
+    ("Motion: never pick frames by how open the mouth is", PR + "motion.md", r"Never pick frames by how open the mouth is"),
+    ("Sound: no agent can hear, so the human judges every sound", PR + "finish.md", r"No agent can hear.*never that a sound is right\. So the human judges"),
+    ("Sound: a rejection names one sound and means a kind", PR + "finish.md", r"A rejection names one sound and means a kind"),
+    ("Voice: one scene, one request, then split", PR + "voice.md", r"Record one scene in one request and one file, every turn in order, then split it"),
+    ("Voice: never cut at the returned times", PR + "voice.md", r"Never cut at the returned times themselves"),
+    ("Review pages: one inbox entry each, which records the answers", PR + "review.md", r"Each page is one inbox entry, which links it and records its answers"),
+    ("Review pages: frozen when opened", PR + "review.md", r"Final means frozen.*then change nothing in it"),
+    ("Review pages: never tested in the human's browser", PR + "review.md", r"Never test in the browser the human uses"),
+    ("Large crew: only when asked, staffed by a conductor", SW, r"never start one unasked.*only a conductor staffs the crew"),
+    ("Large crew: two agents who didn't make a repair pass it, and a pass belongs to the files as they were", SW, r"Two agents who didn't make it pass it.*A pass belongs to the files as they were"),
+    ("job.md's goal line follows the goal and phase, and inbox entries close when answered", R + "conducting.md", r"Rewrite its goal line whenever the goal or phase changes.*close an inbox entry in the step that answers or replaces it"),
+    ("Pause, stop, or continue in plain words is the human's command", R + "conducting.md", r"Pause, stop, or continue in plain words\*\* is the human's command"),
+    ("Before unattended work: approvals in the inbox, first real calls made, silence approves nothing", R + "conducting.md", r"Before the human leaves work running alone.*put every approval it will need in the inbox.*Silence approves nothing"),
+    ("A number of agents the human names is started, or answered at once", R + "conducting.md", r"When the human names a number of agents, start that many, or say at once why fewer"),
+    ("Material that must stay on the machine is opened by no agent", R + "conducting.md", r"the brief says nobody opens it, and scripts check it"),
 ]
 
 # Removed features must not return. (decision, file glob, regex)
@@ -791,7 +822,7 @@ FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% hea
     R + "github.md": 2000,
     R + "workspace.md": 1950,  # raised from 1780 for heavy-run locks, pushing after every commit, and deleting temp files by name
     R + "templates.md": 1550,  # raised from 1300 for the inbox entry's decision layout
-    R + "conducting.md": 2400,  # raised from 2200 for the pointer to deciding.md and the roles a label or flag calls for
+    R + "conducting.md": 2660,  # raised from 2400 for commands in plain words, work left running alone, and keeping job.md current, read by every conductor
     R + "deciding.md": 1490,  # read before any design, build, review, or question
     R + "approvals.md": 1320,  # raised from 1250 for pull requests the merge queue removes
     R + "stopping.md": 500,  # raised from 400 for agents that die mid-task

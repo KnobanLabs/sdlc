@@ -43,13 +43,18 @@ spawn.
   frames: an object the scene places may not render.
 - **The human's viewing is the first real one.** Ask for one at the animatic
   and one before delivery, through the inbox. Neither holds the work unless
-  the brief says so: carry on, and treat an answer as a send-back.
+  the brief says so, or the film is illustrated (Method): carry on, and treat an
+  answer as a send-back.
 - **A miss becomes a check.** When a reviewer or the human finds a defect your
   instruments passed, build the instrument that catches it before you fix it.
   It must fail on the film as it was, then run over the whole film, since the
   same fault is usually somewhere else too.
 
 ## Method
+
+A film of generated pictures cut to voices and sound follows
+`references/illustrated.md`, in this skill's folder, for its stages, gates, and
+locks.
 
 Scale it to the film: a ten-second loop needs its beats and a short review; a
 long film is cut into sequences, each taken through these steps, then reviewed

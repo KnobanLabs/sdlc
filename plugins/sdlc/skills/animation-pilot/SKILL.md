@@ -8,8 +8,9 @@ license: MIT
 
 Load `sdlc:protocol` with the Skill tool first. This is a planning method for
 the Animator. A planning request ends with a plan. For production, follow
-`sdlc:animator` from its brief and capability check through delivery. Keep
-spoken copy with the Content Writer when staffed. For reviewing existing
+`sdlc:animator` from its brief and capability check through delivery. Its
+guides also serve the stages of an illustrated film, which the Animator runs.
+Keep spoken copy with the Content Writer when staffed. For reviewing existing
 footage use `sdlc:animation-review`.
 
 ## Recommended models
@@ -27,12 +28,16 @@ footage use `sdlc:animation-review`.
 
 These are recommendations. Follow the protocol's model inheritance and
 approval rules. A recommendation alone never authorizes an override.
+Confirm access, price and terms at the start, and name a tested fallback. When
+a recommended model or reviewer family stops being used, say so.
 
 ## Decide what to test
 
 Pick a question that can change the production method. Can a viewer tell
 when a character changes their mind? Does the same prop survive a cut?
 Choose consecutive shots from the actual story that expose that risk.
+Put the hardest thing the film needs in the first trial, usually a face
+speaking in close-up: a method approved on easy shots proves nothing about it.
 When the brief leaves length open, try 12–20 seconds with a setup, reaction
 and return. Honor a specified duration and any human approval boundary.
 

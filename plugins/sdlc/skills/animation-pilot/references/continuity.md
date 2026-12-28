@@ -20,6 +20,16 @@ approval separately. If a parent or file changes, recheck the affected
 descendants and mark replacements pending. Missing feedback leaves earlier
 decisions on unchanged items intact.
 
+## Check a scene as a set
+
+Pictures that are each good can be wrong together, and a review finds only what it was told to look for.
+
+- **Census per shot:** who and what must be in frame, where, in which state and in whose hand. Check every picture against it and against the plan of the place, not only against its neighbor.
+- **Keep the room still by script.** Lay the empty plate of that camera back over everything the people don't cover, then compare: between two pictures from one camera only people, light and handled things differ. Check behind the people too.
+- **Two lenses, apart.** One reviewer looks only at places and things, another only at bodies, reach and eyes. Their findings hardly overlap. Wait for both and give the artist one list.
+- **A reviewer overruled on place, body or continuity** is fixed after all or shown to the human on the page. Never file it under taste.
+- **After a scene is redone, look for its memories:** a later shot that recalls it still shows the old picture.
+
 ## Continuity across shots and batches
 
 Write a boundary record for the last accepted frame and the first requested frame. Include actor positions, gaze, which hand owns the prop, exact state of moving parts, motion direction, lens, light, line ID and source sample offset, room tone and unfinished sounds. Assign a unique owner to every event. One shot shows a traveler reaching into a pocket. Only the next shot reveals the ticket.
