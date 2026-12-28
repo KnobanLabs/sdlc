@@ -2,15 +2,18 @@
 
 A film of generated pictures, recorded voices, and sound, cut to final timing,
 its pictures held or moved a little by the camera. The Animator's method and
-reviews apply, except what they say about drawings between two poses: write into
-the film's rules that pictures are held and change at once, so no reviewer
-reports it. This adds the order of the stages, what closes each, and what to
-lock. How to do each stage is in the guides of `sdlc:animation-pilot`: load that
-skill and open a guide when its stage starts.
+reviews apply, except what they say about drawings between two poses and cuts
+between similar views: write into the film's rules and its style that pictures
+are held and change at once, also from one camera, so no reviewer reports it.
+This adds the order of the stages, what closes each, and what to lock. How to do
+each stage is in the guides of `sdlc:animation-pilot`: load that skill and open a
+guide when its stage starts.
 
 "Artist" and "painter" mean the agent that makes a picture: you, or another
 Animator your conductor staffed. When the film is split (Larger films, in the
-skill), setup ends with the hardest pictures and each scene is a sequence.
+skill), setup ends with the hardest pictures and each scene is a sequence. The
+setup Animator prepares the viewing (section 2) and reports that the sequences
+wait for its answer.
 
 ## 1. The still film may be the film
 
@@ -29,7 +32,7 @@ don't cure an unclear story.
 | Story and script | Every line has an ID, was read in rough voices, and was checked for second meanings | story |
 | Voices | Each scene was recorded whole and its words checked. Pictures then sit on measured words | voice |
 | Look | The human approved one base design per character, one master per place, one sheet per handled prop | visuals |
-| Places | One measured plan per place holds every camera that will see it, all its furniture, and true sizes | continuity |
+| Places | One measured plan per place holds every camera that will see it, all its furniture, and true sizes | visuals |
 | Hardest pictures | About eight, painted first and shown beside their neighbors | visuals |
 | Pictures | After the viewing below: each scene passed section 3, and the human answered for every picture | continuity |
 | Cut | Every picture on its line, no stretch where a viewer would think the player broke, and the `animatic` review done | story |
@@ -65,8 +68,9 @@ don't cure an unclear story.
 ## 4. Locks and records
 
 - **An approval belongs to one file.** Record its name and hash. A script takes
-  answers into the shot plan, and the build stops on a picture that isn't
-  approved or no longer matches. A late insert enters the plan before the film.
+  answers into the shot plan, and the build of a finished version stops on a
+  picture that isn't approved or no longer matches. Earlier cuts mark their
+  placeholders. A late insert enters the plan before the film.
 - **A changed file gets a new name.** Approved files and finished versions are
   read-only, and a rejected file or sound is on a list the build refuses.
   A sentence in a handover protects nothing.
@@ -77,14 +81,16 @@ don't cure an unclear story.
   changed. That proves nothing else changed, not that the picture is right.
 - **One file of the human's rules,** word for word and dated, your reading
   visibly apart, each with its scope (this shot, this scene, the whole film).
-  Every brief and reviewer gets it whole.
+  Every brief gets it whole, and every reviewer but the cold viewer.
 - **One register of known faults** for the whole film, with decision and
-  reason. Every report adds to it and every reviewer reads it.
+  reason. Every report adds to it, and every reviewer but the cold viewer reads
+  it.
 - **One list of what must be settled before anyone outside sees the film:**
   rights, terms, stand-ins, an expert nobody has asked, each with an owner. Show
   it with every finished version. Of these, ask the human during production only
-  what decides whether material may leave the machine or money may be spent. Ask
-  for money once a phase, with a ceiling and what it buys.
+  what decides whether material may leave the machine, money may be spent, or the
+  film may be used as the brief intends. Ask for money once a phase, with a
+  ceiling and what it buys.
 - **Stopping:** also record what is on order at paid services, which pages lie
   with the human, and what is frozen. A folder without version control gets a
   dated copy of plan, approvals, and scripts.
@@ -93,12 +99,12 @@ don't cure an unclear story.
 
 Approving pictures one by one closes scenes, not the film: plan for a good part
 of them to change. Run `sdlc:animation-review` on the finished film with
-reviewers new to it, and give them all pictures in film order beside a timetable
-of every shot, line, and sound. Set a
-floor first, what a careful viewer sees at normal size, or half the findings
-are noise. Findings become before-and-after previews on a page, and nothing
-enters the film until the human approves it. When they ask for a large crew,
-follow the large-crew reference of `sdlc:animation-review`.
+reviewers new to it, and give all but the cold viewer the pictures in film order
+beside the timetable. Set a floor first, what a careful viewer sees at normal
+size, or half the findings are noise. Findings become before-and-after previews
+on a page, and nothing enters the film until the human approves it. When they
+ask for a large crew, follow the large-crew reference of
+`sdlc:animation-review`.
 
 ## 6. Material that must stay on this machine
 

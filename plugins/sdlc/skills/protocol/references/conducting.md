@@ -121,9 +121,9 @@ evidence) or assumed. Other roles conducting themselves do their own work.
   doing it, so `/sdlc:stop` can reach it. Rewrite its goal line whenever the
   goal or phase changes, since it is read first after a compaction, and close an
   inbox entry in the step that answers or replaces it.
-- **Pause, stop, or continue in plain words** is the human's command: set the
-  job `stopped` and have every agent follow `stopping.md`, or resume each from
-  `job.md` and its report.
+- **Pause, stop, or continue in plain words** is the human's command, for the
+  job or the task they name: set it `stopped` and have its agents follow
+  `stopping.md`, or set it `active` and resume each from `job.md` and its report.
 - **Before the human leaves work running alone,** put every approval it will
   need in the inbox and say how many wait. Once approved, make the first real
   call to each paid or outside service while they are there. Silence approves

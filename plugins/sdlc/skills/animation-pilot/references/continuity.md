@@ -26,8 +26,8 @@ Pictures that are each good can be wrong together, and a review finds only what 
 
 - **Census per shot:** who and what must be in frame, where, in which state and in whose hand. Check every picture against it and against the plan of the place, not only against its neighbor.
 - **Keep the room still by script.** Lay the empty plate of that camera back over everything the people don't cover, then compare: between two pictures from one camera only people, light and handled things differ. Check behind the people too.
-- **Two lenses, apart.** One reviewer looks only at places and things, another only at bodies, reach and eyes. Their findings hardly overlap. Wait for both and give the artist one list.
-- **A reviewer overruled on place, body or continuity** is fixed after all or shown to the human on the page. Never file it under taste.
+- **Review it at the `pictures` stage of `sdlc:animation-review`.** Wait for both lenses and give the artist one list.
+- **A finding on place, body or continuity that you'd call taste** is fixed after all or shown to the human on the page. One you checked and proved wrong is declined.
 - **After a scene is redone, look for its memories:** a later shot that recalls it still shows the old picture.
 
 ## Continuity across shots and batches

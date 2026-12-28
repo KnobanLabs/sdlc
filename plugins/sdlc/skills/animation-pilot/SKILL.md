@@ -8,8 +8,9 @@ license: MIT
 
 Load `sdlc:protocol` with the Skill tool first. This is a planning method for
 the Animator. A planning request ends with a plan. For production, follow
-`sdlc:animator` from its brief and capability check through delivery. Its
-guides also serve the stages of an illustrated film, which the Animator runs.
+`sdlc:animator` from its brief and capability check through delivery. The
+guides here also serve the stages of an illustrated film, which the Animator
+runs.
 Keep spoken copy with the Content Writer when staffed. For reviewing existing
 footage use `sdlc:animation-review`.
 
