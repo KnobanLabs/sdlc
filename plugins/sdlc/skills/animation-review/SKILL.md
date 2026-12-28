@@ -97,9 +97,9 @@ order, each large enough to judge a hand. No cold viewer: a story is judged
 once it runs. Add to the common prompt: "These are one scene's stills in order,
 not yet timed. Open every one enlarged. What is said about sampling, motion,
 and sound doesn't apply, nor does the limit of 15 findings. Give shot and
-picture in the Time column." One round is enough when a short repair list follows:
-the stage is complete once you have checked each repair against its finding. Run
-another only where figures were painted anew.
+picture in the Time column." One round is enough when a short repair list
+follows: the stage is complete once you have checked each repair against its
+finding. Run another only where figures were painted anew.
 
 **The cold viewer is new every round.** Copy the target into its scratch
 folder under a neutral name (`film.mp4`) and give it only that copy and Heard:
@@ -310,11 +310,11 @@ Verdicts: Accepted, Declined, Partial.
 ### 4. Completion
 
 The `pictures` stage completes as step 1 says. The others complete when, in the
-round just finished, the cold viewer got every beat and
-no reviewer reported a Blocker or Major, apart from findings you declined; there
-a fix counts only once a later round no longer reports its finding. Minor and
-Polish findings never start a round. When all that remains waits on the owner,
-stop and report the film as waiting on those decisions, not as complete.
+round just finished, the cold viewer got every beat and no reviewer reported a
+Blocker or Major, apart from findings you declined; there a fix counts only once
+a later round no longer reports its finding. Minor and Polish findings never
+start a round. When all that remains waits on the owner, stop and report the
+film as waiting on those decisions, not as complete.
 
 When you stop, tell the user the rounds run, what changed, what was declined
 and why, which beats the cold viewer only guessed, what is open, the "Needs

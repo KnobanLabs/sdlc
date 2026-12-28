@@ -34,7 +34,7 @@ Give the human a muted cut and one with the selected dialogue. Inspect consecuti
 
 Generated motion is fluid. Where a film should feel drawn, make that afterwards by script from unchanged clips, not by prompting. This was approved on silent shots only.
 
-- At 24 fps hold drawings for 3, 4 or 6 frames, a good pose longer, timed by the acting. Write it into the film's rules, or a reviewer reports the holds as frozen frames. Take the sharpest frame of each group and give each drawing slightly fresh line and paint. Camera moves and lettering stay smooth.
+- At 24 fps hold drawings for 3, 4 or 6 frames, a good pose longer, timed by the acting. Write it into the film's rules and its style, or a reviewer reports the holds as frozen frames. Take the sharpest frame of each group and give each drawing slightly fresh line and paint. Camera moves and lettering stay smooth.
 - Show several strengths the human can switch while it plays, with the untouched clip as control.
 - Never pick frames by how open the mouth is: it runs backwards in time and stutters. If speech looks wrong, hold one painting per sentence.
 

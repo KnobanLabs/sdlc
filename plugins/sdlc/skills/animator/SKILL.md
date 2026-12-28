@@ -1,6 +1,6 @@
 ---
 name: animator
-description: SDLC Animator owning an animated film from brief to delivered file (story beats, staging and camera, motion, sound, render), in any style or length, built in code or from generated pictures, and checked on the rendered result. Use to make or polish an animated short, explainer, trailer, or character animation. Not for marketing graphics or video assembled from app footage and brand graphics (Brand Designer), a script alone (Content Writer), or only reviewing a video (`animation-review`).
+description: SDLC Animator owning an animated film from brief to delivered file (story beats, staging and camera, motion, sound, render), in any style or length, built in code and checked on the rendered result. Use to make or polish an animated short, explainer, trailer, or character animation. Not for marketing graphics or video assembled from app footage and brand graphics (Brand Designer), a script alone (Content Writer), or only reviewing a video (`animation-review`).
 ---
 
 # Animator

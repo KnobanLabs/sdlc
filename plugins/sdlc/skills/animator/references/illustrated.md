@@ -4,7 +4,9 @@ A film of generated pictures, recorded voices, and sound, cut to final timing,
 its pictures held or moved a little by the camera. The Animator's method and
 reviews apply, except what they say about drawings between two poses and cuts
 between similar views: write into the film's rules and its style that pictures
-are held and change at once, also from one camera, so no reviewer reports it.
+are held and change at once, also from one camera, so no reviewer reports it. A
+fault only an eye can find (a hand, a grip, a look) needs no instrument first:
+put it in the register (section 4) and look for it in the other pictures.
 This adds the order of the stages, what closes each, and what to lock. How to do
 each stage is in the guides of `sdlc:animation-pilot`: load that skill and open a
 guide when its stage starts.
@@ -33,7 +35,7 @@ don't cure an unclear story.
 | Voices | Each scene was recorded whole and its words checked. Pictures then sit on measured words | voice |
 | Look | The human approved one base design per character, one master per place, one sheet per handled prop | visuals |
 | Places | One measured plan per place holds every camera that will see it, all its furniture, and true sizes | visuals |
-| Hardest pictures | About eight, painted first and shown beside their neighbors | visuals |
+| Hardest pictures | About eight, painted first and shown to the human beside their wide views | visuals |
 | Pictures | After the viewing below: each scene passed section 3, and the human answered for every picture | continuity |
 | Cut | Every picture on its line, no stretch where a viewer would think the player broke, and the `animatic` review done | story |
 | Sound | The human judged every sound, alone and in the film, then heard the film once without stopping | finish |
@@ -83,8 +85,8 @@ don't cure an unclear story.
   visibly apart, each with its scope (this shot, this scene, the whole film).
   Every brief gets it whole, and every reviewer but the cold viewer.
 - **One register of known faults** for the whole film, with decision and
-  reason. Every report adds to it, and every reviewer but the cold viewer reads
-  it.
+  reason. Every report adds to it, and its settled entries go to every reviewer
+  but the cold viewer as Declined.
 - **One list of what must be settled before anyone outside sees the film:**
   rights, terms, stand-ins, an expert nobody has asked, each with an owner. Show
   it with every finished version. Of these, ask the human during production only

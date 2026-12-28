@@ -4,10 +4,13 @@ Many equal agents look, disagree, repair, and check each other. The human
 approves each change. It costs far more than the review rounds, so never start
 one unasked, and say first how many agents, on which model and effort. Makers
 change the film, so only a conductor staffs the crew; an author who isn't one
-returns the plan. The number the human asks for replaces the span, never the
-running-agent limit (`conducting.md`). Makers are Animators. Everyone else is an
-`sdlc:animation-reviewer`, whose prompt names the board's folder as its scratch
-folder.
+returns the plan. The crew's number, theirs or the one you announced, replaces
+the span, never the running-agent limit (`conducting.md`).
+
+Makers and the editor are Animators. The others are `sdlc:animation-reviewer`s
+with the board's folder as their scratch folder, except the viewers: each gets an
+empty folder of its own with a neutrally named copy of the film. Agents ask and
+vote on the board, and you resume each one whose vote is needed.
 
 ## Prepare
 
