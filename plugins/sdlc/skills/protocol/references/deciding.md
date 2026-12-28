@@ -81,7 +81,7 @@ direction goes to the human as `design.md` says, with neither check in section 3
 ## 3. Second opinion and cold read
 
 **Second opinion:** before an entry that recommends one option over others (a
-new dependency or tool included, an approval to merge or delete not) goes to the
+new dependency or tool included, a routine merge or delete not) goes to the
 human, its conductor gives a fresh general subagent, told to change nothing, the
 need, any decision the human already made on it, the options with what follows
 each, and the sources, never saying which option is recommended or by whom. It
