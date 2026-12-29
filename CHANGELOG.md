@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.2.0](https://github.com/KnobanLabs/sdlc/compare/v3.1.0...v3.2.0) (2026-12-29)
+
+
+### Features
+
+* add the method for illustrated films, learned from making one ([#44](https://github.com/KnobanLabs/sdlc/issues/44)) ([3b931eb](https://github.com/KnobanLabs/sdlc/commit/3b931eb9c2ae7eb69df90bbf6e1ca5950c516614))
+* check recommendations with a second agent and test questions as their reader ([#41](https://github.com/KnobanLabs/sdlc/issues/41)) ([9f0efac](https://github.com/KnobanLabs/sdlc/commit/9f0efacdf2c1048fc0bf42b5bf64f6c6913bf64e))
+* have pull request descriptions lead with what the reviewer approves ([#40](https://github.com/KnobanLabs/sdlc/issues/40)) ([cc0a6db](https://github.com/KnobanLabs/sdlc/commit/cc0a6dbc0de380c7a03869bfa747ed8014e38d2d))
+* let listed people answer questions as github issues ([#45](https://github.com/KnobanLabs/sdlc/issues/45)) ([b0709f0](https://github.com/KnobanLabs/sdlc/commit/b0709f0516a3bad7ae1f17e8acb6883032fd919b))
+
+
+### Bug Fixes
+
+* stop repeat review rounds, cache rewrites and ruleset bypasses ([#42](https://github.com/KnobanLabs/sdlc/issues/42)) ([844b09f](https://github.com/KnobanLabs/sdlc/commit/844b09f020f352e838789c46b0f5871c337d7e30))
+
 ## [3.1.0](https://github.com/KnobanLabs/sdlc/compare/v3.0.0...v3.1.0) (2026-12-21)
 
 
