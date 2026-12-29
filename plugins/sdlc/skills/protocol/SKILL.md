@@ -131,7 +131,10 @@ escalations, and when scope changes.
 With agent teams, message directly; otherwise return the question to the
 conductor to relay. **Proxies relay verbatim**, both ways. A question for an
 unstaffed role goes to the conductor. When an exchange changes anything, the
-artifact's owner updates it: artifacts are the source of truth.
+artifact's owner updates it: artifacts are the source of truth. Leave a
+question issue (**How to answer**) to its conductor until it's closed with the
+answer in a `Note:` by its author, a repo member: never take it up, use its
+answer, or comment on it outside `/sdlc:inbox`.
 
 **Asking the human means the inbox.** Wherever this plugin, a repo skill, or any
 skill you run says to ask the human or the user, or to get their approval,

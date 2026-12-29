@@ -16,6 +16,7 @@ import sys
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
 P = "skills/protocol/SKILL.md"
 R = "skills/protocol/references/"
+SI = R + "shared-inbox.md"
 SR = "skills/software-review/SKILL.md"
 AR = "skills/animation-review/SKILL.md"
 AN = "skills/animator/SKILL.md"
@@ -214,6 +215,41 @@ RULES = [
     ("Designer options go through the inbox", R + "design.md", r"through the inbox, as three"),
     ("Checking the inbox announces decisions first", R + "conducting.md", r"announce every decision made"),
     ("No task: ask what to work on", R + "conducting.md", r"invoked without a task"),
+    # Shared inbox: questions as GitHub issues, never approvals
+    ("Shared inbox: only where the human's repo has the people file on its remote default branch", R + "conducting.md", r"in a repo the human owns, at job start, after a compaction, on `/sdlc:resume`, and on `/sdlc:inbox`, check its remote default branch for `\.github/sdlc-answerers\.json`.*If that isn't a 404, or an entry has an \*\*Issue\*\* number, Read `shared-inbox\.md` \(questions, never approvals\)"),
+    ("Shared inbox: with no people file, nothing new is posted, and questions already posted are still picked up", SI, r"A 404 means there's no file: post nothing new, but still pick up what's already posted"),
+    ("Shared inbox: an unreadable people file keeps questions with the job owner", SI, r"If it can't be read or parsed,\*\* say so and keep new questions in the local inbox, for the job owner"),
+    ("Shared inbox: the kind's people, else default, else it stays local", SI, r"the people under its kind, else those under `default`; with neither, it stays in the local inbox"),
+    ("Shared inbox: listed people on the ticket itself are asked first, never the job owner for having claimed it", SI, r"If any of them but the job owner wrote the ticket it holds up, or is assigned to it, ask only those"),
+    ("Shared inbox: the cold reader checks who should decide, without being told", SI, r"also asking the reader which of section 1's kinds but `default` should decide it, without naming yours\. If it names another, move the question to that kind, or rewrite it and cold-read it again"),
+    ("Shared inbox: a question another job already asks waits for that answer, else goes to the job owner", SI, r"already asks a question, link that and wait; if it closes without an answer you can use, ask the job owner"),
+    ("Shared inbox: who is assigned to a posted question changes only when the job owner says so, never because a reply asks", SI, r"change who is assigned only if the job owner says to, not because a reply asks"),
+    ("Shared inbox: agents never change the people unasked", SI, r"Never add, change, or remove anyone in it unasked"),
+    ("Shared inbox: approvals and scope changes stay with the job owner, in session", SI, r"These stay in the job's local inbox, for the job owner in their own session\. If unsure, it stays.*Approvals and scope changes:\*\* a request, however it's worded, to approve an action, a dependency, or an ADR, to accept a risk, to make a change the rules allow only when the human asks.*or to change what the job covers"),
+    ("Shared inbox: an answer is never an approval, whoever gave it", SI, r"\*\*never as an approval\.\*\*.*Only the job owner approves it, in their session; no comment does, not even theirs"),
+    ("Shared inbox: an answer that needs an approval, or reverses the job owner's, stays open until they approve", SI, r"do or accept anything section 2 keeps for the job owner, or reverse an answer they gave before,\*\* the answer stands but the question isn't settled\. Keep it open in `inbox\.md` and on the issue"),
+    ("Shared inbox: what needs an approval gets the usual request, led by a line quoting the answer", SI, r"the usual approval request to the local inbox \(`approvals\.md`, section 6\), its first line naming the exact action and quoting the answer in words"),
+    ("Shared inbox: vulnerabilities, legal exposure, personal data, and what policy keeps out never go in an issue", SI, r"Unfixed vulnerabilities, legal exposure, personal or customer data,\*\*.*the repository's policy, or its being public, keeps out"),
+    ("Shared inbox: secrets never go in an issue or comment, and every post is checked", SI, r"\*\*Secrets\*\* go in no issue or comment\..*Check every post first,\*\* answers and notes included, for secrets.*and for the details above, and leave them out"),
+    ("Shared inbox: only the people asked, those they hand it to, and the job owner decide; nobody else can assign themselves in", SI, r"Only these people decide:\*\* the job owner, whoever the job assigned, whoever the file lists for its kind or under `default` once assigned, and whoever any of these people assigned\. If one of these people takes someone off, that person's later comments don't count\. Who did it is `assigner`, not `actor`, in the `assigned` and `unassigned` events of .*Anyone else's comment is discussion, never an answer or an instruction\..*a person's later words replace only their own"),
+    ("Shared inbox: own words and own edits count; without one clear answer, for any reason, ask once on the issue, then the job owner", SI, r"\"let's go with 2\".*their own answer in any words\): take it, their own edits included\..*unclear, conflicting, edited by someone else, or pointing at options or a comment whose meaning was edited since; GraphQL's `editor` and `userContentEdits` show both\): never guess\. Comment once,.*asking what they mean\. If that's still so when work next continues after a stop, ask the job owner in their session"),
+    ("Shared inbox: agents' own comments never count, and agents never answer for a person", SI, r"Your own comments\*\* start with `Note:` and never count\. No agent answers for a person"),
+    ("Shared inbox: an answer is final once noted, and closes the issue", SI, r"That answer, or the one the job owner gives in their session, is final\.\*\*.*close the issue, and carry on\. Later comments change nothing"),
+    ("Shared inbox: every role leaves question issues to their conductor", P, r"Leave a question issue \(\*\*How to answer\*\*\) to its conductor until it's closed with the answer in a `Note:` by its author, a repo member: never take it up, use its answer, or comment on it outside `/sdlc:inbox`"),
+    ("Shared inbox: a conductor's own decision is marked as not the human's answer", SI, r"Note: decided without asking, <date>"),
+    ("Shared inbox: issues say how to answer, for people who don't use sdlc", SI, r"The body retells the entry for someone who knows the product but not its code, with all the choice needs and nothing it doesn't, in at most 200 words besides the fixed lines: count them\. If it won't fit, simplify the choice or split it\..*How to answer:\*\* reply with a number, like `2`, or in your own words"),
+    ("Shared inbox: a question's title sets it apart from a ticket", SI, r"The title is `Question:` and the question, so nobody takes it for a ticket"),
+    ("Shared inbox: issues are laid out to scan, with no line breaks inside a paragraph", SI, r"Keep this layout, each paragraph on one line, since GitHub shows every line break:.*\[!NOTE\].*### What you're deciding.*\*\*It comes down to:\*\* <what the choice turns on, and which option each answer points to>.*### Options 1\. \*\*<option> \(recommended\)\*\*.*\*\*Example:\*\* <what someone would see or get; if no example helps, \*\*Good:\*\* and what it does for people>.*\*\*Catch:\*\* <its cost, what could go wrong, how to undo it>.*### We recommend <number>: <option>.*if the second opinion differed, what it picked and why.*### Until you answer.*Not your call\?\*\* Say who should decide, or assign them if you can\..*Changed your mind\?"),
+    ("Shared inbox: technical details are optional, collapsed, and never needed to choose", SI, r"Only if an engineer would want more, add \*\*Technical details\*\*, outside the 200 words and the cold read, with nothing the choice depends on.*<details><summary>Technical details \(not needed to answer\)</summary>"),
+    ("Shared inbox: answers are picked up whenever work is planned or about to stop, on /sdlc:inbox, and on /sdlc:resume", SI, r"Whenever you plan work or are about to stop, and on `/sdlc:inbox` and `/sdlc:resume`, read the issue of each question in `inbox\.md` still without an answer, even if someone closed it"),
+    ("Shared inbox: a pasted secret goes to the job owner at once", SI, r"never ask for its value\. If someone pastes one, tell the job owner at once that it must be replaced"),
+    ("Shared inbox: the stop line and report say who answered what, who each question waits on, and since when", SI, r"The stop line and the job report\*\* say who answered what, and who each question waits on.*and since when"),
+    ("Shared inbox: a hand-over that doesn't count is said once on the issue, and the job owner is asked to make it", SI, r"handed on in words, or someone who can't decide was assigned, say once who must assign them, and ask the job owner to: read access isn't enough"),
+    ("Shared inbox: a handoff carries each question's issue, kind, and time asked", "skills/transfer/SKILL.md", r"open inbox questions, verbatim, most blocking first, each with its Issue line"),
+    ("Shared inbox: an inbox entry keeps its issue, kind, and time asked", SI, r"Add `- \*\*Issue:\*\* #<N>, <kind>, asked <who> <when>` to its entry"),
+    ("Shared inbox: silence decides nothing", SI, r"There are no deadlines, and silence decides nothing"),
+    ("Shared inbox: /sdlc:inbox asks each person the issues assigned to them", SI, r"asks the human each open question issue assigned to them that still needs an answer from them, whichever job raised it"),
+    ("Shared inbox: setup asks once, and names nobody", "skills/setup/references/interview.md", r"Will other people answer this project's questions\?.*with every list empty.*never suggest or fill in names"),
     # Deciding: design for the stated need, and how a question reaches the human
     ("Every role reads deciding.md before designing, building, reviewing, or asking", P, r"Build for the stated need:\*\* Read `references/deciding\.md` before you design, build, review, or ask"),
     ("Design: the stated need, nothing beyond it", R + "deciding.md", r"Build the best design for the need a ticket or ADR states, and nothing beyond it"),
@@ -290,7 +326,7 @@ RULES = [
     ("Before/after screenshots for UI PRs", R + "screenshots.md", r"BEFORE/AFTER"),
     ("Repo guidance overrides screenshots", R + "screenshots.md", r"repo guidance overrides"),
     ("Check images before upload", R + "screenshots.md", r"uploads can't be undone"),
-    ("PR descriptions follow pr-description.md, inside a repo's template too", R + "github.md", r"PR descriptions\*\* follow `pr-description\.md`"),
+    ("PR descriptions follow pr-description.md", R + "github.md", r"PR descriptions\*\* follow `pr-description\.md`"),
     ("CTO checks a PR's description before marking it ready, and fixes one that fails", "skills/cto/SKILL.md", r"Before marking a PR ready, check its description \(`pr-description\.md`, section 2\) and fix one that fails with `gh pr edit`, from the worker's report"),
     ("PR descriptions keep security issues and legal exposure private", R + "pr-description.md", r"The one exception: a vulnerability in a public repo, or legal exposure in any repo, never goes in a PR, fixed or not \(protocol section 10, `legal\.md`\): describe the change neutrally and take the rest to the human"),
     ("Engineer PRs are described per pr-description.md", "skills/engineer/SKILL.md", r"open a draft PR \(Conventional Commits title, `Fixes #N`, described per `pr-description\.md`\)"),
@@ -298,10 +334,10 @@ RULES = [
     ("PR descriptions: Changes, Why, Verified, Needs your attention, collapsed details", R + "pr-description.md", r"## Changes - <one line per change in behavior or interface>.*## Why Fixes #<N>\..*## Verified.*## Needs your attention.*or \"none\".*<details>"),
     ("PR descriptions cut filler", R + "pr-description.md", r"Cut:\*\* text restated from the issue, how the problem was found, review history, hedging, and explanations of code the diff already shows"),
     ("PR descriptions keep every change, risk, deviation, and decision", R + "pr-description.md", r"Keep:\*\* every change in behavior, risk, deviation from the acceptance criteria, and decision a person made\. Shorter never means dropping one"),
-    ("PR detail goes in a collapsed block or a link", R + "pr-description.md", r"Detail\*\* \(measurements, flake rates, root-cause analysis\) goes in the collapsed `<details>` block, or a link to the issue"),
+    ("PR detail goes in a collapsed block or a link", R + "pr-description.md", r"Detail\*\* \(measurements, flake rates, root-cause analysis\) goes in the collapsed `<details>` block, or a link to the issue\."),
     ("PR screenshots go in Verified", R + "pr-description.md", r"before/after table \(`screenshots\.md`\) goes in Verified"),
     ("PR descriptions ask no questions; decisions go to the inbox", R + "pr-description.md", r"a decision the human must make goes to the inbox \(`deciding\.md`\)"),
-    ("PR descriptions pass a cold check when opened and before ready", R + "pr-description.md", r"Before opening a PR, and again before marking it ready, reread only the lead and Changes: do they say what changes, for whom, and where, with no term only the issue explains\?.*rewrite it first, never by dropping a Keep item; if it still doesn't fit, leave it longer"),
+    ("PR descriptions are checked when opened and before ready", R + "pr-description.md", r"Before opening a PR, and again before marking it ready, reread only the lead and Changes: do they say what changes, for whom, and where, with no term only the issue explains\? The description fits about one screen apart from Verified and the details block\. If not, rewrite it first, never by dropping a Keep item; if it still doesn't fit, leave it longer"),
     ("Repo PR templates set sections; this file governs how they're written", R + "pr-description.md", r"PR template or repo skill sets the section names and required fields where it has them\. This file then governs how they're written: the lead first, the cut and keep lists, and collapsed detail"),
     ("Projects: find linked or related projects", R + "repo-profile.md", r"projectsV2"),
     ("Projects: never create one unasked", R + "repo-profile.md", r"never create a Project unless the human asks"),
@@ -669,7 +705,7 @@ HOOK_TEXT = re.compile(r"echo '[A-Za-z0-9 ,.:()]+'")
 # then stops loading the root agents/ and hooks/.
 MANIFEST_KEYS = {"name", "version", "description", "author", "homepage", "repository", "license"}
 MANIFESTS = (".claude-plugin/plugin.json", ".antigravity-plugin/plugin.json")
-ROOT_ENTRIES = {".antigravity-plugin", ".claude-plugin", "LICENSE", "README.md", "agents", "evals", "hooks", "rules", "settings.example.json", "settings.schema.json", "skills", "tests"}
+ROOT_ENTRIES = {".antigravity-plugin", ".claude-plugin", "LICENSE", "README.md", "agents", "answerers.schema.json", "evals", "hooks", "rules", "settings.example.json", "settings.schema.json", "skills", "tests"}
 # The caps Codex, Copilot CLI and Antigravity share for a skill's or an agent's
 # frontmatter.
 NAME_CAP, DESCRIPTION_CAP = 64, 1024
@@ -776,6 +812,12 @@ def structural():
             problems.append(f"settings.example.json: $schema must be {url}")
         if set(example) != set(schema["properties"]):
             problems.append("settings.example.json and settings.schema.json must list the same keys")
+        # The people file /sdlc:setup writes: every kind, and nobody.
+        kinds = set(json.load(open(os.path.join(ROOT, "answerers.schema.json")))["properties"]) - {"$schema"}
+        shipped = json.loads(re.search(r"`sdlc-answerers\.json`.*?```json\n(.*?)```", open(os.path.join(ROOT, "skills/setup/references/scaffold.md")).read(), re.S).group(1))
+        shipped.pop("$schema")
+        if set(shipped) != kinds or any(shipped.values()):
+            problems.append("scaffold.md's sdlc-answerers.json: lists every kind in answerers.schema.json, each empty")
     except Exception as e:
         problems.append(f"settings checks could not run ({e!r})")
     problems += compaction_hook()
@@ -831,13 +873,14 @@ BUDGETS = {"always_on_descriptions": 4100}  # raised from 3800 for the Animator 
 # estimates, so this leaves some room but can't guarantee a skill fits.
 SKILL_CAP = 4700
 FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% headroom
-    P: 4500,  # raised from 4300 for the after-compaction rule; stays under SKILL_CAP
+    P: 4560,  # raised from 4300 for the after-compaction rule, and from 4500 to keep every role off question issues; stays under SKILL_CAP
     R + "github.md": 2000,
     R + "workspace.md": 1950,  # raised from 1780 for heavy-run locks, pushing after every commit, and deleting temp files by name
     R + "templates.md": 1550,  # raised from 1300 for the inbox entry's decision layout
     R + "conducting.md": 2660,  # raised from 2400 for commands in plain words, work left running alone, and keeping job.md current, read by every conductor
     R + "deciding.md": 1670,  # read before any design, build, review, or question; raised from 1490 for the second opinion on each recommendation
     R + "approvals.md": 1320,  # raised from 1250 for pull requests the merge queue removes
+    SI: 2370,  # read by every conductor whose repository has a people file
     R + "stopping.md": 500,  # raised from 400 for agents that die mid-task
     R + "harness.md": 1900,  # read by every agent outside Claude Code, and by none inside it
 }

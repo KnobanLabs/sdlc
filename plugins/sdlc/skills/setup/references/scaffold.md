@@ -56,6 +56,7 @@ none.
 | `.agents/skills/.gitkeep` | Always |
 | `.mcp.json` | The brief has a user interface |
 | `.github/CODEOWNERS`, `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/labels.json` | Always |
+| `.github/sdlc-answerers.json` | Other people answer questions |
 | `.editorconfig`, `.gitattributes`, `.gitignore`, `.vscode/extensions.json`, `.vscode/settings.json` | Always |
 | `docs/adr/README.md`, `docs/adr/0000-template.md` | Always |
 | Everything in `workflows.md` | As it says |
@@ -396,6 +397,23 @@ format, an invitation to add yourself in a PR, and thanks), then the company
 **`CODEOWNERS`:** a comment that these owners are requested for review on
 every pull request unless a later match takes precedence, then
 `* @{{handle}}`.
+
+**`sdlc-answerers.json`**, naming nobody, with the plugin's own version in the
+URL:
+
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/KnobanLabs/sdlc/v<version>/plugins/sdlc/answerers.schema.json",
+  "technical": [],
+  "product": [],
+  "marketing": [],
+  "legal": [],
+  "security": [],
+  "privacy": [],
+  "operations": [],
+  "default": []
+}
+```
 
 **`labels.json`**, one object per label, with each area's description:
 

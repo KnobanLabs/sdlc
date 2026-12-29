@@ -72,7 +72,12 @@ Its agents run inside the user's Claude Code, or one of those other hosts, with
 that session's permission settings, and act through the user's own `git` and
 `gh` credentials. They read untrusted text as part of their work — repository
 files, issues, pull
-requests, comments and web pages.
+requests, comments and web pages. In a repository the user owns that holds
+`.github/sdlc-answerers.json`, a comment from someone the job asked, someone the
+file lists for that kind of question or under `default` who is assigned to it, or
+someone any of them or the user handed it to, can settle that question, but never
+an approval; whoever can change that file on the default branch chooses who is
+asked.
 
 Its approval rules (what waits for the user, what an agent may write and
 where) are enforced by those instructions, not by hooks; the plugin README's

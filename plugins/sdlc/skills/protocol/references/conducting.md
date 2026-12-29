@@ -35,6 +35,12 @@ decision made on the human's behalf since the last check, then ask each open
 question, most blocking first, and each draft an answer opens, until all are
 answered. Record the answers and resume the blocked work.
 
+**Shared inbox:** in a repo the human owns, at job start, after a compaction,
+on `/sdlc:resume`, and on `/sdlc:inbox`, check its remote default branch for
+`.github/sdlc-answerers.json` with `gh api` (plus `--hostname`). If that isn't a
+404, or an entry has an **Issue** number, Read `shared-inbox.md` (questions,
+never approvals).
+
 ## Delegate, don't do
 
 Management conductors (CEO, CTO, CMO, CLO, CPO) reserve their context
