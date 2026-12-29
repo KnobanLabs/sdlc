@@ -56,7 +56,7 @@ none.
 | `.agents/skills/.gitkeep` | Always |
 | `.mcp.json` | The brief has a user interface |
 | `.github/CODEOWNERS`, `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/labels.json` | Always |
-| `.github/sdlc-answerers.json` | Other people answer or follow questions |
+| `.github/sdlc-answerers.json` | Other people answer questions |
 | `.editorconfig`, `.gitattributes`, `.gitignore`, `.vscode/extensions.json`, `.vscode/settings.json` | Always |
 | `docs/adr/README.md`, `docs/adr/0000-template.md` | Always |
 | Everything in `workflows.md` | As it says |

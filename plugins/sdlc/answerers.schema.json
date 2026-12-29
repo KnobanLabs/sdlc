@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "sdlc answerers",
-  "description": "Who answers an sdlc job's questions on GitHub, in a repository's .github/sdlc-answerers.json. The file turns the shared inbox on. It is read from the default branch only. Nobody listed here can approve anything: approvals stay with the person running the job. A kind with nobody listed goes to default, and an empty default to the person running the job.",
+  "description": "Who answers an sdlc job's questions on GitHub, in a repository's .github/sdlc-answerers.json. The file turns the shared inbox on. It is read from the default branch only. Nobody listed here can approve anything: approvals stay with the person running the job. A kind with nobody listed goes to default; with nobody there either, the question stays in the inbox of the person running the job.",
   "type": "object",
   "additionalProperties": false,
   "properties": {

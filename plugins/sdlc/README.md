@@ -102,12 +102,14 @@ The kinds are `technical`, `product`, `marketing`, `legal`, `security`,
 - **Who is asked:** each question becomes an issue assigned to the people listed
   for its kind. If any of them, other than the person running the job, wrote its
   ticket or is assigned to it, only they are asked. A kind with nobody listed
-  goes to `default`, and an empty `default` to the person running the job.
+  goes to `default`; with nobody there either, the question stays in your inbox.
   Changing the file doesn't move questions already asked.
 - **How they answer:** with an option's number or in their own words. Someone who
   runs sdlc can also use `/sdlc:inbox`, if their own settings count the
   repository as theirs (`owned`).
-- **Handing it on:** assign someone else to the issue. Anyone assigned can decide.
+- **Handing it on:** assign someone else to the issue, who can then decide.
+  Someone who wasn't asked can't assign themselves in, unless the file lists them
+  for that kind or under `default`.
 - **When replies are read:** whenever the job plans work or stops, and on
   `/sdlc:inbox` and `/sdlc:resume`. A stopped job doesn't watch for them.
 - **What is never posted:** approvals and scope changes, which stay with the
