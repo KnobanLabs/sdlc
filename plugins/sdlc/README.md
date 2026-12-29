@@ -107,9 +107,11 @@ The kinds are `technical`, `product`, `marketing`, `legal`, `security`,
 - **How they answer:** with an option's number or in their own words. Someone who
   runs sdlc can also use `/sdlc:inbox`, if their own settings count the
   repository as theirs (`owned`).
-- **Handing it on:** assign someone else to the issue, who can then decide.
-  Someone who wasn't asked can't assign themselves in, unless the file lists them
-  for that kind or under `default`.
+- **Handing it on:** assign someone else to the issue, who can then decide. GitHub
+  needs at least triage access for that. Without it, reply with who should decide,
+  and the job asks the person running it to assign them. Someone who wasn't asked
+  can't assign themselves in, unless the file lists them for that kind or under
+  `default`.
 - **When replies are read:** whenever the job plans work or stops, and on
   `/sdlc:inbox` and `/sdlc:resume`. A stopped job doesn't watch for them.
 - **What is never posted:** approvals and scope changes, which stay with the

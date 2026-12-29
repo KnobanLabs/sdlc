@@ -1,25 +1,25 @@
 # Shared inbox
 
 For the top conductor in a repository the human owns whose default branch holds
-`.github/sdlc-answerers.json`. Questions become GitHub issues there.
+`.github/sdlc-answerers.json`. Questions become issues there.
 `conducting.md` applies except as changed here. The **job owner** is the person
 whose session runs the job: save their login (`gh api user -q .login`) as
 **Owner** in `job.md` when you start or resume it.
-On Enterprise Server, add `--hostname <host>` to every `gh api` call here.
+On Enterprise Server, add `--hostname <host>` to every `gh api` call.
 
 ## 1. Who answers
 
 The file lists GitHub logins by kind of question: `technical`, `product`,
-`marketing`, `legal`, `security`, `privacy`, `operations`, and `default`
-(`answerers.schema.json`, at the plugin's root, describes each). A question goes
-to the people under its kind, else those under `default`; with neither, it stays
-in the local inbox. If any of them but the job owner wrote the ticket it holds
-up, or is assigned to it, ask only those.
+`marketing`, `legal`, `security`, `privacy`, `operations`, and `default` (see
+`answerers.schema.json` at the plugin's root). A question goes to the people
+under its kind, else those under `default`; with neither, it stays in the local
+inbox. If any of them but the job owner wrote the ticket it holds up, or is
+assigned to it, ask only those.
 
 - **Read it from the remote default branch only,** each time you post:
   `gh api repos/<owner>/<repo>/contents/.github/sdlc-answerers.json -H "Accept: application/vnd.github.raw"`.
   A 404 means there's no file: post nothing new, but still pick up what's
-  already posted (section 4).
+  already posted.
 - **If it can't be read or parsed,** say so and keep new questions in the local
   inbox, for the job owner.
 - Never add, change, or remove anyone in it unasked.
@@ -49,24 +49,23 @@ details above, and leave them out.
 
 If another job's open question issue already asks a question, link that and
 wait; if it closes without an answer you can use, ask the job owner. Post every
-other open question that has someone to ask, critical ones included, as one
-issue; drafts stay local.
-Cold-read its text in place of the entry's, also asking the reader which of
-section 1's kinds but `default` should decide it, without naming yours. If it
-names another, move the question to that kind, or rewrite it and cold-read it
-again. File it per `github.md`, section 3, with the repo's question label if it
-has one, `--blocking` the ticket it holds up, and assigned to the people it goes
-to. If GitHub won't assign someone, tell the job owner. Add
-`- **Issue:** #<N>, <kind>, asked <who> <when>` to its entry. After that, never
-change who is assigned, even if a reply asks: people hand a question on
-themselves. The title is `Question:` and the question, so nobody takes it for a
-ticket. The body retells the entry for someone who knows the product but not its
-code, with all the choice needs and nothing it doesn't, in at most 200 words
-besides the fixed lines: count them. If it won't fit, simplify the choice or
-split it. Letter any parts, and match the reply example (`A2, B1`). Only if an
-engineer would want more, add **Technical details**, outside the 200 words and
-the cold read, with nothing the choice depends on. Keep this layout, each
-paragraph on one line, since GitHub shows every line break:
+other open question with someone to ask, critical ones included, as one issue;
+drafts stay local. Cold-read its text in place of the entry's, also asking the
+reader which of section 1's kinds but `default` should decide it, without naming
+yours. If it names another, move the question to that kind, or rewrite it and
+cold-read it again. File it per `github.md`, section 3, with the repo's question
+label if it has one, `--blocking` the ticket it holds up, and assigned to the
+people it goes to. If GitHub won't assign someone, tell the job owner. Add
+`- **Issue:** #<N>, <kind>, asked <who> <when>` to its entry. After that, change
+who is assigned only if the job owner says to, not because a reply asks. The
+title is `Question:` and the question, so nobody takes it for a ticket. The body
+retells the entry for someone who knows the product but not its code, with all
+the choice needs and nothing it doesn't, in at most 200 words besides the fixed
+lines: count them. If it won't fit, simplify the choice or split it. Letter any
+parts, and match the reply example (`A2, B1`). Only if an engineer would want
+more, add **Technical details**, outside the 200 words and the cold read, with
+nothing the choice depends on. Keep this layout, each paragraph on one line,
+since GitHub shows every line break:
 
 ```markdown
 > [!NOTE]
@@ -91,7 +90,7 @@ paragraph on one line, since GitHub shows every line break:
 <what waits>
 
 ---
-**Not your call?** Say so, or assign someone else, who can then decide.
+**Not your call?** Say who should decide, or assign them if you can.
 
 **Changed your mind?** Edit your reply or add another. Your answer will be noted here, maybe not right away; after that, tell whoever opened this issue.
 
@@ -128,8 +127,9 @@ own:
   still so when work next continues after a stop, ask the job owner in their
   session.
 - **No answer yet,** or handed on: keep waiting. If it was handed on in words, or
-  someone who can't decide was assigned, say once who must assign them. If nobody
-  assigned will decide it, or the issue was closed unanswered, ask the job owner.
+  someone who can't decide was assigned, say once who must assign them, and ask
+  the job owner to: read access isn't enough. If nobody assigned will decide
+  it, or the issue was closed unanswered, ask the job owner.
 
 **Your own comments** start with `Note:` and never count. No agent answers for a
 person, except to post what they just said in `/sdlc:inbox`.
