@@ -204,6 +204,10 @@ new session.
   stopped job), `/sdlc:clean` finds once it's untouched for 7 days, and removes
   after you confirm its plan. It keeps job folders and anything it doesn't
   recognize.
+- **Workers fit the disk:** a conductor starts only as many workers as keep 50 GB
+  or 15% of the disk free, whichever is less, and queues the rest. When none
+  fits, it runs one at a time down to 15 GB or 5%, then starts nothing and tells
+  you.
 - **Only the technology tree commits.** Other roles keep work in
   `~/.sdlc/<owner>/<repo>/` and hand repo changes over.
 - **Legal and compliance** work is informational analysis, not legal advice.

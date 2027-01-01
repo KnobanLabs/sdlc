@@ -88,6 +88,14 @@ evidence) or assumed. Other roles conducting themselves do their own work.
   retries them. Queue the rest and dispatch each as a running agent returns.
   Below 1 (2 with workstream leads), the plan can't run: say so in the limits
   notice, with the value it needs, and dispatch nothing.
+- **Disk space:** each time you start or resume workers in worktrees, finish the
+  cleanup due (`workspace.md`, section 6), then start only as many as keep 50 GB
+  or 15% of the disk free (`df -k .`), whichever is less. Count each of the job's
+  running and new workers as 5 GB, or as its largest worktree so far if that is
+  more (`du -sk`, before removing it), less what the worker's own worktree
+  already holds. Queue the rest until space frees. If none fits and none of
+  yours is running, start one if it leaves 15 GB or 5% free, whichever is less;
+  otherwise start none and tell the human.
 
 ## Start
 
@@ -119,7 +127,7 @@ evidence) or assumed. Other roles conducting themselves do their own work.
    suffix. Add `job.md`, `ledger.md`, `inbox.md`, and `reports/`.
 8. **Dispatch** with complete briefs (`templates.md`): slots, non-overlapping file
    ownership, and branch names with the issue number, within the running-agent
-   limit.
+   limit and the disk space.
 
 ## Run
 
