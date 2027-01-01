@@ -65,6 +65,12 @@ RULES = [
     ("Alert the human when concurrent subagents are too low", R + "conducting.md", r"CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` \(default \d+;[^)]*the plan needs"),
     ("Limit alerts are notices, then continue within limits", R + "conducting.md", r"tell the\s+human which to change and to what.*continue within the current limits.*a notice, not\s+a question"),
     ("Running agents: concurrent limit ÷ (1 + reviewers), rounded down", R + "conducting.md", r"at most `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` ÷\s+\(1 \+ reviewers per round\), rounded down"),
+    ("Disk: cleanup due, then only as many workers as keep 50 GB or 15% free", R + "conducting.md", r"each time you start or resume workers in worktrees, finish the\s+cleanup due \(`workspace\.md`, section 6\), then start only as many as keep 50 GB\s+or 15% of the disk free \(`df -k \.`\), whichever is less"),
+    ("Disk: a worker counts 5 GB or the largest worktree so far, less what its own holds", R + "conducting.md", r"Count each of the job's\s+running and new workers as 5 GB, or as its largest worktree so far if that is\s+more \(`du -sk`, before removing it\), less what the worker's own worktree\s+already holds\. Queue the rest until space frees"),
+    ("Disk: one at a time down to 15 GB or 5%, then none starts and the human hears", R + "conducting.md", r"If none fits and none of\s+yours is running, start one if it leaves 15 GB or 5% free, whichever is less;\s+otherwise start none and tell the human"),
+    ("Disk: dispatch stays within the limit", R + "conducting.md", r"within the running-agent\s+limit and the disk space"),
+    ("Disk: resume stays within the limit", "skills/resume/SKILL.md", r"own limit on resumes\) and the disk space"),
+    ("README states the disk limits", "README.md", r"only as many workers as keep 50 GB\s+or 15% of the disk free, whichever is less, and queues the rest\. When none\s+fits, it runs one at a time down to 15 GB or 5%, then starts nothing and tells\s+you"),
     ("Queue agents past the running limit", R + "conducting.md", r"Queue the rest and dispatch each as a running agent returns"),
     ("Lead budgets split the running-agent limit", R + "workstreams.md", r"Budgets split the\s+running-agent limit.*so together they never exceed it"),
     ("Lead budgets are at least 2; queue the leads past that", R + "workstreams.md", r"Each budget is at least\s+2 \(the lead and one worker\)"),
@@ -877,7 +883,7 @@ FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% hea
     R + "github.md": 2000,
     R + "workspace.md": 1950,  # raised from 1780 for heavy-run locks, pushing after every commit, and deleting temp files by name
     R + "templates.md": 1550,  # raised from 1300 for the inbox entry's decision layout
-    R + "conducting.md": 2660,  # raised from 2400 for commands in plain words, work left running alone, and keeping job.md current, read by every conductor
+    R + "conducting.md": 2960,  # read by every conductor; raised from 2400 for commands in plain words, work left running alone, and keeping job.md current, and from 2660 for fitting workers to the disk
     R + "deciding.md": 1670,  # read before any design, build, review, or question; raised from 1490 for the second opinion on each recommendation
     R + "approvals.md": 1320,  # raised from 1250 for pull requests the merge queue removes
     SI: 2370,  # read by every conductor whose repository has a people file
