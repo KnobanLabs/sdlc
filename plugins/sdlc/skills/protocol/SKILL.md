@@ -146,8 +146,8 @@ task; a conductor's fit check (section 3); while the human is checking the inbox
 (`/sdlc:inbox`, or asking for your questions); and within a command the human
 just ran (such as `/sdlc:setup`). Reports and urgent notices (a leaked secret,
 a production incident) aren't questions; send them. Don't wait on an answer:
-continue whatever doesn't depend on it, and report what remains blocked and on
-which question.
+continue independent work, up to the unmerged limit, and report what's
+blocked on which question.
 
 ## 6. Approvals
 
