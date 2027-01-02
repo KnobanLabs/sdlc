@@ -9,10 +9,10 @@ else is isolated by these rules.
   technology agents that write files set `isolation: worktree`). Read-only work
   needs none.
 - Worktrees branch from the default branch unless `worktree.baseRef` is `"head"`.
-  To build on unmerged work, the brief names the base branch; check it out or
-  rebase onto it in your worktree. With squash merges, wait for that work to
-  merge and branch from the default branch instead: each squash re-conflicts
-  the branches stacked on it.
+  Work that builds on unmerged work waits for it to merge: its review can still
+  change it, and each squash re-conflicts the branches stacked on it. Only if the
+  human said to go on (`conducting.md`, Run) does the brief name its branch as the
+  base; check it out or rebase onto it in your worktree.
 - Untracked files the project needs (`.env`, local config) come from the repo's
   `.worktreeinclude` or as the profile describes. Never commit them.
 - The conductor assigns file ownership so parallel tasks never edit the same

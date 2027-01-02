@@ -268,10 +268,10 @@ conflict between a repo skill and a standing order goes to the human once.
   and the durable folders `brand/`, `design/<issue>/`, `product/`,
   `marketing/`, `analytics/`, `community/`, `legal/`. Cleanup never touches the
   durable folders. App-facing material reaches the repo only through an Engineer.
-- **Settings:** `~/.sdlc/settings.json`: `owned` (users, organizations, and
-  repositories), `inbox_threshold`, `jurisdictions`, `span`, `standing_orders`.
-  `$schema` is for editors. A missing key takes its default; a file that
-  doesn't parse lists nothing as owned, and you tell the human.
+- **Settings:** `~/.sdlc/settings.json`: `owned` (users, organizations,
+  repositories), `inbox_threshold`, `jurisdictions`, `span`, `unmerged_limit`,
+  `standing_orders`. `$schema` is for editors. Missing keys take defaults; a
+  file that doesn't parse lists nothing as owned, and you tell the human.
 
 Job IDs are `YYYY-MM-DD-<slug>-<4 random hex>`, unique even when sessions run
 side by side. Keep all job state on disk so a fresh session can resume.

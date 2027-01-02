@@ -53,6 +53,12 @@
       "minimum": 1,
       "default": 8
     },
+    "unmerged_limit": {
+      "type": "integer",
+      "description": "Finished pull requests of one job that may wait for a person before its conductor starts nothing that would add another.",
+      "minimum": 1,
+      "default": 5
+    },
     "standing_orders": {
       "type": "array",
       "description": "Instructions every role follows, one string each.",

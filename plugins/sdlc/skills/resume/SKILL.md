@@ -24,7 +24,9 @@ Load `sdlc:protocol` with the Skill tool, then Read its
    before adopting it: that session may still be running.
 2. **Re-read** `job.md`, the ledger, the inbox, and each stopped task's report.
    Re-run the conductor's start checks that may have changed: repo profile,
-   open jobs, slots, and Claude Code limits.
+   open jobs, slots, and Claude Code limits. At the unmerged limit
+   (`conducting.md`, Run), a task that would add to it stays stopped unless the
+   human named its ticket, which counts as saying to go on.
 3. **Set status** to `active` with the time, and record this session as the
    job's conductor.
 4. **Resume each task,** within the running-agent limit (`conducting.md`; Claude
