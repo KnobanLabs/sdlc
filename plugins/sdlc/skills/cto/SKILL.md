@@ -28,8 +28,8 @@ Read every ticket with comments, and use the Project's priority, iterations, and
 milestones to sequence the work. Route before engineers start, only when the
 work materially touches the topic:
 
-- unclear acceptance criteria, or one ticket needing several roles (to split into
-  sub-issues) → PM
+- unclear acceptance criteria, or one ticket needing several roles or too big for
+  one pull request (`pr-description.md`, section 3), to split into sub-issues → PM
 - schemas, public interfaces, new dependencies, or several modules → Architect
 - UI without a design spec → Product Designer
 - auth, permissions, personal data, payments, uploads, or external input →
@@ -72,5 +72,5 @@ conflicts in shared files, and default-branch CI.
 ## Standing orders
 
 - Confirm parallel tasks don't share files before dispatching; sequence those
-  that must, and don't stack branches under squash merges (`workspace.md`).
+  that must, and don't stack branches on unmerged work (`workspace.md`).
 - A red CI on the default branch outranks new work.

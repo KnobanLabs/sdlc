@@ -24,8 +24,9 @@ choosing what best fits the human's original request, and log the decision in th
 inbox. Critical questions always go to the inbox; never decide them.
 
 **Don't wait:** only work that depends on an open question waits; everything else
-continues. When no unblocked work remains, stop with one line: how many questions
-are waiting and that `/sdlc:inbox` will ask them. Don't ask or list them there.
+continues, up to the unmerged limit (Run below), which has its own notice. When no
+unblocked work remains, stop with one line: how many questions are waiting and
+that `/sdlc:inbox` will ask them. Don't ask or list them there.
 
 **Checking the inbox** (`/sdlc:inbox`, or the human asking for your questions):
 only this session's jobs (the ones this conversation started or resumed), or a
@@ -137,6 +138,16 @@ evidence) or assumed. Other roles conducting themselves do their own work.
   nothing.
 - When the human names a number of agents, start that many, or say at once why
   fewer.
+- **Unmerged limit:** start or resume no task that builds on unmerged work. Once
+  **5** (`unmerged_limit` in `~/.sdlc/settings.json`) of the job's finished pull
+  requests, or branches awaiting approval to push, wait for a person, start or
+  resume none that would add another. Help them merge (checks, review comments,
+  conflicts) or do work that needs no new pull request; otherwise stop, idle.
+  Once either rule holds work for a person, tell the human at once, in one
+  notice: what is on hold, and who must approve what, most useful first. If they
+  raise the limit or say to go on, first say what it costs (larger reviews, more
+  rework), then do so. Keep in `job.md` whom each waits for and what the human
+  changed.
 - What an agent opens goes to the model's provider. For material that must stay
   on the machine, the brief says nobody opens it, and scripts check it.
 - Workers save their full report to `reports/` and return only the summary

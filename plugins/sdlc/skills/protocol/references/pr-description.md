@@ -54,7 +54,16 @@ issue explains? The description fits about one screen apart from Verified and
 the details block. If not, rewrite it first, never by dropping a Keep item; if
 it still doesn't fit, leave it longer.
 
-## 3. Repo templates
+## 3. Scope and size
+
+One issue, one pull request, opened as soon as the work is finished and
+reviewed, unless the human asked to keep it local or pushing it needs an
+approval first. If reading it would take a reviewer more than about 30 minutes,
+split it before opening it: the issue into sub-issues, through your conductor,
+and the work into one pull request for each. A part that needs another waits for
+that one to merge. If it can't be split, say why in Needs your attention.
+
+## 4. Repo templates
 
 A repo's own PR template or repo skill sets the section names and required
 fields where it has them. This file then governs how they're written: the lead

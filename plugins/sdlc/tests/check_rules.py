@@ -112,7 +112,8 @@ RULES = [
     ("Never ask directly, including AskUserQuestion", P, r"Never put a question to the human directly,\*\* in a reply or with AskUserQuestion"),
     ("Direct-question exceptions: no task, inbox check, human-run command", P, r"invoked without a task.*a conductor's fit check.*checking the inbox.*just ran \(such as `/sdlc:setup`\)"),
     ("Any skill's ask-the-user becomes an inbox entry", P, r"any skill you run says to ask the human or the user"),
-    ("Don't wait on answers; report what's blocked", P, r"Don't wait on an answer"),
+    ("Don't wait on answers; report what's blocked", P, r"Don't wait on an answer: continue independent work, up to the unmerged limit, and report what's blocked on which question"),
+    ("Waiting on an approval, other work continues up to the unmerged limit", R + "approvals.md", r"Continue other work while waiting, up to the unmerged limit \(`conducting\.md`, Run\)"),
     # Approvals
     ("Dangerous operations always need approval", P, r"dangerous, destructive, or irreversible"),
     ("Writes to other repos need approval", P, r"Other repos:\*\* every write needs approval"),
@@ -131,11 +132,11 @@ RULES = [
     ("Never catch a PR's branch up to the default branch", R + "approvals.md", r"With a merge queue,.{0,120}never merge the default branch into its branch to catch up"),
     ("Bring the default branch in only for a conflict or a queue failure, just before ready or queueing", R + "approvals.md", r"only for a conflict GitHub reports or to reproduce a queue failure, just before marking the PR ready or queueing it"),
     ("Tasks sharing a file run in sequence", R + "workspace.md", r"Tasks that must share one \(the profile's shared files\) run in sequence"),
-    ("No stacked branches under squash merges", R + "workspace.md", r"With squash merges, wait for that work to merge and branch from the default branch instead"),
+    ("Work that builds on unmerged work waits for the merge, unless the human said to go on", R + "workspace.md", r"Work that builds on unmerged work waits for it to merge: its review can still change it, and each squash re-conflicts the branches stacked on it\. Only if the human said to go on \(`conducting\.md`, Run\) does the brief name its branch as the base; check it out or rebase onto it in your worktree"),
     ("Profile records shared files and merge settings", R + "repo-profile.md", r"the merge queue, and the merge method; shared files"),
     ("Tasks sharing a shared file go in one workstream", R + "workstreams.md", r"tasks sharing a profile shared file go in one workstream, or, past the span, in workstreams run one after another"),
     ("Refresh a profile section that lacks a listed field", R + "repo-profile.md", r"or when one lacks a field listed here"),
-    ("CTO sequences tasks that share files", "skills/cto/SKILL.md", r"sequence those that must, and don't stack branches under squash merges"),
+    ("CTO sequences tasks that share files", "skills/cto/SKILL.md", r"sequence those that must, and don't stack branches on unmerged work"),
     ("Dependency approval requests weigh building it", R + "approvals.md", r"including building it"),
     # Lifecycle and tickets
     ("Done is a merge, or sign-off with no PR", P, r"\*\*done\*\* when its PR merges or, with no PR, when its conductor signs off"),
@@ -171,7 +172,7 @@ RULES = [
     ("Briefs carry the ticket's Project and status", R + "templates.md", r"Project \(owner, number\) and current status"),
     ("Conductors send multi-role tickets to the PM to split", R + "conducting.md", r"split into sub-issues"),
     ("Approvals summary covers new dependencies and tools", P, r"New dependencies and tools\*\* always need approval"),
-    ("Settings summary lists every key", P, r"`owned`.*`inbox_threshold`, `jurisdictions`, `span`, `standing_orders`"),
+    ("Settings summary lists every key", P, r"`owned`.*`inbox_threshold`, `jurisdictions`, `span`, `unmerged_limit`, `standing_orders`"),
     ("Unparseable settings own nothing", R + "approvals.md", r"settings file that doesn't parse, means external"),
     ("README documents tickets and sub-issues", "README.md", r"sub-issues, one per role"),
     ("README quick start covers the project scope", "README.md", r"gh auth refresh -s project"),
@@ -204,6 +205,13 @@ RULES = [
     ("Critical never decided for the human", R + "conducting.md", r"Critical questions always go to the inbox; never decide"),
     ("Unsure priority means the higher one", R + "conducting.md", r"if unsure, the higher one"),
     ("All blocked: one line with the count, no questions", R + "conducting.md", r"When no unblocked work remains, stop with one line.*Don't ask or list them"),
+    ("Don't wait stops at the unmerged limit", R + "conducting.md", r"everything else continues, up to the unmerged limit \(Run below\), which has its own notice"),
+    ("Unmerged limit: nothing builds on unmerged work, and at 5 waiting for a person nothing adds another", R + "conducting.md", r"start or resume no task that builds on unmerged work\. Once \*\*5\*\* \(`unmerged_limit` in `~/\.sdlc/settings\.json`\) of the job's finished pull requests, or branches awaiting approval to push, wait for a person, start or resume none that would add another"),
+    ("At the limit: help those merge, or do work without a new PR, else idle", R + "conducting.md", r"Help them merge \(checks, review comments, conflicts\) or do work that needs no new pull request; otherwise stop, idle"),
+    ("The human hears at once, in one notice, who must approve what", R + "conducting.md", r"otherwise stop, idle\. Once either rule holds work for a person, tell the human at once, in one notice: what is on hold, and who must approve what, most useful first"),
+    ("The human can raise the limit or say to go on, after hearing the cost", R + "conducting.md", r"If they raise the limit or say to go on, first say what it costs \(larger reviews, more rework\), then do so\. Keep in `job\.md` whom each waits for and what the human changed"),
+    ("Workstream leads count the whole job's pull requests, and return held tasks", R + "workstreams.md", r"The unmerged limit counts the whole job's pull requests, from `job\.md`\. When it, or unmerged work waiting for a person, holds the rest of its tasks, it returns them unstarted, with who must approve what; the top conductor tells the human and dispatches no lead that would add to them"),
+    ("Resume stays within the unmerged limit", "skills/resume/SKILL.md", r"At the unmerged limit \(`conducting\.md`, Run\), a task that would add to it stays stopped unless the human named its ticket, which counts as saying to go on"),
     ("Inbox questions wait for the human's check", R + "conducting.md", r"wait there until the human checks it; never ask them in the conversation"),
     ("Approval requests are critical inbox entries", R + "approvals.md", r"records a critical inbox entry with the approval request template"),
     ("Approval requests asked only during inbox checks", R + "templates.md", r"Approval request A critical inbox entry, put to the human only during an inbox check"),
@@ -305,6 +313,7 @@ RULES = [
     ("CMO can lead a workstream", "skills/cmo/SKILL.md", r"lead a\s+workstream"),
     ("CEO dispatches workstream leads itself", "skills/ceo/SKILL.md", r"dispatch a workstream\s+lead for each yourself"),
     ("Settings template: span of control", "settings.example.json", r'"span": 8'),
+    ("Settings template: unmerged limit", "settings.example.json", r'"unmerged_limit": 5'),
     ("Inbox command is human-only", "skills/inbox/SKILL.md", r"disable-model-invocation: true"),
     ("Settings template: inbox threshold", "settings.example.json", r'"inbox_threshold": "high"'),
     # Management conductors
@@ -336,6 +345,9 @@ RULES = [
     ("PR descriptions keep every change, risk, deviation, and decision", R + "pr-description.md", r"Keep:\*\* every change in behavior, risk, deviation from the acceptance criteria, and decision a person made\. Shorter never means dropping one"),
     ("PR detail goes in a collapsed block or a link", R + "pr-description.md", r"Detail\*\* \(measurements, flake rates, root-cause analysis\) goes in the collapsed `<details>` block, or a link to the issue\."),
     ("PR screenshots go in Verified", R + "pr-description.md", r"before/after table \(`screenshots\.md`\) goes in Verified"),
+    ("One issue, one PR, opened once finished and reviewed, unless kept local by the human or an approval", R + "pr-description.md", r"One issue, one pull request, opened as soon as the work is finished and reviewed, unless the human asked to keep it local or pushing it needs an approval first"),
+    ("A PR over about 30 minutes to read is split before it opens, or says why it can't be", R + "pr-description.md", r"If reading it would take a reviewer more than about 30 minutes, split it before opening it: the issue into sub-issues, through your conductor, and the work into one pull request for each\. A part that needs another waits for that one to merge\. If it can't be split, say why in Needs your attention"),
+    ("CTO has a ticket too big for one PR split before work starts", "skills/cto/SKILL.md", r"too big for one pull request \(`pr-description\.md`, section 3\), to split into sub-issues → PM"),
     ("PR descriptions ask no questions; decisions go to the inbox", R + "pr-description.md", r"a decision the human must make goes to the inbox \(`deciding\.md`\)"),
     ("PR descriptions are checked when opened and before ready", R + "pr-description.md", r"Before opening a PR, and again before marking it ready, reread only the lead and Changes: do they say what changes, for whom, and where, with no term only the issue explains\? The description fits about one screen apart from Verified and the details block\. If not, rewrite it first, never by dropping a Keep item; if it still doesn't fit, leave it longer"),
     ("Repo PR templates set sections; this file governs how they're written", R + "pr-description.md", r"PR template or repo skill sets the section names and required fields where it has them\. This file then governs how they're written: the lead first, the cut and keep lists, and collapsed detail"),
@@ -877,7 +889,7 @@ FILE_BUDGETS = {  # files loaded by most agents or every conductor, about 5% hea
     R + "github.md": 2000,
     R + "workspace.md": 1950,  # raised from 1780 for heavy-run locks, pushing after every commit, and deleting temp files by name
     R + "templates.md": 1550,  # raised from 1300 for the inbox entry's decision layout
-    R + "conducting.md": 2660,  # raised from 2400 for commands in plain words, work left running alone, and keeping job.md current, read by every conductor
+    R + "conducting.md": 2880,  # read by every conductor; raised from 2400 for commands in plain words, work left running alone, and keeping job.md current, and from 2660 for the limit on unmerged work
     R + "deciding.md": 1670,  # read before any design, build, review, or question; raised from 1490 for the second opinion on each recommendation
     R + "approvals.md": 1320,  # raised from 1250 for pull requests the merge queue removes
     SI: 2370,  # read by every conductor whose repository has a people file

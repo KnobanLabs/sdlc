@@ -85,7 +85,7 @@ this job, nobody else committed to it, and no pull request is open against it.
 A worker stops the action and escalates; the conductor records a critical inbox
 entry with the approval request template, which the human answers at the next
 inbox check. Approval is per action; bundled requests list each action. Continue
-other work while waiting.
+other work while waiting, up to the unmerged limit (`conducting.md`, Run).
 
 For a new dependency or tool, give its name and version, its license and
 whether IP Counsel found it compatible, what it's for, the alternatives weighed

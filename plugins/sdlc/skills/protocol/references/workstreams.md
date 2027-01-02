@@ -38,6 +38,10 @@ A lead follows `conducting.md`, except:
 - It never asks the human directly. It decides below-threshold questions and logs
   them as usual; questions at or above the threshold, and every approval, it
   records open (a dependent one as a draft) in the inbox and returns in its summary, continuing unblocked work.
+- The unmerged limit counts the whole job's pull requests, from `job.md`. When it,
+  or unmerged work waiting for a person, holds the rest of its tasks, it returns
+  them unstarted, with who must approve what; the top conductor tells the human
+  and dispatches no lead that would add to them.
 - It saves a report covering its workstream (the job-report sections) to
   `reports/` and returns the summary block.
 

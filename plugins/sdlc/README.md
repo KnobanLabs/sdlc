@@ -67,6 +67,7 @@ version so keys added since are recognized. A filled-in file:
   "jurisdictions": ["US-ID", "EU"],
   "inbox_threshold": "high",
   "span": 8,
+  "unmerged_limit": 5,
   "standing_orders": ["Write user docs in British English."]
 }
 ```
@@ -77,6 +78,7 @@ version so keys added since are recognized. A filled-in file:
 | `jurisdictions` | None: the legal tree asks first | Where legal and compliance analysis applies, as countries or states |
 | `inbox_threshold` | `high` | Questions at or above this priority (`low`, `medium`, `high`, `critical`) wait in the inbox for you; below it, conductors decide and report. Conductors never decide critical questions, including every approval |
 | `span` | `8` | Tasks one conductor coordinates directly per run. Larger jobs split into workstreams of at most this many tasks, each under a workstream lead |
+| `unmerged_limit` | `5` | Finished pull requests of one job that may wait for a person before its conductor starts nothing that would add another |
 | `standing_orders` | None | Instructions every role follows, one string each |
 
 If the file doesn't parse, nothing counts as yours until you fix it, and the
@@ -156,9 +158,9 @@ new session.
   (`/sdlc:inbox medium`, a "threshold: medium" in your request, or
   `inbox_threshold` in settings; default `high`) are decided by the conductor.
   Conductors never decide critical questions, including every approval. Work
-  that depends on an answer waits;
-  everything else continues. When nothing else can proceed, the conductor stops
-  and tells you how many questions are waiting. Each question leads with the
+  that depends on an answer waits; everything else continues, up to the limit on
+  unmerged work below. When nothing else can proceed, the conductor stops and
+  tells you how many questions are waiting. Each question leads with the
   decision and one recommendation, sets the simplest option (often "don't build
   it") beside it with its cost and risk, and names who is affected. Before it
   reaches you, a second agent checks any recommendation by picking an option
@@ -167,6 +169,11 @@ new session.
   you already answered isn't asked again unless something changed.
   A question that matters only for one answer to another waits as a draft until
   that one is answered, and is dropped if it no longer matters.
+- **Unmerged work:** nothing is built on work that hasn't merged, and once 5 of a
+  job's finished pull requests wait for a person (`unmerged_limit` in settings),
+  the conductor starts nothing that would add another. It tells you who has to
+  approve what, helps those merge, and otherwise sits idle, so reviews stay
+  small. Raise the limit or tell it to go on, and it does, after naming the cost.
 - **Reports:** until the roles checking something (QA, Security, legal) report,
   a conductor gives you no conclusion on it, or labels each claim checked or
   assumed. Progress counts issues closed as not planned apart from completed
@@ -215,6 +222,9 @@ new session.
   (they draft; you post).
 - **Every repo change** passes `sdlc:software-review`; UI PRs include before and
   after screenshots unless the repo's guidance says otherwise.
+- **Pull requests** cover one issue each and open as soon as the work is finished
+  and reviewed. One that would take a reviewer more than about 30 minutes is
+  split first, or its description says why it can't be.
 - **Pull request descriptions** lead with what the reviewer is approving, then
   one line per change, why, how it was verified, and what needs the reviewer's
   attention. They cut filler (restated issue text, how the problem was found,
