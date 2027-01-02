@@ -56,6 +56,11 @@ start, the conductor reports slots held by other jobs alongside open jobs.
   lockfile.
 - The git stash, branch namespace, config, and hooks are shared (`approvals.md`,
   section 3).
+- Never export `GIT_DIR` or `GIT_WORK_TREE` for a script or session: a `git init`
+  under them, even `git -C <elsewhere> init`, can write `core.worktree` or
+  `core.bare` into the shared config, which breaks the human's checkout. Use
+  `git -C <folder>`, and make test repositories in temp folders of their own. When
+  you start, note what `git config --get-regexp 'core\.(worktree|bare)'` prints.
 - Delete temp files only by name, never by wildcard: other agents write in the
   same folders.
 - Workers push only their own branches, after every commit (not in other repos,
@@ -100,8 +105,10 @@ marking each removed.
   processes (checking each PID still runs the recorded command), freeing their
   ports; removes its containers, compose projects, databases, temp directories,
   browser profiles, and any other worktree it made (a screenshot base);
-  releases its leases; and leaves nothing uncommitted or untracked in its
-  worktree.
+  releases its leases; leaves nothing uncommitted or untracked in its
+  worktree; and checks that section 3's `git config --get-regexp` prints what it did
+  at the start (usually `core.bare false`; submodules also set `core.worktree`).
+  If not, the human hears at once.
 - **When a worker hands over,** its conductor removes its worktree if nothing
   uncommitted remains, otherwise reports it; a role working alone removes its
   own. Remove it then, not at a later pass: Claude Code keeps a worktree that
